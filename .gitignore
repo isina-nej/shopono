@@ -1,0 +1,4 @@
+infrastructure/.env
+infrastructure/.pytest_cache/
+infrastructure/backups/
+*.log
