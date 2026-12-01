@@ -48,3 +48,9 @@ The check compares reviewed Git blob fingerprints against tracked source files a
 ## Truth hierarchy
 
 Source and tests describe actual behavior. Runtime claims need execution evidence. Decisions explain rationale; proposals are not implementation. Status labels: **observed**, **verified runtime**, **proposed**, **unknown**. These docs are a starting map, not authority to skip relevant source inspection.
+
+## Product-specific routes
+- [Shop engine assessment](shop-engine-evaluation.md): evidence, security blockers and acceptance matrix.
+- [Theme engine](theme-engine.md): product requirements and proposed design.
+- [Control plane](control-plane.md): super-admin, data boundaries and authorization design.
+- [Isolated lab runbook](../infrastructure/labs/shop/README.md): experimental one-Site test environment.

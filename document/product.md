@@ -25,3 +25,6 @@ Marketplace commission, cross-store customer identity, shared catalog, multi-reg
 
 ## Quality constraints
 Database-per-Site; shared code, no per-tenant fork; no forced paid dependencies; configuration and secrets separate; simple operator UX; tenant isolation is tested rather than assumed. See [security](security.md).
+
+## Explicit merchant and platform requirements (2026-12-01)
+Merchant owns and manages a branded public storefront and private dashboard. Select a theme, customize it visually, preview unpublished changes, publish and switch without losing products, orders or prior edits; mobile and RTL support. Each store has separate database/user and private files. Platform operator manages tenant provisioning, status, domain and plans, theme catalog, backup and auditable scoped support. Merchant must never gain platform privileges or arbitrary server-side code execution. Shared source does not mean shared merchant data. See [theme engine](theme-engine.md) and [control plane](control-plane.md).

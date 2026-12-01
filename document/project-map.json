@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-01",
-  "reviewed_source_commit": "224b516146e41843f8ab2f9491e1dc95670f11da",
-  "stage": "phase-zero-local-infrastructure-implemented-runtime-unverified",
+  "reviewed_source_commit": "9e9c5ee7d7d2913f21f86c405e2cc807ae1c5519",
+  "stage": "phase-one-shop-engine-evaluation-lab-runtime-unverified",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -15,14 +15,26 @@
     },
     {
       "path": ".gitignore",
-      "blob_sha": "118310e8348f473d165a209bc2fcb975f00f0c1c",
+      "blob_sha": "9e22c073a0b1e472f8b999802c0bf12bb8dbdff8",
       "role": "excludes local credentials, backups and generated files",
+      "state": "observed"
+    },
+    {
+      "path": "README.md",
+      "blob_sha": "58d712921a228691de52c6e0321ec36404d5a23a",
+      "role": "project entrypoint",
       "state": "observed"
     },
     {
       "path": "infrastructure/.env.example",
       "blob_sha": "0ebd76c08440535741900daefbd32e9d04f4b0ff",
       "role": "isolated local project and port configuration; no real secret",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/README.md",
+      "blob_sha": "865bc68b4e741ce294b12dbcab722f3445202a6d",
+      "role": "clean bootstrap and migration warnings",
       "state": "observed"
     },
     {
@@ -56,15 +68,15 @@
       "state": "observed"
     },
     {
-      "path": "infrastructure/nginx.conf",
-      "blob_sha": "68337ea706bfb53710ff033b6391174860364c1e",
-      "role": "local site routing, static assets and sanitized proxy headers",
+      "path": "infrastructure/labs/shop/README.md",
+      "blob_sha": "088444715945c6ee6e657bab0c33d503eecab3d0",
+      "role": "experimental lab runbook",
       "state": "observed"
     },
     {
-      "path": "infrastructure/README.md",
-      "blob_sha": "865bc68b4e741ce294b12dbcab722f3445202a6d",
-      "role": "clean bootstrap and migration warnings",
+      "path": "infrastructure/nginx.conf",
+      "blob_sha": "68337ea706bfb53710ff033b6391174860364c1e",
+      "role": "local site routing, static assets and sanitized proxy headers",
       "state": "observed"
     },
     {
@@ -116,6 +128,12 @@
       "state": "observed"
     },
     {
+      "path": "infrastructure/scripts/shop-lab.py",
+      "blob_sha": "d0e9862f798d3cd0bf352d6be367720d0581a530",
+      "role": "single-site isolated experimental Shop launcher",
+      "state": "observed"
+    },
+    {
       "path": "infrastructure/scripts/smoke-test.py",
       "blob_sha": "48d08a9bd48826f6162b77d61f073a6872736283",
       "role": "read-only runtime HTTP checks",
@@ -134,9 +152,9 @@
       "state": "observed"
     },
     {
-      "path": "README.md",
-      "blob_sha": "58d712921a228691de52c6e0321ec36404d5a23a",
-      "role": "project entrypoint",
+      "path": "infrastructure/tests/test_shop_lab.py",
+      "blob_sha": "b8749305757c8e13dff2783d47be87fc5d75386c",
+      "role": "offline lab isolation and failure tests",
       "state": "observed"
     }
   ],
@@ -201,6 +219,20 @@
       "document/status.md",
       "document/testing.md",
       "infrastructure/scripts/check.sh"
+    ],
+    "storefront": [
+      "document/product.md",
+      "document/shop-engine-evaluation.md",
+      "document/theme-engine.md",
+      "infrastructure/labs/shop/README.md",
+      "infrastructure/scripts/shop-lab.py",
+      "infrastructure/tests/test_shop_lab.py"
+    ],
+    "platform": [
+      "document/product.md",
+      "document/control-plane.md",
+      "document/security.md",
+      "document/contracts.md"
     ]
   },
   "context_pack": [
@@ -219,7 +251,10 @@
     "document/roadmap.md",
     "document/decisions.md",
     "document/contributing.md",
-    "document/sources.md"
+    "document/sources.md",
+    "document/shop-engine-evaluation.md",
+    "document/theme-engine.md",
+    "document/control-plane.md"
   ],
   "planned_modules": [
     {

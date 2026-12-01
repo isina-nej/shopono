@@ -22,3 +22,6 @@ Title / status (proposed, accepted, superseded) / date / context / decision / co
 
 ## ADR-006 — isolate phase-zero development stack
 Status: implemented in development branch, runtime unverified. Decision: fresh Compose project shopono-phase-zero, loopback port 8090, no automatic old-volume adoption; privileged manual provisioning service, ready marker, shared baked image, strict local host routing. Consequences: old environment remains separate; custom domains/TLS require future design. Candidate upstream refs checked before/after build; no fully immutable transitive lock yet. Acceptance R1–R6 in testing.md.
+
+## ADR-007 — evaluate Shop before choosing the storefront engine
+Status: experiment implemented; final engine decision pending. Frappe Shop at fb3282081c50ad2d3d04963e8de1bf94b614547e implements visual Builder pages, merchant admin and theme switching, but is upstream preview and requires bench-wide safe_exec. Keep existing Webshop unchanged. Test Shop only in dedicated single-site Compose project with private synthetic data. Reject shared-tenant deployment until safe data-binding and role controls are demonstrated. Alternatives: Webshop + custom theme layer; Shop with upstream improvements. See [evaluation](shop-engine-evaluation.md).

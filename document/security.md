@@ -20,3 +20,6 @@ Public browser -> local nginx -> Site context -> Site DB and files. Only loopbac
 Real Nginx tested against synthetic files and mock upstream: unknown Host and incomplete Site rejected, forged Site header overwritten, forwarded Host removed, original port preserved, protected external URL denied, Site-specific public files and shared assets returned, active SVG attachment. This does not prove complete tenant isolation or live Frappe authentication.
 
 Never commit .env, site configs, keys, database dumps, backups or customer data. Do not paste expanded Compose configs. No public TLS or domain management implemented; loopback-only by design.
+
+## Frappe Shop evaluation boundary
+Upstream Shop uses safe_exec, enabled through common_site_config (Bench-wide), and Builder Page has editable Python/HTML fields for Website Manager/System Manager. Do not equate Shop Manager with a safe page editor; test permissions at API and field level. A dedicated single-site lab may enable server scripts using synthetic data, but the normal shared Bench must not. Never enable ignore_csrf for deployment. No real payment credentials. Merchant role must not create/modify Python scripts or bypass data-bound components; unresolved is a release blocker.

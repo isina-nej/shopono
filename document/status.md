@@ -23,3 +23,6 @@ Reviewed source: `224b516146e41843f8ab2f9491e1dc95670f11da`. Phase-zero code imp
 
 ## Unknowns
 Local Docker/old data state, candidate image build compatibility, actual provisioned Sites, database isolation, performance, authenticated file/record access, production deployment. Do not infer completion from source.
+
+## Phase-one work initiated
+Frappe Shop lab code added; prepare/build/start/smoke commands available. Lab has dedicated Compose project shopono-shop-lab, image and volumes, port 8091, single allowed Site. No Shop image built or real Site/merchant tested yet. Shared Webshop configuration unchanged. Explicit merchant/theme/platform requirements recorded. Engine selection and super-admin implementation remain open. See [evaluation](shop-engine-evaluation.md).

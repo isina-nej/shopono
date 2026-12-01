@@ -22,3 +22,6 @@ Provisioner validates *.localhost hostnames/passwords, serializes jobs with floc
 12 offline/mock tests passed in local isolated fixture; exact source hashes checked. Real nginx syntax and synthetic edge routing tested. Full image build, Compose native validation, Site creation, database isolation, checkout, WebSocket and backups/restore not verified. No custom Python Frappe apps, API or control plane; commerce_platform and commerce_iran are README placeholders. See [testing](testing.md) and [roadmap](roadmap.md).
 
 Follow root AGENTS.md. Do not merge/deploy or use destructive operations without approval. Use `bash infrastructure/scripts/check.sh` and update docs/fingerprints on changes.
+
+## Product direction and new evaluation
+Merchant storefront/dashboard, selectable and customizable themes, preserved edits on switching, independent databases and central super-admin are explicit product requirements. An isolated Frappe Shop experiment is implemented in infrastructure/scripts/shop-lab.py (separate project, port 8091, one Site; no shared Bench safe_exec change). Main engine remains Webshop until acceptance. See [evaluation](shop-engine-evaluation.md), [theme contract](theme-engine.md), [control plane](control-plane.md). Runtime not verified. Reviewed source 9e9c5ee7d7d2913f21f86c405e2cc807ae1c5519.
