@@ -16,9 +16,10 @@
     "infrastructure/apps.json",
     "infrastructure/nginx.conf",
     "infrastructure/scripts/*.sh",
-    "infrastructure/images/custom/Dockerfile",
-    "infrastructure/images/custom/apps.json",
-    "infrastructure/apps/*/README.md"
+    "infrastructure/apps/*/README.md",
+    "infrastructure/dependencies.lock.json",
+    "infrastructure/scripts/*.py",
+    "infrastructure/tests/*.py"
   ],
   "ignore": {
     "useGitignore": true,

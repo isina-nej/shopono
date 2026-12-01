@@ -1,76 +1,58 @@
-# Architecture — observed and target
+# Architecture — phase-zero local implementation
 
-Status: source-observed topology; runtime unverified. C4-inspired context and container views; no component implementation invented.
+Reviewed source: `224b516146e41843f8ab2f9491e1dc95670f11da`. Topology is configured, not verified end-to-end.
 
 ## System context (target)
 ```mermaid
 flowchart LR
-  Merchant[Merchant] --> Shopono[Shopono SaaS]
-  Shopper[Shopper] --> Shopono
-  Operator[Platform operator] --> Shopono
-  Shopono -. future .-> Payment[Payment providers]
-  Shopono -. future .-> Shipping[Shipping and SMS providers]
+  Merchant --> Shopono
+  Shopper --> Shopono
+  Operator --> Shopono
+  Shopono -. planned .-> Payment
+  Shopono -. planned .-> Shipping
 ```
 
-## Container topology (configured)
+## Current containers
 ```mermaid
 flowchart TD
-  Browser -->|8089 default| Front[frontend: nginx 8080]
-  Front -->|HTTP 8000| Back[backend: bench serve]
-  Front -->|socket.io| WS[websocket: 9000]
-  Init[configurator: one-shot] --> Sites[(sites-data)]
-  Front --> Sites
-  Back --> Sites
-  WS --> Sites
-  Back --> DB[(MariaDB 11.8)]
-  Back --> Cache[(redis-cache)]
-  Back --> Queue[(redis-queue)]
+  Browser -->|127.0.0.1:8090| Edge[nginx in shared image]
+  Edge -->|8000| Backend[Gunicorn]
+  Edge -->|9000| WS[Socket.IO]
+  Config[configurator one-shot] --> Sites[(sites-data)]
+  Ops[provisioner ops profile] --> DB[(MariaDB)]
+  Ops --> Sites
+  Backend --> DB
+  Backend --> Cache[(redis-cache)]
+  Backend --> Queue[(redis-queue)]
   WS --> Queue
   Scheduler --> Queue
   Short[worker-short] --> Queue
   Long[worker-long] --> Queue
-  Scheduler --> Sites
-  Short --> Sites
-  Long --> Sites
+  Backend --> Sites
+  Edge --> Sites
   Short --> DB
   Long --> DB
 ```
 
-| Service | Role / observations |
-|---|---|
-| mariadb | Shared DB server, persistent volume; individual Site databases created by Bench |
-| redis-cache | Cache, no AOF |
-| redis-queue | Queue and configured socketio Redis, AOF enabled |
-| configurator | Writes shared site config; known fragile heredoc |
-| backend | Development HTTP via bench serve on 8000 |
-| frontend | Standalone nginx, 8080 mapped to HTTP_PORT |
-| websocket | Node socketio, host port exposed |
-| scheduler | bench schedule |
-| worker-short | queues short,default |
-| worker-long | queue long |
+11 service definitions: nine long-running (mariadb, redis-cache, redis-queue, backend, websocket, frontend, scheduler, worker-short, worker-long) and configurator/provisioner one-shot. Shared image for all Frappe roles, with baked assets linked once by configurator. Configurator fails closed on legacy assets directories. DB and Redis readiness checks gate application startup. Backend and websocket use TCP probes; nginx has an internal health endpoint. Scheduler and worker functional health remains a runtime gate.
 
-Shared named volumes: mariadb-data, redis-cache-data, redis-queue-data, sites-data, logs-data. Not all services mount all volumes; see Compose. No independent DB server per tenant is implied.
+Default isolated Compose project shopono-phase-zero and port 8090. Loopback only. No DB, Redis, backend or websocket published ports. Persist DB, queue, sites and logs. A legacy cache volume name is retained for compatibility but cache persistence is disabled.
 
-## Target logical boundaries
+## Site request path
+Validated local Host -> readiness marker -> static files or trusted Site header -> Frappe request -> Site DB. Inbound X-Frappe-Site-Name is replaced and X-Forwarded-Host stripped. Protected internal redirects not externally accessible. No production trust proxy, domain or TLS support yet.
+
+## Target control plane (not implemented)
 ```mermaid
 flowchart TD
-  Edge[Trusted edge and domain routing] --> Platform[Platform Site: control plane]
-  Edge --> StoreA[Store A Site]
-  Edge --> StoreB[Store B Site]
+  Edge --> Platform[Platform Site]
+  Edge --> A[Merchant Site A]
+  Edge --> B[Merchant Site B]
   Platform --> Registry[(Platform DB)]
   Platform -. validated jobs .-> Provisioner[Privileged provisioner]
-  Provisioner -. lifecycle .-> StoreA
-  Provisioner -. lifecycle .-> StoreB
-  StoreA --> A[(DB A)]
-  StoreB --> B[(DB B)]
-  Shared[Shared pinned Frappe application image] -. code .-> Platform
-  Shared -. code .-> StoreA
-  Shared -. code .-> StoreB
+  Provisioner -. lifecycle .-> A
+  Provisioner -. lifecycle .-> B
+  A --> DA[(DB A)]
+  B --> DB[(DB B)]
 ```
 
-Tenant request flow: validate domain at edge, map to authorized Site, rewrite trusted site header, initialize Site-specific database/session, run business logic, return only authorized records. Current nginx does not implement all these controls.
-
-Platform data is metadata only; business data stays in tenant Site. Shared workers/cache are not hard process isolation. Future deployment groups may distribute sites across Bench clusters; do not claim this exists.
-
-## Key cross-cutting concerns
-Tenant identity and routing; permission model; job isolation and idempotency; migration order; data ownership; backup/restore; observability; dependency compatibility. See [contracts](contracts.md), [security](security.md), [decisions](decisions.md).
+The current provisioner is a manually invoked operator job, not a remote API. Shared Bench is not process-level or resource isolation. Separate deployment groups, domain registry, quotas, observability and public ingress are future work.

@@ -35,3 +35,10 @@ Run only if a broader code snapshot is necessary. Review the project config and 
 repomix --config document/repomix.config.json --output /tmp/shopono-repomix.md
 ```
 The config is a starting point, not a security guarantee. Keep Secretlint enabled, avoid real site data, inspect output before sharing. No tool needs access to customer data or credentials. Prefer the smaller built-in context pack for initial onboarding. Do not commit generated dumps.
+
+## Phase-zero upstream review
+- [Pinned custom Containerfile](https://github.com/frappe/frappe_docker/blob/0d38679e903d5ad416e9771f3649ca9100ffd65c/images/custom/Containerfile)
+- [Pinned nginx template](https://github.com/frappe/frappe_docker/blob/0d38679e903d5ad416e9771f3649ca9100ffd65c/resources/core/nginx/nginx-template.conf)
+- [Frappe v16.61.0 Site commands](https://github.com/frappe/frappe/blob/v16.61.0/frappe/commands/site.py)
+- [Webshop v16 hooks](https://github.com/frappe/webshop/blob/version-16/webshop/hooks.py)
+Candidate refs and limitations recorded in infrastructure/dependencies.lock.json.
