@@ -1,0 +1,33 @@
+name: Phase-zero static and mock checks
+
+on:
+  push:
+    branches: ['development/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase-zero-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install nginx for native edge tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends nginx
+      - name: Validate source, knowledge map, Compose and nginx
+        env:
+          REQUIRE_TOOLS: '1'
+        run: bash infrastructure/scripts/check.sh

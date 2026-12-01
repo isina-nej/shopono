@@ -16,7 +16,7 @@ Reviewed source: `224b516146e41843f8ab2f9491e1dc95670f11da`. Phase-zero code imp
 | OPS-01 | partial | backup wrapper/runbook; off-host schedule, restore/monitoring/migration automation open |
 | SAAS-01 | not implemented | commerce_platform placeholder |
 | IR-01 | not implemented | commerce_iran placeholder |
-| QA-01 | partial | 12 offline/mock tests passed, check.sh; full integration/CI evidence open |
+| QA-01 | partial | 12 offline/mock tests passed, check.sh; CI workflow configured; execution evidence and full integration open |
 | LEG-01 | not implemented | project license selection |
 
 11 Compose definitions (9 long-running and two one-shot/profiled). Default isolated project shopono-phase-zero on port 8090. Single canonical apps manifest and checked lock; no duplicate legacy Dockerfile. No custom API or SaaS control plane. See [testing](testing.md).

@@ -31,3 +31,5 @@ check.sh runs unit tests and docs checker; validates native Compose model when a
 | R8 | Provisioning retry, duplicate request and recovery |
 
 All R1–R8 remain open. After clean bootstrap run `python3 infrastructure/scripts/smoke-test.py platform.localhost fashion.localhost mobile.localhost`; this only tests read-only ping/protected/unknown-host. Authenticated tests need synthetic tenant data. Record commands, versions, outcome and sanitized evidence.
+
+CI workflow .github/workflows/phase-zero.yml runs check.sh with REQUIRE_TOOLS=1 on development branch pushes and pull requests. CI does not build the image or start real Sites. Check actual run outcome rather than assuming success.

@@ -8,27 +8,21 @@
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
     {
+      "path": ".github/workflows/phase-zero.yml",
+      "blob_sha": "a8a692832370083886468e745fff9943f8581382",
+      "role": "read-only CI workflow for static and mock checks",
+      "state": "observed"
+    },
+    {
       "path": ".gitignore",
       "blob_sha": "118310e8348f473d165a209bc2fcb975f00f0c1c",
       "role": "excludes local credentials, backups and generated files",
       "state": "observed"
     },
     {
-      "path": "README.md",
-      "blob_sha": "58d712921a228691de52c6e0321ec36404d5a23a",
-      "role": "project entrypoint",
-      "state": "observed"
-    },
-    {
       "path": "infrastructure/.env.example",
       "blob_sha": "0ebd76c08440535741900daefbd32e9d04f4b0ff",
       "role": "isolated local project and port configuration; no real secret",
-      "state": "observed"
-    },
-    {
-      "path": "infrastructure/README.md",
-      "blob_sha": "865bc68b4e741ce294b12dbcab722f3445202a6d",
-      "role": "clean bootstrap and migration warnings",
       "state": "observed"
     },
     {
@@ -65,6 +59,12 @@
       "path": "infrastructure/nginx.conf",
       "blob_sha": "68337ea706bfb53710ff033b6391174860364c1e",
       "role": "local site routing, static assets and sanitized proxy headers",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/README.md",
+      "blob_sha": "865bc68b4e741ce294b12dbcab722f3445202a6d",
+      "role": "clean bootstrap and migration warnings",
       "state": "observed"
     },
     {
@@ -131,6 +131,12 @@
       "path": "infrastructure/tests/test_phase_zero.py",
       "blob_sha": "04054286a60d5a46aef318d10e2b2082e8b55a41",
       "role": "offline provisioning and source tests",
+      "state": "observed"
+    },
+    {
+      "path": "README.md",
+      "blob_sha": "58d712921a228691de52c6e0321ec36404d5a23a",
+      "role": "project entrypoint",
       "state": "observed"
     }
   ],
