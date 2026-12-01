@@ -1,0 +1,24 @@
+# Shopono
+
+> Self-hostable SaaS store-builder scaffold based on Frappe and ERPNext, with database-per-Site tenancy. Current runtime behavior is not established by documentation alone.
+
+Repository-local index. Start with the short context, then follow relevant links. Relative links are resolved against the repository root; this is not a published website endpoint.
+
+## Essential
+- [Start here](document/README.md): task routing and document index.
+- [AI context](document/AI-CONTEXT.md): compact project orientation.
+- [Agent instructions](AGENTS.md): rules for changes.
+- [Project map](document/project-map.json): machine-readable source inventory and task routes.
+- [Status](document/status.md): facts, gaps and evidence.
+
+## Reference
+- [Architecture](document/architecture.md): current and target topology.
+- [Product](document/product.md): scope and invariants.
+- [Operations](document/operations.md): setup and troubleshooting.
+- [Security](document/security.md): isolation and threats.
+- [Contracts](document/contracts.md): implemented vs proposed interfaces.
+- [Testing](document/testing.md): acceptance gates.
+- [Roadmap](document/roadmap.md): ordered work.
+- [Decisions](document/decisions.md): rationale.
+- [Sources](document/sources.md): upstream references and tooling.
+- [Contributing](document/contributing.md): maintenance and handoff.
