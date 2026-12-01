@@ -18,7 +18,7 @@ def request(port, host, path, extra=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8089)
+    parser.add_argument("--port", type=int, default=8090)
     parser.add_argument("sites", nargs="+")
     args = parser.parse_args()
     for site in args.sites:

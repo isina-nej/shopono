@@ -45,8 +45,8 @@ def provision(site, root, admin):
             return
         command = ["bench", "new-site", site, "--db-type", "mariadb",
                    "--db-host", "mariadb", "--db-port", "3306",
-                   "--db-root-username", "root", "--db-root-password", root,
-                   "--mariadb-user-host-login-scope", "%", "--admin-password", admin]
+                   "--db-root-username", "root", "--db-root-password=" + root,
+                   "--mariadb-user-host-login-scope", "%", "--admin-password=" + admin]
         for app in APPS[1:]:
             command.extend(["--install-app", app])
         subprocess.run(command, cwd=BENCH, check=True)

@@ -18,13 +18,13 @@ python3 scripts/smoke-test.py platform.localhost fashion.localhost mobile.localh
 docker compose --env-file .env ps -a
 ```
 
-Open http://platform.localhost:8089 and the two tenant hostnames. Raw 127.0.0.1 requests intentionally fail host validation. Use explicit Host headers. The frontend is bound to 127.0.0.1 only; no direct MariaDB, Redis, backend or WebSocket host ports.
+Open http://platform.localhost:8090 and the two tenant hostnames. Raw 127.0.0.1 requests intentionally fail host validation. Use explicit Host headers. The frontend is bound to 127.0.0.1 only; no direct MariaDB, Redis, backend or WebSocket host ports.
 
 The build uses pinned frappe_docker source and a single apps.json plus dependencies.lock.json. Upstream refs checked before and after build, notably Webshop's moving v16 branch; a moved ref requires deliberate lock review. OS packages, MariaDB/Redis series tags and transitive dependencies are not fully locked.
 
 ## Existing installation warning
 
-Do not run as an in-place migration of existing volumes. Back up every Site, database, config and files; record original image and compose. Existing DB root passwords are not changed by editing .env. Do not regenerate an existing password. New assets handling refuses legacy asset directories and provisioning refuses unmarked Sites. Validate a fresh isolated Compose project first (use distinct COMPOSE_PROJECT_NAME consistently and non-conflicting HTTP_PORT). Never remove old volumes or use down -v. Never adopt incomplete Sites by manually touching the readiness marker.
+Do not run as an in-place migration of existing volumes. Back up every Site, database, config and files; record original image and compose. Existing DB root passwords are not changed by editing .env. Do not regenerate an existing password. New assets handling refuses legacy asset directories and provisioning refuses unmarked Sites. The generated .env defaults to COMPOSE_PROJECT_NAME=shopono-phase-zero and HTTP_PORT=8090 to avoid the old shopono stack on 8089. Check that the selected port and Compose project are unused before starting. Use a fresh Git worktree so the old .env is not reused. Never remove old volumes or use down -v. Never adopt incomplete Sites by manually touching the readiness marker.
 
 ## Daily operation
 

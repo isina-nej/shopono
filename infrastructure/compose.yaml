@@ -1,4 +1,4 @@
-name: shopono
+name: shopono-phase-zero
 x-app: &app
   image: ${FRAPPE_IMAGE:-shopono/commerce:16.61.0-1}
   pull_policy: never
@@ -102,7 +102,7 @@ services:
     stop_signal: SIGQUIT
     stop_grace_period: 15s
     ports:
-      - "127.0.0.1:${HTTP_PORT:-8089}:8080"
+      - "127.0.0.1:${HTTP_PORT:-8090}:8080"
     volumes:
       - sites-data:/home/frappe/frappe-bench/sites:ro
       - ./nginx.conf:/etc/nginx/conf.d/frappe.conf:ro

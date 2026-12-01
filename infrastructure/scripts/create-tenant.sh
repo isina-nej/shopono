@@ -17,5 +17,8 @@ compose=(docker compose --env-file .env)
 "${compose[@]}" up -d --wait --wait-timeout 180 mariadb redis-cache redis-queue
 "${compose[@]}" up -d configurator
 "${compose[@]}" wait configurator
+config_id="$("${compose[@]}" ps -a -q configurator)"
+[[ -n "$config_id" && "$(docker inspect -f '{{.State.ExitCode}}' "$config_id")" == 0 ]] ||
+  { echo "Configurator failed; inspect sanitized logs." >&2; exit 1; }
 "${compose[@]}" run --rm --no-deps -T -e ADMIN_PASSWORD provisioner "$site"
 unset ADMIN_PASSWORD
