@@ -6,6 +6,7 @@ import stat
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("platform_dev",ROOT/"scripts/platform-dev.py")
@@ -57,6 +58,16 @@ class PlatformTests(unittest.TestCase):
                 for key in ("create","write","delete","share"):
                     self.assertFalse(perm.get(key))
         self.assertNotIn("@frappe.whitelist",(pkg.parent/"operator.py").read_text())
+
+    def test_operator_kwargs_python_literal(self):
+        import ast
+        from types import SimpleNamespace
+        with patch.object(p,"compose",return_value=SimpleNamespace(stdout='{"status":"Succeeded"}')) as call:
+            evidence={"http_ping":True}
+            result=p.call_operator("finish",{"job":"abc","attempt":1,"evidence":evidence})
+            args=call.call_args.args
+            self.assertEqual(ast.literal_eval(args[args.index("--kwargs")+1])["evidence"],evidence)
+            self.assertEqual(result["status"],"Succeeded")
 
 if __name__=="__main__":
     unittest.main()

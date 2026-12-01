@@ -29,7 +29,8 @@ def locked(job_name):
     if not row:
         frappe.throw("Provisioning job not found.")
     frappe.db.get_value(TENANT, row.tenant, "name", for_update=True)
-    return frappe.get_doc(TENANT, row.tenant), frappe.get_doc(JOB, row.name)
+    return (frappe.get_doc(TENANT, row.tenant, for_update=True),
+            frappe.get_doc(JOB, row.name, for_update=True))
 
 def change(job_name, action, attempt=None, evidence=None):
     tenant, job = locked(job_name)

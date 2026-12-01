@@ -143,7 +143,7 @@ def start():
 
 def call_operator(method, args):
     result = compose("exec","-T","backend","bench","--site",SITE,"execute",
-                     "commerce_platform.operator."+method,"--kwargs",json.dumps(args),capture=True)
+                     "commerce_platform.operator."+method,"--kwargs",repr(args),capture=True)
     return json.loads(result.stdout.strip())
 
 VERIFY = r"""

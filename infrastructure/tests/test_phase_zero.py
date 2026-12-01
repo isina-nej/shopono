@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
+import os
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -71,6 +72,15 @@ class ProvisionTests(unittest.TestCase):
         with patch.object(p, "installed", return_value=set(p.APPS)), \
              patch.object(p.subprocess, "run") as run:
             p.provision(self.site, self.root, self.admin)
+            run.assert_not_called()
+
+    def test_require_new_refuses_existing_ready_site(self):
+        d = self.bench / "sites" / self.site
+        d.mkdir()
+        (d / ".shopono-ready").touch()
+        with patch.dict(os.environ, {"SHOPONO_REQUIRE_NEW": "1"}), patch.object(p.subprocess, "run") as run:
+            with self.assertRaises(ValueError):
+                p.provision(self.site, self.root, self.admin)
             run.assert_not_called()
 
     def test_failed_install_no_marker(self):
