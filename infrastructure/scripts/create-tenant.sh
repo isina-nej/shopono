@@ -1,13 +1,21 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-
-site="${1:?Usage: create-tenant.sh <tenant-site> [admin-password]}"
-admin_password="${2:-${ADMIN_PASSWORD:?ADMIN_PASSWORD is required}}"
-
-docker compose exec -T backend bench new-site "$site" \
-  --db-root-password "$DB_ROOT_PASSWORD" \
-  --admin-password "$admin_password"
-
-docker compose exec -T backend bench --site "$site" install-app erpnext
-docker compose exec -T backend bench --site "$site" set-config host_name "https://$site"
-echo "Created tenant site $site with an independent database."
+cd "$(dirname "$0")/.."
+[[ $# -eq 1 ]] || { echo "Usage: scripts/create-tenant.sh <name.localhost>" >&2; exit 2; }
+site="$1"
+[[ $site =~ ^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+localhost$ && ${#site} -le 253 ]] ||
+  { echo "Invalid local Site hostname" >&2; exit 2; }
+[[ -f .env ]] || { echo "Run scripts/init-env.sh first" >&2; exit 1; }
+if [[ -z "${ADMIN_PASSWORD:-}" ]]; then
+  [[ -t 0 ]] || { echo "Set ADMIN_PASSWORD in the local environment for non-interactive use." >&2; exit 2; }
+  read -rsp "New unique Site Administrator password (at least 16 characters): " ADMIN_PASSWORD
+  printf '\n' >&2
+fi
+[[ ${#ADMIN_PASSWORD} -ge 16 ]] || { echo "Administrator password too short." >&2; exit 2; }
+export ADMIN_PASSWORD
+compose=(docker compose --env-file .env)
+"${compose[@]}" up -d --wait --wait-timeout 180 mariadb redis-cache redis-queue
+"${compose[@]}" up -d configurator
+"${compose[@]}" wait configurator
+"${compose[@]}" run --rm --no-deps -T -e ADMIN_PASSWORD provisioner "$site"
+unset ADMIN_PASSWORD

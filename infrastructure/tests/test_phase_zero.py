@@ -1,0 +1,119 @@
+"""Offline tests for provisioning decisions and source invariants. No live Docker."""
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def load(name, file):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / file)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+p = load("provision", "provision.py")
+b = load("build_image", "build-image.py")
+
+class ProvisionTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.bench = Path(self.temp.name)
+        (self.bench / "sites").mkdir()
+        self.addCleanup(patch.stopall)
+        patch.object(p, "BENCH", self.bench).start()
+        self.root = "r" * 32
+        self.admin = "a" * 32
+        self.site = "fashion.localhost"
+
+    def test_hostname(self):
+        for name in ("fashion.localhost", "a.b.localhost", "my-store.localhost"):
+            self.assertTrue(p.valid_site(name))
+        for name in ("localhost", "../x.localhost", "A.localhost", "-x.localhost",
+                     "x-.localhost", "x.example.com", "x.localhost/", "x..localhost",
+                     "x.localhost\n", "a" * 64 + ".localhost"):
+            self.assertFalse(p.valid_site(name), name)
+
+    def test_password_policy(self):
+        for value in ("", "short", "change-this-admin-password", "a" * 20 + "\n"):
+            with self.assertRaises(ValueError):
+                p.validate_password(value, "test")
+        with self.assertRaises(ValueError):
+            p.provision(self.site, self.root, self.root)
+
+    def test_provision_installs_in_order_and_marks_ready(self):
+        def fake_run(args, **kwargs):
+            self.assertNotIn("--force", args)
+            self.assertNotIn("--set-default", args)
+            (self.bench / "sites" / self.site).mkdir()
+            self.assertEqual([args[i + 1] for i, v in enumerate(args) if v == "--install-app"],
+                             list(p.APPS[1:]))
+        with patch.object(p.subprocess, "run", side_effect=fake_run), \
+             patch.object(p, "installed", return_value=set(p.APPS)):
+            p.provision(self.site, self.root, self.admin)
+        self.assertTrue((self.bench / "sites" / self.site / ".shopono-ready").is_file())
+
+    def test_existing_unmarked_refused(self):
+        (self.bench / "sites" / self.site).mkdir()
+        with patch.object(p.subprocess, "run") as run:
+            with self.assertRaises(ValueError):
+                p.provision(self.site, self.root, self.admin)
+            run.assert_not_called()
+
+    def test_existing_ready_idempotent(self):
+        d = self.bench / "sites" / self.site
+        d.mkdir()
+        (d / ".shopono-ready").touch()
+        with patch.object(p, "installed", return_value=set(p.APPS)), \
+             patch.object(p.subprocess, "run") as run:
+            p.provision(self.site, self.root, self.admin)
+            run.assert_not_called()
+
+    def test_failed_install_no_marker(self):
+        def fail(*args, **kwargs):
+            (self.bench / "sites" / self.site).mkdir()
+            raise subprocess.CalledProcessError(1, ["bench"])
+        with patch.object(p.subprocess, "run", side_effect=fail):
+            with self.assertRaises(subprocess.CalledProcessError):
+                p.provision(self.site, self.root, self.admin)
+        self.assertFalse((self.bench / "sites" / self.site / ".shopono-ready").exists())
+
+    def test_missing_apps_no_marker(self):
+        def fake_run(*args, **kwargs):
+            (self.bench / "sites" / self.site).mkdir()
+        with patch.object(p.subprocess, "run", side_effect=fake_run), \
+             patch.object(p, "installed", return_value={"frappe"}):
+            with self.assertRaises(ValueError):
+                p.provision(self.site, self.root, self.admin)
+        self.assertFalse((self.bench / "sites" / self.site / ".shopono-ready").exists())
+
+class SourceTests(unittest.TestCase):
+    def test_manifests_match(self):
+        lock = json.loads((ROOT / "dependencies.lock.json").read_text())
+        self.assertEqual(json.loads((ROOT / "apps.json").read_text()),
+                         [{"url": x["url"], "branch": x["branch"]} for x in lock["apps"]])
+        for x in [lock["frappe"], lock["upstream_build"], *lock["apps"]]:
+            self.assertRegex(x["commit"], r"^[a-f0-9]{40}$")
+
+    def test_moved_ref_refused(self):
+        lock = json.loads((ROOT / "dependencies.lock.json").read_text())
+        with patch.object(b, "resolve_ref", return_value="0" * 40):
+            with self.assertRaises(RuntimeError):
+                b.verify(lock)
+
+    def test_shell_syntax(self):
+        for path in (ROOT / "scripts").glob("*.sh"):
+            subprocess.run(["bash", "-n", str(path)], check=True)
+
+    def test_nginx_routing_guards(self):
+        nginx = (ROOT / "nginx.conf").read_text()
+        self.assertEqual(nginx.count("proxy_set_header X-Frappe-Site-Name $shopono_site;"), 2)
+        self.assertIn("if (!-f $document_root/$shopono_site/.shopono-ready)", nginx)
+        self.assertIn("internal;", nginx)
+
+if __name__ == "__main__":
+    unittest.main()

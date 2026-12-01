@@ -1,4 +1,11 @@
 infrastructure/.env
-infrastructure/.pytest_cache/
+infrastructure/.env.*
+!infrastructure/.env.example
 infrastructure/backups/
+**/__pycache__/
+*.pyc
 *.log
+*.pem
+*.key
+*.sql
+*.sql.gz
