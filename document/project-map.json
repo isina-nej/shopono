@@ -15,7 +15,7 @@
     },
     {
       "path": ".gitignore",
-      "blob_sha": "9e22c073a0b1e472f8b999802c0bf12bb8dbdff8",
+      "blob_sha": "7cc6150b756a5817e670708e811253a485210294",
       "role": "excludes local credentials, backups and generated files",
       "state": "observed"
     },
@@ -129,7 +129,7 @@
     },
     {
       "path": "infrastructure/scripts/shop-lab.py",
-      "blob_sha": "d0e9862f798d3cd0bf352d6be367720d0581a530",
+      "blob_sha": "77969287db451a41c2fff3868680f89d0c821793",
       "role": "single-site isolated experimental Shop launcher",
       "state": "observed"
     },
@@ -153,7 +153,7 @@
     },
     {
       "path": "infrastructure/tests/test_shop_lab.py",
-      "blob_sha": "b8749305757c8e13dff2783d47be87fc5d75386c",
+      "blob_sha": "21353289e5183929479beb363fd45bf9cf94aaca",
       "role": "offline lab isolation and failure tests",
       "state": "observed"
     }

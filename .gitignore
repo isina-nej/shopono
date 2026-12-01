@@ -10,3 +10,4 @@ infrastructure/backups/
 *.sql
 *.sql.gz
 infrastructure/.shop-lab/
+infrastructure/.shop-lab-prepare-*/

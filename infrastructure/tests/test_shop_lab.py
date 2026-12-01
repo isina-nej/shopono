@@ -4,6 +4,8 @@ import json
 import os
 from pathlib import Path
 import stat
+import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -62,6 +64,20 @@ class LabTests(unittest.TestCase):
         for text in ("missing", "same same"):
             with self.assertRaises(RuntimeError):
                 lab.replace_once(text, "same", "other")
+
+    @unittest.skipUnless(shutil.which("docker"), "Docker CLI unavailable")
+    def test_native_compose_model(self):
+        if subprocess.run(["docker", "compose", "version"], capture_output=True).returncode:
+            self.skipTest("Compose unavailable")
+        lab.prepare(ROOT, self.dest)
+        model = json.loads(lab.run(["docker", "compose", "-p", lab.PROJECT,
+                                    "--env-file", ".env", "-f", "compose.yaml",
+                                    "--profile", "ops", "config", "--format", "json"],
+                                   lab=self.dest, capture=True).stdout)
+        lab.validate_model(model)
+        model["volumes"]["sites-data"]["name"] = "shopono-phase-zero_sites-data"
+        with self.assertRaises(RuntimeError):
+            lab.validate_model(model)
 
 if __name__ == "__main__":
     unittest.main()

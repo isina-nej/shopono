@@ -36,3 +36,5 @@ CI workflow .github/workflows/phase-zero.yml runs check.sh with REQUIRE_TOOLS=1 
 
 ## Phase-one lab tests
 Offline test_shop_lab.py verifies isolated generated config, app order, secret mode, no base configuration mutation, overwrite refusal, env override sanitization and fail-closed source adaptation. CI outcome must be checked. Runtime gates and theme/authorization checks are defined in [evaluation](shop-engine-evaluation.md); none are claimed passed at authoring time.
+
+The lab native Compose test (when Docker Compose CLI is available) validates the generated model without starting containers and asserts a foreign volume is rejected.

@@ -113,19 +113,43 @@ def compose(*args, env=None, capture=False):
     return run(["docker", "compose", "-p", PROJECT, "--env-file", ".env",
                 "-f", "compose.yaml", *args], env=env, capture=capture)
 
-def check_model():
-    model = json.loads(compose("config", "--format", "json", capture=True).stdout)
+def validate_model(model):
     if model["name"] != PROJECT:
         raise RuntimeError("Unexpected Compose project")
-    for name, service in model["services"].items():
-        if name not in ("mariadb", "redis-cache", "redis-queue") and service["image"] != IMAGE:
-            raise RuntimeError("Unexpected app image: " + name)
-        for binding in service.get("ports", []):
-            if name != "frontend" or str(binding.get("published")) != str(PORT) or binding.get("host_ip") != "127.0.0.1":
+    allowed = {"mariadb", "redis-cache", "redis-queue", "configurator", "backend",
+               "websocket", "frontend", "scheduler", "worker-short", "worker-long", "provisioner"}
+    services = model["services"]
+    # Compose may omit the inactive ops profile from config output.
+    if not (allowed - {"provisioner"} <= set(services) <= allowed):
+        raise RuntimeError("Unexpected service definitions")
+    for name, service in services.items():
+        expected = {"mariadb": ENV["MARIADB_IMAGE"], "redis-cache": ENV["REDIS_IMAGE"],
+                    "redis-queue": ENV["REDIS_IMAGE"]}.get(name, IMAGE)
+        if service.get("image") != expected:
+            raise RuntimeError("Unexpected image: " + name)
+        if service.get("network_mode") or service.get("privileged"):
+            raise RuntimeError("Unexpected privileged or host-network service")
+        bindings = service.get("ports", [])
+        if name == "frontend" and len(bindings) != 1:
+            raise RuntimeError("Expected exactly one frontend port")
+        for binding in bindings:
+            if (name != "frontend" or str(binding.get("published")) != str(PORT)
+                    or binding.get("host_ip") != "127.0.0.1"
+                    or binding.get("target") != 8080):
                 raise RuntimeError("Unexpected published port")
-    for key, volume in model.get("volumes", {}).items():
+    volumes = model.get("volumes", {})
+    if not {"mariadb-data", "redis-queue-data", "sites-data", "logs-data"} <= set(volumes):
+        raise RuntimeError("Missing lab volumes")
+    for key, volume in volumes.items():
         if volume.get("external") or volume.get("name") != PROJECT + "_" + key:
             raise RuntimeError("Unexpected/shared volume: " + key)
+    networks = model.get("networks", {})
+    if set(networks) != {"default"} or networks["default"].get("external") or networks["default"].get("name") != PROJECT + "_default":
+        raise RuntimeError("Unexpected/shared network")
+
+def check_model():
+    model = json.loads(compose("--profile", "ops", "config", "--format", "json", capture=True).stdout)
+    validate_model(model)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
