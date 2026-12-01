@@ -1,2 +1,0 @@
-Shopono GitHub connector permission test.
-Stage: update
