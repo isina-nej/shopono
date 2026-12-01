@@ -11,3 +11,5 @@ infrastructure/backups/
 *.sql.gz
 infrastructure/.shop-lab/
 infrastructure/.shop-lab-prepare-*/
+infrastructure/.platform-dev/
+infrastructure/.platform-dev-prepare-*/

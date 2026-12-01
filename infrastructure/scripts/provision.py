@@ -39,6 +39,8 @@ def provision(site, root, admin):
         if directory.is_symlink() or marker.is_symlink():
             raise ValueError("Unexpected Site symlink")
         if directory.exists():
+            if os.environ.get("SHOPONO_REQUIRE_NEW") == "1":
+                raise ValueError("Site already exists; refusing automatic adoption")
             if not marker.is_file() or not set(APPS).issubset(installed(site)):
                 raise ValueError("Existing or incomplete Site; inspect and recover manually")
             print("Site already provisioned; unchanged:", site)
