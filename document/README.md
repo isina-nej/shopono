@@ -54,3 +54,6 @@ Source and tests describe actual behavior. Runtime claims need execution evidenc
 - [Theme engine](theme-engine.md): product requirements and proposed design.
 - [Control plane](control-plane.md): super-admin, data boundaries and authorization design.
 - [Isolated lab runbook](../infrastructure/labs/shop/README.md): experimental one-Site test environment.
+
+## Native platform MVP
+Read [control-plane](control-plane.md) for implemented scope, local install and operator commands. App source: ../infrastructure/apps/commerce_platform/; platform launch: infrastructure/scripts/platform-dev.py. Do not confuse the isolated experimental Shop lab with the separate platform Site or shared merchant baseline.

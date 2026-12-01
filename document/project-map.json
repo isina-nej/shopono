@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-01",
-  "reviewed_source_commit": "9e9c5ee7d7d2913f21f86c405e2cc807ae1c5519",
-  "stage": "phase-one-shop-engine-evaluation-lab-runtime-unverified",
+  "reviewed_source_commit": "90bdab0563d7c216e5ddb0a6bd0d43e385b7c3a7",
+  "stage": "native-control-plane-mvp-implemented-runtime-unverified",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -15,7 +15,7 @@
     },
     {
       "path": ".gitignore",
-      "blob_sha": "7cc6150b756a5817e670708e811253a485210294",
+      "blob_sha": "8b41a3a2ea40635f9825dbdae8812a566a9a8c59",
       "role": "excludes local credentials, backups and generated files",
       "state": "observed"
     },
@@ -50,10 +50,184 @@
       "state": "placeholder"
     },
     {
+      "path": "infrastructure/apps/commerce_platform/Dockerfile",
+      "blob_sha": "c4efdaa95c85add8c22e337c51e174865be65d55",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
       "path": "infrastructure/apps/commerce_platform/README.md",
-      "blob_sha": "5311740bc6fe9222870eb5ec38fc745216c3fa31",
-      "role": "planned control plane; placeholder",
-      "state": "placeholder"
+      "blob_sha": "c7db07079ae0e14c58f8c9827d6edd6d8d3bb067",
+      "role": "native app entrypoint",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/__init__.py",
+      "blob_sha": "3dc1f76bc69e3f559bee6253b24fc93acee9e1f9",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/api.py",
+      "blob_sha": "0fd8121964a613ae03c5186c96d73d8bac0140ca",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/hooks.py",
+      "blob_sha": "0044f82d7dc8966fa4f9dee6500673ade34ebb9f",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/install.py",
+      "blob_sha": "b9fabb3f6ddc4eba9f09882503540aa2c1d7494d",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/modules.txt",
+      "blob_sha": "6e6437a3101a1e65d7749e172098248e6f765efc",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/operator.py",
+      "blob_sha": "77183b3f9b315c25090e50d6be95305048554159",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/patches.txt",
+      "blob_sha": "4a1f2bbf6416fa1fb64aafa4e475eac9555c9296",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/__init__.py",
+      "blob_sha": "ee45284e156836e331cd51fb02e6072fbb708fad",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/__init__.py",
+      "blob_sha": "6509ff2dba40e33a4f6a124ea44241c7b88516b9",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_audit_event/__init__.py",
+      "blob_sha": "48ca5d5d7c15d35b84c2f38eb1c25656e8c275e2",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_audit_event/shopono_audit_event.json",
+      "blob_sha": "5d6e007d3dfd98829296e95f0d03d2993548eb3b",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_audit_event/shopono_audit_event.py",
+      "blob_sha": "9ca2492cb8a43efe77831b11015c99b9d753cf52",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_provisioning_job/__init__.py",
+      "blob_sha": "48ca5d5d7c15d35b84c2f38eb1c25656e8c275e2",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_provisioning_job/shopono_provisioning_job.json",
+      "blob_sha": "1aebd48843425db2a16f4bac45b4d52b04ce1c2d",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_provisioning_job/shopono_provisioning_job.py",
+      "blob_sha": "258b0f506fd50fdbfac8576f433d7a5125348d2b",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_tenant/__init__.py",
+      "blob_sha": "48ca5d5d7c15d35b84c2f38eb1c25656e8c275e2",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_tenant/shopono_tenant.json",
+      "blob_sha": "6717cc355ff4ded5fe73007530d57dcf2d5f4dc7",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_tenant/shopono_tenant.py",
+      "blob_sha": "bb924666be5a5dc916eb425652342a3ab0b7a228",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_tenant/test_shopono_tenant.py",
+      "blob_sha": "2037393989e9ba72579adeb65a0334c4759df0c7",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/page/__init__.py",
+      "blob_sha": "13feab14d3af4888a00bb9738006632845b19f7a",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/page/shopono_platform/__init__.py",
+      "blob_sha": "f324650e3edbfde9971d40022d4727b250c8d6b6",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/page/shopono_platform/shopono_platform.js",
+      "blob_sha": "97ce31d2ce715561167e6bd6ab22a8eb74dc22db",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/page/shopono_platform/shopono_platform.json",
+      "blob_sha": "9fb715bc57aefa12f1a96210f0cc930d93dbe9bf",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/policy.py",
+      "blob_sha": "b4892c9d86eeb992fba8b9f62cc82a8fcc464bd4",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/security.py",
+      "blob_sha": "1ebb46f1db84230c0239436600fe2a03c780992c",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/service.py",
+      "blob_sha": "c5977870317bd093fb551dc6957e155031dc7cce",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/pyproject.toml",
+      "blob_sha": "2b97a8f5c63c6953afc83076b59337ed8d5e5caf",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/tests/test_policy.py",
+      "blob_sha": "be87225ab710a7dc45c84d6a95e3c4f522eaac74",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
     },
     {
       "path": "infrastructure/compose.yaml",
@@ -93,7 +267,7 @@
     },
     {
       "path": "infrastructure/scripts/check.sh",
-      "blob_sha": "94f054f229a34488bc6f13ce47042932b5adf807",
+      "blob_sha": "660dd0e5738faa5ccbc394e9c64a18f8a043765e",
       "role": "offline tests and optional native validators",
       "state": "observed"
     },
@@ -122,8 +296,14 @@
       "state": "observed"
     },
     {
+      "path": "infrastructure/scripts/platform-dev.py",
+      "blob_sha": "add46c8f5be7b13fe763a258c78dca98f524d6b2",
+      "role": "isolated platform launcher and host provisioning bridge",
+      "state": "observed"
+    },
+    {
       "path": "infrastructure/scripts/provision.py",
-      "blob_sha": "21d612011e6f2c34228a2bc01a33807abeee43f9",
+      "blob_sha": "22e8d298488688ff5302754d2401a8b1d014aad4",
       "role": "serialized privileged Site bootstrap and readiness marker",
       "state": "observed"
     },
@@ -147,8 +327,14 @@
     },
     {
       "path": "infrastructure/tests/test_phase_zero.py",
-      "blob_sha": "04054286a60d5a46aef318d10e2b2082e8b55a41",
+      "blob_sha": "27ab05226029b1347a51ddcd8286af0a179e8e10",
       "role": "offline provisioning and source tests",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/tests/test_platform_dev.py",
+      "blob_sha": "65f1e1d64157d16a77668aa6352bdd57881fb4e1",
+      "role": "platform launcher and permission tests",
       "state": "observed"
     },
     {
@@ -229,10 +415,15 @@
       "infrastructure/tests/test_shop_lab.py"
     ],
     "platform": [
-      "document/product.md",
       "document/control-plane.md",
+      "document/contracts.md",
       "document/security.md",
-      "document/contracts.md"
+      "infrastructure/apps/commerce_platform/README.md",
+      "infrastructure/apps/commerce_platform/commerce_platform/api.py",
+      "infrastructure/apps/commerce_platform/commerce_platform/service.py",
+      "infrastructure/apps/commerce_platform/commerce_platform/operator.py",
+      "infrastructure/scripts/platform-dev.py",
+      "infrastructure/tests/test_platform_dev.py"
     ]
   },
   "context_pack": [
@@ -259,8 +450,8 @@
   "planned_modules": [
     {
       "id": "commerce_platform",
-      "status": "placeholder",
-      "responsibility": "tenant lifecycle, registry, subscriptions, audit"
+      "status": "implemented-initial-mvp-runtime-unverified",
+      "responsibility": "central tenant registry, audited provisioning and Desk page; billing/domain/theme catalog pending"
     },
     {
       "id": "commerce_iran",

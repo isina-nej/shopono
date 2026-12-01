@@ -56,3 +56,6 @@ flowchart TD
 ```
 
 The current provisioner is a manually invoked operator job, not a remote API. Shared Bench is not process-level or resource isolation. Separate deployment groups, domain registry, quotas, observability and public ingress are future work.
+
+## Native platform MVP development topology
+Separate Compose project at 8092, Frappe-only platform Site and own DB; separate phase-zero Webshop merchant stack at 8090; isolated experimental Shop Site at 8091. A local host operator is the only bridge between platform queued jobs and merchant provisioner. No cross-project DB/Redis volumes or HTTP shell. See [control plane](control-plane.md).

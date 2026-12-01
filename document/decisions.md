@@ -25,3 +25,6 @@ Status: implemented in development branch, runtime unverified. Decision: fresh C
 
 ## ADR-007 — evaluate Shop before choosing the storefront engine
 Status: experiment implemented; final engine decision pending. Frappe Shop at fb3282081c50ad2d3d04963e8de1bf94b614547e implements visual Builder pages, merchant admin and theme switching, but is upstream preview and requires bench-wide safe_exec. Keep existing Webshop unchanged. Test Shop only in dedicated single-site Compose project with private synthetic data. Reject shared-tenant deployment until safe data-binding and role controls are demonstrated. Alternatives: Webshop + custom theme layer; Shop with upstream improvements. See [evaluation](shop-engine-evaluation.md).
+
+## ADR-008 — native Frappe control plane and local operator boundary
+Status: implemented first MVP, runtime unverified. Separate Frappe-only platform DB/Bench, native DocTypes and Desk Page with platform-specific roles, local explicit operator CLI for privileged work. Web APIs never execute shell, no remote access to Docker. Use existing Webshop baseline for local provisioning verification while Shop safety gates remain open. Provisioned is a local readiness state, not public active. Defer real suspension/deletion and automated worker reconciliation until actual routing and security semantics are designed.

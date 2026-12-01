@@ -26,3 +26,6 @@ Local Docker/old data state, candidate image build compatibility, actual provisi
 
 ## Phase-one work initiated
 Frappe Shop lab code added; prepare/build/start/smoke commands available. Lab has dedicated Compose project shopono-shop-lab, image and volumes, port 8091, single allowed Site. No Shop image built or real Site/merchant tested yet. Shared Webshop configuration unchanged. Explicit merchant/theme/platform requirements recorded. Engine selection and super-admin implementation remain open. See [evaluation](shop-engine-evaluation.md).
+
+## Control-plane MVP
+SAAS-01 now partially implemented: commerce_platform native app, three DocTypes, native Desk Page, roles, request/retry and local claim/finish/fail. Dedicated platform dev launcher plus operator bridge for running phase-zero Webshop merchant stack. No real platform install or bridge run yet. Shop lab S1 passed and basic routes/theme switch verified by user; initial intermittent timeouts and authenticated tests unresolved. Prior phase-zero Webshop runtime gates are not established by Shop lab evidence. See [control-plane](control-plane.md).

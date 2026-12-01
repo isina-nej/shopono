@@ -14,3 +14,6 @@ Next action: run clean isolated Docker build and runtime gates. Do not migrate o
 
 ## Updated product gates
 Phase 1 includes isolated Frappe Shop vs Webshop assessment. Run phase-zero runtime gates first or in parallel in separate environments. Then require successful theme switch/return, draft/publish and least-privilege merchant test before engine selection. Phase 3 control plane must implement central registry and audited lifecycle; Phase 4 merchant dashboard; Phase 5 theme engine acceptance before Iran integrations. See [theme engine](theme-engine.md) and [control plane](control-plane.md).
+
+## Progress update
+Shop lab user-reported build, installation, basic routes and theme switch/return passed (S1 and partial S2/S4). Native platform MVP code now implemented in parallel with unresolved commerce evaluation. Next: isolated platform build/install and end-to-end job test with two synthetic tenants on Webshop baseline; verify actual permissions/DB isolation. Subsequent phases add merchant-safe theme editing, lifecycle actions, plans/domains and subscriptions.

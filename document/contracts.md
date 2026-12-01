@@ -34,3 +34,6 @@ stateDiagram-v2
 ```
 
 Current manual provisioner only handles new and already-ready Sites; incomplete Sites require manual review, not automated rollback. Future platform API must validate identity, reserve domain atomically, maintain auditable job state and reconcile failure. Version contracts when implemented; authorization from verified principal and tenant context, not client tenant ID.
+
+## Native platform MVP interfaces
+commerce_platform.api.overview GET (Owner/Operator), request_store POST (slug, display_name; Owner/Operator), retry POST (job; Owner only). Responses contain job/state metadata only. Local non-whitelisted commerce_platform.operator.inspect/claim/finish/fail (Administrator CLI, no HTTP) enforce state and attempt. Finish requires all five boolean evidence checks. Native DocTypes Shopono Tenant, Shopono Provisioning Job, Shopono Audit Event. No root/admin passwords, arbitrary URLs or shell commands in API payload. See [control plane](control-plane.md).

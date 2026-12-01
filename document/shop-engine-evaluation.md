@@ -30,3 +30,10 @@ Source: [hooks](https://github.com/frappe/shop/blob/fb3282081c50ad2d3d04963e8de1
 No production use unless S1–S9 are satisfied or reviewed alternative is selected.
 
 Lab: [runbook](../infrastructure/labs/shop/README.md). Upstream E2E tests are reference, not results from Shopono. Use synthetic data and trusted local operator only. Webshop remains default.
+
+## User-reported local runtime evidence (2026-12-01)
+- Custom image built successfully: shopono/shop-lab:fb328208, reported manifest list SHA256 84fb6c8e47ee5f0afa63ca5edda674b50997685a0c1fde01a093f5fb4a3ac11f. Installed app versions frappe 16.61.0, erpnext 16.61.0, payments 16.0.2, builder 1.40.1, shop 0.0.1. Configurator exited 0; nine services up; ping, protected route, unknown Host rejection and home HTTP 200 passed.
+- User CLI route test 1: four 30s timeouts (/, /shop, /builder, /products); cart 200 in 8.356s, checkout/login 200, /app 301. Repeat: home 0.433s, shop 0.290s, builder 0.260s, products 0.424s, cart 0.389s, checkout 0.457s, login 0.318s (all 200); /app 301. Route status does not establish authenticated UI functionality; timeout cause unresolved.
+- Theme catalog returned frappe and dot, 11 pages each. CLI apply_theme dot -> active_theme dot -> home HTTP 200 in 0.763589s; apply_theme frappe -> active_theme frappe -> home HTTP 200 in 0.523212s. Confirms basic switch/return, not preservation of edits, atomicity or UI least-privilege.
+- Reported local image disk usage 8.86 GB, content 1.76 GB; MariaDB directory 290 MB; idle sample containers approx 431 MiB. Not load or sizing benchmark.
+S1 passed as user-reported build evidence; S2/S4 partially passed; S3 and S5–S9 open. No production authorization. No automatic adoption of Frappe Shop into shared merchant Bench.

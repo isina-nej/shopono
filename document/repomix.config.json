@@ -19,7 +19,8 @@
     "infrastructure/apps/*/README.md",
     "infrastructure/dependencies.lock.json",
     "infrastructure/scripts/*.py",
-    "infrastructure/tests/*.py"
+    "infrastructure/tests/*.py",
+    "infrastructure/apps/commerce_platform/**"
   ],
   "ignore": {
     "useGitignore": true,

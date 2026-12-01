@@ -1,15 +1,43 @@
-# Super-admin and control plane (proposed, not implemented)
+# Super-admin and control plane
 
-Dedicated platform Site/database stores registry metadata, not merchants' product/order/customer records. Each merchant Site has its own DB credentials and files. One shared application codebase across eligible Sites; deployment groups may be added for isolation.
+## Implemented MVP v0.1.0 (runtime unverified)
+Native Frappe application at infrastructure/apps/commerce_platform. Dedicated Frappe-only Site platform-dev.localhost and independent MariaDB/Redis/volumes/network (project shopono-platform-dev, loopback 8092). Uses a lightweight derivative of the previously built local Shop lab image; only frappe and commerce_platform are installed in the platform Site, and Bench server scripts are explicitly disabled. No cross-Site DB access, no Docker socket in web containers. No merchant data in central DB.
 
-## Roles
-Platform Owner: platform configuration, operator roles, plan/theme catalog and tenant lifecycle. Platform Operator: limited provisioning/health and backup jobs. Support: time-limited, tenant-scoped, audited access with reason. Merchant Owner: own store configuration and staff roles, no platform privileges. Merchant Staff: explicit commerce/appearance permissions. Shopper: public store and own records only.
+| Native DocType | Fields / constraints |
+|---|---|
+| Shopono Tenant | Site hostname unique, display name, status |
+| Shopono Provisioning Job | unique tenant, job status, attempt, sanitized result |
+| Shopono Audit Event | tenant, job, actor, action, attempt, native creation timestamp |
 
-## Planned models
-Tenant (stable UUID, unique Site/host, deployment group, lifecycle state, owner ref), Domain (normalized unique hostname, verification), Plan/Subscription, Provisioning Job (idempotency key, state, attempt, error summary), Theme Catalog (version, checksum, eligibility), Audit Event (actor, tenant, action, result, timestamp), Backup metadata. No plaintext DB root/merchant credentials in metadata.
+Platform Owner and Platform Operator are separate roles. Both have read/report/select access to native lists/forms and permission to queue a request; only Owner retries failed jobs. No create/write/delete/share grants on these DocTypes. Trusted Administrator assigns roles through Frappe Users; no implicit grant to merchants. Administrator is trusted and can bypass ordinary permissions, so audit is append-only for ordinary roles, not cryptographic or DBA-proof.
 
-## Lifecycle and isolation
-Register -> validate/reserve -> queued provision -> create independent Site DB -> install engine -> assign least-privilege merchant -> health check -> active. Failure recorded and reconciled; suspend routing and access with explicit semantics, no automatic deletion. Restore and migrations are privileged operator jobs. No Docker socket in public app; separate local worker boundary with constrained arguments, audit and idempotency.
+Native Desk Page Shopono Super Admin displays counts, recent jobs, links to DocType forms/lists, request dialog and Owner retry. Server-side role/site/config guards apply to every web API. Non-whitelisted local Administrator-only functions inspect/claim/finish/fail. DB row locking and unique reservation protect job transitions. No password in platform DB or API.
 
-## MVP acceptance
-Create two independent stores; central list/status/health without reading customer data; suspend/reactivate only target; prove no merchant can enumerate or operate on another tenant or platform. Verify role authorization on server, not just UI. Support access must be short-lived, attributable and revocable. Central interface cannot claim tenant isolation until real DB and negative access tests pass.
+## Local setup
+Existing lab image shopono/shop-lab:fb328208 required. No rebuilding the heavy base image if it is already present. Reserve project shopono-platform-dev and port 8092 for this dev environment. From repository root:
+```bash
+python3 infrastructure/scripts/platform-dev.py prepare
+python3 infrastructure/scripts/platform-dev.py build
+python3 infrastructure/scripts/platform-dev.py start
+python3 infrastructure/scripts/platform-dev.py status
+```
+Open http://platform-dev.localhost:8092/desk/shopono-platform after login as Administrator (complete Frappe initial setup if prompted); alternatively search Shopono Super Admin in Desk. Strong unique platform admin password entered privately. Build includes app code through editable Python install; new image and app installation not yet exercised. Existing workspace is never overwritten; when restarting existing Site, password prompt does not reset existing password. Stop using platform-dev.py stop, preserving volumes. No public bind.
+
+## Request and execute
+Use Desk Request store (e.g. fashion-test). This only reserves name and queues a job. Open job details and copy its name. For real creation, separately prepare and run the existing phase-zero Webshop merchant stack with its own .env, shopono/commerce:16.61.0-1 image and loopback port 8090; use updated provision.py from this branch. See [infrastructure README](../infrastructure/README.md). Never target Shop lab or platform Bench.
+```bash
+python3 infrastructure/scripts/platform-dev.py provision --job JOB_ID --merchant-dir infrastructure
+```
+Explicit local operator prompt for new merchant Administrator password. Bridge validates project/image/ports/volumes/network, checks server scripts disabled, claims job, invokes existing provisioner under filesystem lock with REQUIRE_NEW, verifies readiness marker, distinct configured DB name/user among other Sites on that Bench, installed apps and HTTP ping. Records success/failed attempt through local CLI. This is config/readiness verification, not authenticated cross-tenant DB grant proof. No auto-adoption of existing Site; if partial Site or failed final acknowledgment remains, stop and reconcile manually; retry does not remove existing data. Running jobs interrupted by host failure require manual reconciliation. No auto-retry or worker lease expiry yet.
+
+```mermaid
+stateDiagram-v2
+  [*] --> Requested
+  Requested --> Provisioning: operator claims
+  Provisioning --> Provisioned: verified local readiness
+  Provisioning --> Failed: local error
+  Failed --> Requested: owner retries
+```
+
+## Remaining product requirements
+Merchant Owner/Staff and Support with scoped audit; public domain routing/verification; active/suspended lifecycle tied to real access; subscriptions/plans; theme catalog and per-tenant customization; backups/restores; automatic background execution with constrained service identity and reconciliation; authenticated negative isolation tests; Shop engine security evaluation. Do not simulate suspension or activation by changing a status field only. Do not expose platform API or host bridge publicly. Shop remains experimental on separate single-Site Bench.
