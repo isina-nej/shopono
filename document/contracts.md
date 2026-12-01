@@ -1,22 +1,23 @@
 # Interfaces and data contracts
 
-## Implemented / source-observed
-No custom Python, JS, API, DocType or schema in repository. Frappe's upstream APIs are not Shopono-defined APIs.
-
-| Interface | Input | Observed behavior |
+## Source-observed local interfaces
+| Interface | Input | Behavior |
 |---|---|---|
-| Docker Compose | infrastructure/.env | Ten service definitions; defaults in .env.example |
-| create-site.sh | optional site argument or SITE_NAME, ADMIN_PASSWORD, DB_ROOT_PASSWORD | Inside bench: checks list-apps, new-site installs erpnext, sets default |
-| create-tenant.sh | site argument, optional admin password, exported ADMIN_PASSWORD/DB_ROOT_PASSWORD | Host script: compose exec new-site, install erpnext, set host_name |
-| HTTP | host HTTP_PORT default 8089 | nginx -> backend:8000 |
-| Socket.IO | /socket.io, host port 9000 also mapped | nginx -> websocket:9000 |
+| init-env.sh | absent .env | exclusive creation; random DB root secret, mode 0600 |
+| build-image.py | .env, apps.json, dependencies.lock.json | verifies refs, official upstream build, tags image after checks |
+| create-site.sh | optional local hostname; SITE_NAME from Compose | platform wrapper |
+| create-tenant.sh | local hostname, password prompt or local ADMIN_PASSWORD env | waits for DB/Redis/configurator; invokes operator provisioner |
+| provision.py | hostname, DB_ROOT_PASSWORD and ADMIN_PASSWORD | validates, serializes, creates Site and installs apps, verifies then marks ready |
+| nginx | HTTP localhost:8090 default; validated *.localhost Host | edge Site routing and static assets; unknown/unready returns 404 |
+| backup-site.sh | local hostname | invokes Bench backup with files |
+| smoke-test.py | site names, optional --port | ping/negative HTTP probes |
 
-These interfaces are observed definitions, not proof they work. See [status](status.md).
+No custom API, DocType or schema is implemented in repository. Frappe upstream APIs are not Shopono-defined APIs.
 
-## Proposed domain model (not present)
+## Proposed domain contracts
 Platform Site: Tenant (stable id, site, owner, deployment group, lifecycle state), Domain (unique normalized hostname, verification state), Provisioning Job (idempotency key, step, attempt, error summary), Plan/Subscription, Audit Event, Backup metadata. Do not persist DB root secrets in tenant records.
 
-Tenant Site: use ERPNext/Webshop entities for product, stock, customer, order and invoice where possible; avoid duplicate source of truth. Payment reference and provider event need unique constraints; monetary base and conversion must be specified per provider. Iran currency direction: store canonical currency explicitly, integer minor/base amounts where appropriate, display toman with explicit conversion.
+Tenant Site: use ERPNext/Webshop entities for product, stock, customer, order and invoice where possible. Payment reference/provider event need unique constraints; monetary base and conversion must be specified per provider. Iran currency direction: canonical currency explicitly, integer minor/base amounts where appropriate, display toman with explicit conversion.
 
 ## Proposed lifecycle
 ```mermaid
@@ -28,11 +29,8 @@ stateDiagram-v2
   Failed --> Provisioning: controlled retry
   Active --> Suspended
   Suspended --> Active
-  Suspended --> Deleting: authorized retention policy
+  Suspended --> Deleting
   Deleting --> Deleted
 ```
 
-Provisioning must validate domain, reserve identity atomically, create Site/database, install pinned apps, create merchant roles, verify health and activate. On failure record the completed steps and reconcile safely; never blindly delete or recreate an existing site.
-
-## API policy (proposed)
-Define versioned contracts only when implementation starts; authorization derives from verified principal and tenant context, not a client-supplied tenant id. Idempotency for provisioning/payments. Document error shapes, permission checks, event schema and audit trail alongside tests. No fictitious OpenAPI routes in this snapshot.
+Current manual provisioner only handles new and already-ready Sites; incomplete Sites require manual review, not automated rollback. Future platform API must validate identity, reserve domain atomically, maintain auditable job state and reconcile failure. Version contracts when implemented; authorization from verified principal and tenant context, not client tenant ID.

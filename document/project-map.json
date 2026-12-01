@@ -2,39 +2,33 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-01",
-  "reviewed_source_commit": "e1027dcabe03767a3219dbb38d8fca6d70bcf4b8",
-  "stage": "infrastructure-scaffold",
+  "reviewed_source_commit": "224b516146e41843f8ab2f9491e1dc95670f11da",
+  "stage": "phase-zero-local-infrastructure-implemented-runtime-unverified",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
     {
-      "path": ".gitignore",
-      "blob_sha": "985c31b2aad0791b782edcb67a440bcb02246100",
-      "role": "ignored local artifacts",
+      "path": ".github/workflows/phase-zero.yml",
+      "blob_sha": "a8a692832370083886468e745fff9943f8581382",
+      "role": "read-only CI workflow for static and mock checks",
       "state": "observed"
     },
     {
-      "path": "README.md",
-      "blob_sha": "89f49bf450836710fd512a9438ef4e7641ad2949",
-      "role": "root project introduction",
+      "path": ".gitignore",
+      "blob_sha": "118310e8348f473d165a209bc2fcb975f00f0c1c",
+      "role": "excludes local credentials, backups and generated files",
       "state": "observed"
     },
     {
       "path": "infrastructure/.env.example",
-      "blob_sha": "b281ad5b8f4df0cf5748780ade4cbfad28d58a84",
-      "role": "runtime configuration placeholders",
-      "state": "observed"
-    },
-    {
-      "path": "infrastructure/README.md",
-      "blob_sha": "cfd90b2febeeb8dd515d277a32e9b8b407fe848f",
-      "role": "historical bootstrap guidance",
+      "blob_sha": "0ebd76c08440535741900daefbd32e9d04f4b0ff",
+      "role": "isolated local project and port configuration; no real secret",
       "state": "observed"
     },
     {
       "path": "infrastructure/apps.json",
-      "blob_sha": "b3ee20f97cf372fa092e2b696095436adb66ebc7",
-      "role": "upstream app manifest",
+      "blob_sha": "758139f7de2f78e4c4ec3e7e9129d01dd4c082f8",
+      "role": "canonical upstream applications manifest",
       "state": "observed"
     },
     {
@@ -51,38 +45,98 @@
     },
     {
       "path": "infrastructure/compose.yaml",
-      "blob_sha": "71f24a3025f4bfe7f966432434a52385f8519114",
-      "role": "ten Docker service definitions",
+      "blob_sha": "da71a3771cf3b29f07d678250e24eb5fa21312e4",
+      "role": "11 service definitions; 9 long-running and two one-shot/profiled jobs",
       "state": "observed"
     },
     {
-      "path": "infrastructure/images/custom/Dockerfile",
-      "blob_sha": "c9371a43096fe9aa0988b34f48417ad4c0028584",
-      "role": "candidate custom image build",
-      "state": "observed"
-    },
-    {
-      "path": "infrastructure/images/custom/apps.json",
-      "blob_sha": "995ab8b394567746130d978852b337f10c3b9e88",
-      "role": "secondary extra-app manifest",
+      "path": "infrastructure/dependencies.lock.json",
+      "blob_sha": "9c1cd36e27eb23df0be5f19e9fb0f0d163b09007",
+      "role": "checked upstream Git refs and build recipe revision",
       "state": "observed"
     },
     {
       "path": "infrastructure/nginx.conf",
-      "blob_sha": "85adffdd9e502739f1146f57aedd643c423ebbb7",
-      "role": "reverse proxy, assets and websocket",
+      "blob_sha": "68337ea706bfb53710ff033b6391174860364c1e",
+      "role": "local site routing, static assets and sanitized proxy headers",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/README.md",
+      "blob_sha": "865bc68b4e741ce294b12dbcab722f3445202a6d",
+      "role": "clean bootstrap and migration warnings",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/scripts/backup-site.sh",
+      "blob_sha": "48baba5405abcacfe0cae43feabf079c1dbec997",
+      "role": "operator-triggered Site backup",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/scripts/build-image.py",
+      "blob_sha": "2419b9ff80111b6628027419d3b9a8b08ef9a927",
+      "role": "official custom image builder and ref verification",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/scripts/check.sh",
+      "blob_sha": "94f054f229a34488bc6f13ce47042932b5adf807",
+      "role": "offline tests and optional native validators",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/scripts/configure.sh",
+      "blob_sha": "dff51ad5573746269f4ee126456368762f3aaf01",
+      "role": "shared Bench configuration and safe assets link",
       "state": "observed"
     },
     {
       "path": "infrastructure/scripts/create-site.sh",
-      "blob_sha": "2ef56eb1d2a832593444c2c8200c0cf8e599dc03",
-      "role": "platform Site bootstrap",
+      "blob_sha": "c699c87aa70f1bf2df7aeaef00563f5efa60c232",
+      "role": "platform bootstrap wrapper",
       "state": "observed"
     },
     {
       "path": "infrastructure/scripts/create-tenant.sh",
-      "blob_sha": "cc01d04190cb03fa97ce086080e1301931db5fe1",
-      "role": "host tenant bootstrap",
+      "blob_sha": "e134f607ed81597d3ec86be5f9c9d4c4d2f368c4",
+      "role": "operator provisioning wrapper with readiness checks",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/scripts/init-env.sh",
+      "blob_sha": "dc16e7a4a9de8c39048ed1428aee51516e028c10",
+      "role": "exclusive random-secret environment initialization",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/scripts/provision.py",
+      "blob_sha": "21d612011e6f2c34228a2bc01a33807abeee43f9",
+      "role": "serialized privileged Site bootstrap and readiness marker",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/scripts/smoke-test.py",
+      "blob_sha": "48d08a9bd48826f6162b77d61f073a6872736283",
+      "role": "read-only runtime HTTP checks",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/tests/test_nginx_edge.py",
+      "blob_sha": "c87985d0fcf8c95c456b6a59be0f57aab66b9cab",
+      "role": "real nginx with synthetic files and mock backend",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/tests/test_phase_zero.py",
+      "blob_sha": "04054286a60d5a46aef318d10e2b2082e8b55a41",
+      "role": "offline provisioning and source tests",
+      "state": "observed"
+    },
+    {
+      "path": "README.md",
+      "blob_sha": "58d712921a228691de52c6e0321ec36404d5a23a",
+      "role": "project entrypoint",
       "state": "observed"
     }
   ],
@@ -96,7 +150,8 @@
     "frontend",
     "scheduler",
     "worker-short",
-    "worker-long"
+    "worker-long",
+    "provisioner"
   ],
   "task_routes": {
     "onboard": [
@@ -109,9 +164,12 @@
       "document/operations.md",
       "document/stack.md",
       "document/testing.md",
+      "infrastructure/README.md",
       "infrastructure/compose.yaml",
       "infrastructure/nginx.conf",
-      "infrastructure/scripts/create-site.sh"
+      "infrastructure/scripts/configure.sh",
+      "infrastructure/scripts/create-site.sh",
+      "infrastructure/scripts/check.sh"
     ],
     "tenant": [
       "document/architecture.md",
@@ -119,7 +177,9 @@
       "document/contracts.md",
       "document/decisions.md",
       "document/testing.md",
-      "infrastructure/scripts/create-tenant.sh"
+      "infrastructure/scripts/create-tenant.sh",
+      "infrastructure/scripts/provision.py",
+      "infrastructure/tests/test_nginx_edge.py"
     ],
     "feature": [
       "document/product.md",
@@ -132,14 +192,15 @@
       "document/sources.md",
       "document/testing.md",
       "infrastructure/apps.json",
-      "infrastructure/images/custom/Dockerfile",
-      "infrastructure/images/custom/apps.json"
+      "infrastructure/dependencies.lock.json",
+      "infrastructure/scripts/build-image.py"
     ],
     "review": [
       "AGENTS.md",
       "document/contributing.md",
       "document/status.md",
-      "document/testing.md"
+      "document/testing.md",
+      "infrastructure/scripts/check.sh"
     ]
   },
   "context_pack": [

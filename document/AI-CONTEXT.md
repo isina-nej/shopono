@@ -1,25 +1,24 @@
 # Shopono — compact AI context
 
-Baseline: `e1027dcabe03767a3219dbb38d8fca6d70bcf4b8` (2026-12-01). Read this first, then [status](status.md) and the task route in [project-map.json](project-map.json).
+Reviewed source: `224b516146e41843f8ab2f9491e1dc95670f11da` (2026-12-01). Read [status](status.md) and task route in [project-map.json](project-map.json).
 
-## Mission and non-negotiables
-Self-hostable Shopify-like SaaS store-builder, not a marketplace. One shared codebase/Bench per deployment group; each merchant store is a Frappe Site with its own database and site files. Separate central platform Site for control-plane metadata. Persian/Iran commerce support is a goal. Prefer open-source, no mandatory paid tooling.
+## Mission and invariants
+Self-hosted Shopify-like SaaS store builder, not a marketplace. Shared code/image per Bench, database and files per Frappe Site, separate central platform Site. Iran commerce support is planned. No mandatory paid tooling. Never assume untested runtime or cross-tenant security.
 
-## What exists
-13 source files at baseline: root README and gitignore; infrastructure README, env template, compose, nginx config, two app manifests, a Dockerfile, two shell scripts and two app README placeholders. Compose defines **10 services**: mariadb, redis-cache, redis-queue, configurator (one-shot), backend, websocket, frontend, scheduler, worker-short, worker-long. Stock Frappe/ERPNext v16 image is the default. MariaDB 11.8; Redis 7 Alpine; Nginx 1.27 Alpine. Host HTTP default 8089; backend 8000, frontend 8080, websocket 9000. Site example platform.localhost. There is no custom app implementation or CI workflow at baseline.
+## Current implementation
+Phase-zero local infrastructure on development/phase-zero. Compose has 11 definitions: MariaDB, two Redis, configurator (one-shot), Gunicorn backend, same-image nginx frontend, WebSocket, scheduler, short and long workers, and an operator-only provisioner (ops profile). Default new Compose project shopono-phase-zero, host loopback port 8090; no published DB/Redis/backend/websocket ports. Old volumes must not be reused automatically.
 
-## Read relevant entry points
-- Infrastructure composition: `infrastructure/compose.yaml`, `infrastructure/.env.example`.
-- Reverse proxy and assets: `infrastructure/nginx.conf`.
-- Site bootstrap: `infrastructure/scripts/create-site.sh`; tenant bootstrap: `infrastructure/scripts/create-tenant.sh`.
-- Extra apps: `infrastructure/apps.json`, `infrastructure/images/custom/{Dockerfile,apps.json}`.
-- Planned custom apps: `infrastructure/apps/commerce_platform/README.md`, `infrastructure/apps/commerce_iran/README.md`.
+Custom image via pinned official frappe_docker builder; Frappe and ERPNext v16.61.0, Payments v16.0.2, Webshop version-16 checked commit, Builder v1.40.1. Build remains unverified. Single apps.json and dependencies.lock.json; build checks moving refs before and after. MariaDB 11.8 and Redis 7 series tags are mutable.
 
-## Current blockers
-Configurator combines folded YAML with a shell heredoc; review/replace using official bench set-config pattern. Host tenant script assumes exported env vars. Site creation and custom image need end-to-end testing. Compose uses dev bench serve and standalone nginx; assets/headers need review. Webshop, Payments, Builder are not installed by provisioning scripts. No control plane, tenant automation, business API, license or production readiness proven.
+Provisioner validates *.localhost hostnames/passwords, serializes jobs with flock, installs ERPNext/Payments/Webshop/Builder, verifies installed apps, then creates .shopono-ready. Existing unmarked Sites refused, no force/drop/reinstall. Nginx rejects unknown/incomplete Sites, overwrites Site header and restricts protected routes. DB root credential is absent from web/backend/worker environments; local Docker operators remain trusted. No public deployment/TLS/custom domains yet.
 
-## Target direction (not implemented)
-Shared image, platform registry and privileged provisioning worker, independent Site DBs, merchant/storefront UX, payment/shipping/localization, backups and observability. Protect tenant routing, secrets and file access. Never expose Docker socket or DB root to web handlers.
+## Source entrypoints
+- infrastructure/compose.yaml, .env.example, nginx.conf, README.md
+- infrastructure/apps.json, dependencies.lock.json, scripts/build-image.py
+- scripts/init-env.sh, configure.sh, create-site.sh, create-tenant.sh, provision.py (under infrastructure/)
+- scripts/check.sh, smoke-test.py, backup-site.sh and tests/
 
-## Working contract
-Follow root AGENTS.md. Do not invent APIs, schema, runtime success or completion percentages. Check current source and upstream version before changes. Prefer topic branches. Verify with `python3 document/tools/context.py --check`; runtime acceptance in [testing](testing.md). Report exact tests and limitations; update knowledge files with source changes.
+## Evidence and gaps
+12 offline/mock tests passed in local isolated fixture; exact source hashes checked. Real nginx syntax and synthetic edge routing tested. Full image build, Compose native validation, Site creation, database isolation, checkout, WebSocket and backups/restore not verified. No custom Python Frappe apps, API or control plane; commerce_platform and commerce_iran are README placeholders. See [testing](testing.md) and [roadmap](roadmap.md).
+
+Follow root AGENTS.md. Do not merge/deploy or use destructive operations without approval. Use `bash infrastructure/scripts/check.sh` and update docs/fingerprints on changes.

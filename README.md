@@ -1,16 +1,5 @@
 # Shopono
 
-فاز اول فروشگاه‌ساز Shopono بر پایه Frappe و ERPNext در مسیر
-`infrastructure/` آماده شده است.
+Self-hosted SaaS store-builder scaffold based on Frappe/ERPNext v16. One shared application image and separate database per Site. Control plane and Iran integration are planned, not implemented.
 
-## معماری اجراشده
-
-- یک image مشترک Frappe/ERPNext
-- یک Bench مشترک برای همه Siteها
-- MariaDB با دیتابیس مستقل برای هر Site
-- Redis جدا برای cache و queue
-- WebSocket، Scheduler و Workerهای short/long
-- Nginx روی پورت توسعه 8089
-
-راهنمای اجرای Docker در
-[`infrastructure/README.md`](infrastructure/README.md) قرار دارد.
+Start with [engineering knowledge base](document/README.md), [infrastructure setup](infrastructure/README.md) and [status](document/status.md). Phase-zero changes target local development; runtime and production acceptance require testing.

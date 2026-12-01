@@ -1,8 +1,8 @@
 # Shopono Engineering Knowledge Base
 
-**Start here for developers and AI agents.** Language: English for portable engineering context; Persian product overview below. Baseline: main commit `e1027dcabe03767a3219dbb38d8fca6d70bcf4b8`, reviewed 2026-12-01. The documentation branch adds knowledge files only.
+**Start here for developers and AI agents.** Language: English for portable engineering context; Persian product overview below. Reviewed source commit `224b516146e41843f8ab2f9491e1dc95670f11da` (2026-12-01), phase-zero local infrastructure changes; full Docker runtime not verified.
 
-Shopono یک فروشگاه‌ساز SaaS خودمیزبان است، نه مارکت‌پلیس. هسته مشترک Frappe/ERPNext، دیتابیس مستقل هر فروشگاه، مدیریت مرکزی و بومی‌سازی ایران هدف پروژه است. در نسخه فعلی فقط اسکلت زیرساخت وجود دارد.
+Shopono یک فروشگاه‌ساز SaaS خودمیزبان است، نه مارکت‌پلیس. هسته مشترک Frappe/ERPNext، دیتابیس مستقل هر فروشگاه، مدیریت مرکزی و بومی‌سازی ایران هدف پروژه است. زیرساخت محلی فاز صفر اصلاح شده، ولی اجرای کامل Docker و کنترل‌پلین SaaS هنوز تأیید نشده‌اند.
 
 ## Read by task (progressive disclosure)
 

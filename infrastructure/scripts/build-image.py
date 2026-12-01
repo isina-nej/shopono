@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Build via pinned upstream frappe_docker; refuse moved application refs."""
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def run(args, **kwargs):
+    return subprocess.run(args, check=True, text=True, **kwargs)
+
+def resolve_ref(entry):
+    ref = entry["ref"]
+    lines = run(["git", "ls-remote", "--exit-code", entry["url"], ref, ref + "^{}"],
+                capture_output=True).stdout.splitlines()
+    values = {line.split()[1]: line.split()[0] for line in lines}
+    return values.get(ref + "^{}", values.get(ref))
+
+def verify(lock):
+    for entry in [lock["frappe"], *lock["apps"]]:
+        if resolve_ref(entry) != entry["commit"]:
+            raise RuntimeError("Upstream ref moved: " + entry["url"] + " " + entry["ref"] +
+                               "; review compatibility and update lock deliberately")
+
+def main():
+    lock_bytes = (ROOT / "dependencies.lock.json").read_bytes()
+    lock = json.loads(lock_bytes)
+    manifest = json.loads((ROOT / "apps.json").read_text())
+    if manifest != [{"url": x["url"], "branch": x["branch"]} for x in lock["apps"]]:
+        raise RuntimeError("apps.json differs from dependency lock")
+    if not (ROOT / ".env").is_file():
+        raise RuntimeError("Run scripts/init-env.sh first")
+    cfg = run(["docker", "compose", "--env-file", str(ROOT / ".env"),
+               "-f", str(ROOT / "compose.yaml"), "config", "--format", "json"],
+              capture_output=True)
+    tag = json.loads(cfg.stdout)["services"]["backend"]["image"]
+    verify(lock)
+    with tempfile.TemporaryDirectory(prefix="shopono-frappe-docker-") as tmp:
+        run(["git", "init", "-q", tmp])
+        run(["git", "-C", tmp, "fetch", "--depth=1", lock["upstream_build"]["url"],
+             lock["upstream_build"]["commit"]])
+        run(["git", "-C", tmp, "checkout", "--detach", "FETCH_HEAD"])
+        revision = run(["git", "-C", tmp, "rev-parse", "HEAD"], capture_output=True).stdout.strip()
+        if revision != lock["upstream_build"]["commit"]:
+            raise RuntimeError("Unexpected upstream builder revision")
+        with tempfile.TemporaryDirectory(prefix="shopono-iid-") as iid_dir:
+            iid = Path(iid_dir) / "image-id"
+            run(["docker", "build", "--pull", "--no-cache",
+                 "--iidfile", str(iid), "--build-arg", "FRAPPE_BRANCH=" + lock["frappe"]["branch"],
+                 "--build-arg", "CACHE_BUST=" + hashlib.sha256(lock_bytes).hexdigest(),
+                 "--secret", "id=apps_json,src=" + str(ROOT / "apps.json"),
+                 "-f", str(Path(tmp) / "images/custom/Containerfile"), tmp])
+            verify(lock)
+            image_id = iid.read_text().strip()
+            run(["docker", "tag", image_id, tag])
+            print("Built", tag, image_id, "; runtime validation still required.")
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError, RuntimeError, subprocess.CalledProcessError) as exc:
+        print("Build failed:", type(exc).__name__ if isinstance(exc, subprocess.CalledProcessError) else str(exc),
+              file=sys.stderr)
+        sys.exit(1)

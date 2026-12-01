@@ -1,37 +1,35 @@
 # Verification and acceptance
 
-Separate static checks from runtime checks. A successful docs check does not imply Shopono runs.
+Reviewed source `224b516146e41843f8ab2f9491e1dc95670f11da`. Separate static/mock evidence from runtime.
 
-## Documentation checks (implemented tooling)
+## Run offline suite
+From repository root:
 ```bash
+python3 -m unittest discover -s infrastructure/tests -v
+bash infrastructure/scripts/check.sh
 python3 document/tools/context.py --check
-python3 document/tools/context.py --route infra
-python3 document/tools/context.py --pack > /tmp/shopono-context.md
 ```
-Check validates local link targets, task paths, source inventory and reviewed blob fingerprints. Export is allowlisted. No external Python dependencies.
+check.sh runs unit tests and docs checker; validates native Compose model when available and nginx syntax when available. REQUIRE_TOOLS=1 makes missing native validators an error. It uses synthetic config, no DB/images started.
 
-## Static source checks (run after infrastructure changes)
-```bash
-bash -n infrastructure/scripts/create-site.sh
-bash -n infrastructure/scripts/create-tenant.sh
-cd infrastructure
-docker compose --env-file .env config --quiet
-```
-Run Docker commands only with a valid local .env. Shell syntax and Compose parsing do not prove successful setup.
+## Recorded evidence (2026-12-01)
+- Python 3.13 isolated fixture; 12 unittest cases passed (11 provision/build/syntax/guard checks and one nginx integration test with multiple assertions). Test copies matched GitHub blob hashes; final provisioning, nginx, shell and manifest inputs checked.
+- Nginx 1.26.3 native syntax check passed. Real nginx + synthetic files and mock backend tested local Site routing, unknown/incomplete Host, forged headers, protected path, attachment and assets. Only fixture paths/ports/upstreams substituted.
+- init-env generated 64 hex characters and file mode 0600; repeated init refused overwrite; default project/port isolation checked.
+- Shell wrappers rejected invalid hostname. Initial synthetic nginx harness failed because root-launched worker could not traverse mode-0700 fixture; fixed fixture permissions, no production data involved; final test passed.
+- Full Git clone unavailable (DNS); Docker Engine/Compose absent in test environment. Native docker compose config, image build, app installation and live Site smoke tests NOT run. This file is not proof of CI execution.
 
-## Runtime gates (planned; disposable environment)
+## Runtime gates
 | Gate | Expected evidence |
 |---|---|
-| R1 | Custom image builds; exact app versions recorded |
-| R2 | Configurator exits 0; required shared config keys correct |
-| R3 | Platform Site and two tenant Sites created; distinct DBs and credentials |
+| R1 | Custom image builds; exact app versions and digest recorded |
+| R2 | Configurator exits 0; required shared config keys and assets present |
+| R3 | Platform and two tenant Sites created; distinct DBs and credentials |
 | R4 | HTTP ping, static assets, WebSocket and worker job succeed |
-| R5 | Webshop product -> cart -> test checkout -> order |
-| R6 | Negative isolation tests for data, sessions, files and spoofed host |
+| R5 | Product -> cart -> test checkout -> order |
+| R6 | Negative isolation for data, sessions, files and spoofed host |
 | R7 | Independent backup and restore, migration rehearsal |
-| R8 | Provisioning retry, duplicate request and cleanup behavior |
+| R8 | Provisioning retry, duplicate request and recovery |
 
-No runtime gate is marked passed until exact commands, environment, commit/image, outcome and relevant sanitized evidence are recorded. Use synthetic tenant data only.
+All R1–R8 remain open. After clean bootstrap run `python3 infrastructure/scripts/smoke-test.py platform.localhost fashion.localhost mobile.localhost`; this only tests read-only ping/protected/unknown-host. Authenticated tests need synthetic tenant data. Record commands, versions, outcome and sanitized evidence.
 
-## Test evidence template
-Date; source commit; image digests/app versions; environment; command; expected result; actual result; PASS/FAIL/SKIPPED; artifact or sanitized log location; follow-up.
+CI workflow .github/workflows/phase-zero.yml runs check.sh with REQUIRE_TOOLS=1 on development branch pushes and pull requests. CI does not build the image or start real Sites. Check actual run outcome rather than assuming success.
