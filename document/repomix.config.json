@@ -1,0 +1,43 @@
+{
+  "$schema": "https://repomix.com/schemas/latest/schema.json",
+  "output": {
+    "style": "markdown",
+    "compress": true
+  },
+  "include": [
+    "AGENTS.md",
+    "README.md",
+    "llms.txt",
+    "document/**/*.md",
+    "document/project-map.json",
+    "infrastructure/README.md",
+    "infrastructure/compose.yaml",
+    "infrastructure/.env.example",
+    "infrastructure/apps.json",
+    "infrastructure/nginx.conf",
+    "infrastructure/scripts/*.sh",
+    "infrastructure/images/custom/Dockerfile",
+    "infrastructure/images/custom/apps.json",
+    "infrastructure/apps/*/README.md"
+  ],
+  "ignore": {
+    "useGitignore": true,
+    "useDefaultPatterns": true,
+    "customPatterns": [
+      "**/.env",
+      "**/.env.*",
+      "!infrastructure/.env.example",
+      "**/site_config.json",
+      "**/common_site_config.json",
+      "**/sites/**",
+      "**/backups/**",
+      "**/*.sql*",
+      "**/*.pem",
+      "**/*.key",
+      "**/*.log"
+    ]
+  },
+  "security": {
+    "enableSecurityCheck": true
+  }
+}

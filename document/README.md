@@ -1,0 +1,50 @@
+# Shopono Engineering Knowledge Base
+
+**Start here for developers and AI agents.** Language: English for portable engineering context; Persian product overview below. Baseline: main commit `e1027dcabe03767a3219dbb38d8fca6d70bcf4b8`, reviewed 2026-12-01. The documentation branch adds knowledge files only.
+
+Shopono یک فروشگاه‌ساز SaaS خودمیزبان است، نه مارکت‌پلیس. هسته مشترک Frappe/ERPNext، دیتابیس مستقل هر فروشگاه، مدیریت مرکزی و بومی‌سازی ایران هدف پروژه است. در نسخه فعلی فقط اسکلت زیرساخت وجود دارد.
+
+## Read by task (progressive disclosure)
+
+| Task | Read in order |
+|---|---|
+| New contributor / AI session | [AI context](AI-CONTEXT.md), [status](status.md), [project map](project-map.json) |
+| Docker / setup / incidents | [architecture](architecture.md), [operations](operations.md), [testing](testing.md) |
+| Tenant isolation / security | [architecture](architecture.md), [security](security.md), [decisions](decisions.md), [testing](testing.md) |
+| SaaS feature / new module | [product](product.md), [contracts](contracts.md), [roadmap](roadmap.md), [decisions](decisions.md) |
+| Change dependencies | [stack](stack.md), [sources](sources.md), [testing](testing.md) |
+| Document / review / handoff | [contributing](contributing.md), [sources](sources.md) |
+
+## Knowledge inventory
+
+- [AI-CONTEXT.md](AI-CONTEXT.md): compact, stable orientation.
+- [project-map.json](project-map.json): paths, responsibilities, task routes, snapshot fingerprints.
+- [status.md](status.md): verified source facts, open issues and unknowns.
+- [product.md](product.md): personas, goals, MVP and exclusions.
+- [architecture.md](architecture.md): C4-inspired diagrams and boundaries.
+- [stack.md](stack.md): dependency versions and upstream evidence.
+- [contracts.md](contracts.md): actual interfaces and proposed domain contracts.
+- [operations.md](operations.md): safe operational runbook.
+- [security.md](security.md): threats and acceptance scenarios.
+- [testing.md](testing.md): evidence-based verification plan.
+- [roadmap.md](roadmap.md): dependency-ordered backlog.
+- [decisions.md](decisions.md): lightweight architecture decision records.
+- [contributing.md](contributing.md): workflow, ownership and freshness.
+- [sources.md](sources.md): authoritative references and optional tools.
+- [tools/context.py](tools/context.py): local checker, routing and context export.
+
+## Zero-dependency tooling
+
+From the repository root (Python 3.9+ and Git):
+
+```bash
+python3 document/tools/context.py --check
+python3 document/tools/context.py --route tenant
+python3 document/tools/context.py --pack > /tmp/shopono-context.md
+```
+
+The check compares reviewed Git blob fingerprints against tracked source files and validates local Markdown links and map references. A failed check means review/update docs, not that the application necessarily fails. Export uses only an explicit allowlist of documentation files; inspect the result before sharing. Never add secrets to docs. No paid service, vector database, or AI-specific runtime is required.
+
+## Truth hierarchy
+
+Source and tests describe actual behavior. Runtime claims need execution evidence. Decisions explain rationale; proposals are not implementation. Status labels: **observed**, **verified runtime**, **proposed**, **unknown**. These docs are a starting map, not authority to skip relevant source inspection.

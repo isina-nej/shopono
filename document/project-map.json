@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "project": "Shopono",
+  "reviewed_on": "2026-12-01",
+  "reviewed_source_commit": "e1027dcabe03767a3219dbb38d8fca6d70bcf4b8",
+  "stage": "infrastructure-scaffold",
+  "runtime_verified": false,
+  "entrypoint": "document/AI-CONTEXT.md",
+  "source_files": [
+    {
+      "path": ".gitignore",
+      "blob_sha": "985c31b2aad0791b782edcb67a440bcb02246100",
+      "role": "ignored local artifacts",
+      "state": "observed"
+    },
+    {
+      "path": "README.md",
+      "blob_sha": "89f49bf450836710fd512a9438ef4e7641ad2949",
+      "role": "root project introduction",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/.env.example",
+      "blob_sha": "b281ad5b8f4df0cf5748780ade4cbfad28d58a84",
+      "role": "runtime configuration placeholders",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/README.md",
+      "blob_sha": "cfd90b2febeeb8dd515d277a32e9b8b407fe848f",
+      "role": "historical bootstrap guidance",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps.json",
+      "blob_sha": "b3ee20f97cf372fa092e2b696095436adb66ebc7",
+      "role": "upstream app manifest",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_iran/README.md",
+      "blob_sha": "d608a74bfa7f37b2c2f5431f7614ead4ef323080",
+      "role": "planned localization app; placeholder",
+      "state": "placeholder"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/README.md",
+      "blob_sha": "5311740bc6fe9222870eb5ec38fc745216c3fa31",
+      "role": "planned control plane; placeholder",
+      "state": "placeholder"
+    },
+    {
+      "path": "infrastructure/compose.yaml",
+      "blob_sha": "71f24a3025f4bfe7f966432434a52385f8519114",
+      "role": "ten Docker service definitions",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/images/custom/Dockerfile",
+      "blob_sha": "c9371a43096fe9aa0988b34f48417ad4c0028584",
+      "role": "candidate custom image build",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/images/custom/apps.json",
+      "blob_sha": "995ab8b394567746130d978852b337f10c3b9e88",
+      "role": "secondary extra-app manifest",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/nginx.conf",
+      "blob_sha": "85adffdd9e502739f1146f57aedd643c423ebbb7",
+      "role": "reverse proxy, assets and websocket",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/scripts/create-site.sh",
+      "blob_sha": "2ef56eb1d2a832593444c2c8200c0cf8e599dc03",
+      "role": "platform Site bootstrap",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/scripts/create-tenant.sh",
+      "blob_sha": "cc01d04190cb03fa97ce086080e1301931db5fe1",
+      "role": "host tenant bootstrap",
+      "state": "observed"
+    }
+  ],
+  "services": [
+    "mariadb",
+    "redis-cache",
+    "redis-queue",
+    "configurator",
+    "backend",
+    "websocket",
+    "frontend",
+    "scheduler",
+    "worker-short",
+    "worker-long"
+  ],
+  "task_routes": {
+    "onboard": [
+      "document/AI-CONTEXT.md",
+      "document/status.md",
+      "document/product.md"
+    ],
+    "infra": [
+      "document/architecture.md",
+      "document/operations.md",
+      "document/stack.md",
+      "document/testing.md",
+      "infrastructure/compose.yaml",
+      "infrastructure/nginx.conf",
+      "infrastructure/scripts/create-site.sh"
+    ],
+    "tenant": [
+      "document/architecture.md",
+      "document/security.md",
+      "document/contracts.md",
+      "document/decisions.md",
+      "document/testing.md",
+      "infrastructure/scripts/create-tenant.sh"
+    ],
+    "feature": [
+      "document/product.md",
+      "document/contracts.md",
+      "document/roadmap.md",
+      "document/decisions.md"
+    ],
+    "dependencies": [
+      "document/stack.md",
+      "document/sources.md",
+      "document/testing.md",
+      "infrastructure/apps.json",
+      "infrastructure/images/custom/Dockerfile",
+      "infrastructure/images/custom/apps.json"
+    ],
+    "review": [
+      "AGENTS.md",
+      "document/contributing.md",
+      "document/status.md",
+      "document/testing.md"
+    ]
+  },
+  "context_pack": [
+    "AGENTS.md",
+    "document/README.md",
+    "document/AI-CONTEXT.md",
+    "document/project-map.json",
+    "document/status.md",
+    "document/product.md",
+    "document/architecture.md",
+    "document/stack.md",
+    "document/contracts.md",
+    "document/operations.md",
+    "document/security.md",
+    "document/testing.md",
+    "document/roadmap.md",
+    "document/decisions.md",
+    "document/contributing.md",
+    "document/sources.md"
+  ],
+  "planned_modules": [
+    {
+      "id": "commerce_platform",
+      "status": "placeholder",
+      "responsibility": "tenant lifecycle, registry, subscriptions, audit"
+    },
+    {
+      "id": "commerce_iran",
+      "status": "placeholder",
+      "responsibility": "localization and Iran integrations"
+    }
+  ],
+  "invariants": [
+    "shared codebase",
+    "one database per Site",
+    "separate platform control plane",
+    "no cross-tenant data access",
+    "no mandatory paid tooling"
+  ]
+}
