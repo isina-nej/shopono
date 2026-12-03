@@ -115,6 +115,25 @@ class SourceTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 b.verify(lock)
 
+    def test_wkhtmltopdf_download_retry_patch(self):
+        original = "curl -fsSLO https://github.com/wkhtmltopdf/packaging/releases/download/$WKHTMLTOPDF_VERSION/$downloaded_file"
+        source = "FROM base\n" + original + "\nRUN curl -fsSLO https://example.invalid/other\n"
+        patched = b.harden_download(source)
+        self.assertIn("--retry 4 --retry-all-errors --retry-delay 2", patched)
+        self.assertIn("--connect-timeout 30 --max-time 300", patched)
+        self.assertIn("curl -fsSLO https://example.invalid/other", patched)
+        self.assertNotIn("--insecure", patched)
+        self.assertNotIn(" -k ", patched)
+        self.assertEqual(patched.count("https://github.com/wkhtmltopdf/packaging/releases/download/$WKHTMLTOPDF_VERSION/$downloaded_file"), 1)
+        with self.assertRaises(RuntimeError):
+            b.harden_download("FROM base")
+        with self.assertRaises(RuntimeError):
+            b.harden_download(original + "\n" + original)
+
+    def test_build_cache_explicit_opt_in(self):
+        self.assertEqual(b.cache_flags(False), ["--no-cache"])
+        self.assertEqual(b.cache_flags(True), [])
+
     def test_shell_syntax(self):
         for path in (ROOT / "scripts").glob("*.sh"):
             subprocess.run(["bash", "-n", str(path)], check=True)

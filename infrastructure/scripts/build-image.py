@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build via pinned upstream frappe_docker; refuse moved application refs."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -25,7 +26,24 @@ def verify(lock):
             raise RuntimeError("Upstream ref moved: " + entry["url"] + " " + entry["ref"] +
                                "; review compatibility and update lock deliberately")
 
+def harden_download(containerfile):
+    """Apply one reviewed local patch to the pinned upstream recipe."""
+    original = "curl -fsSLO https://github.com/wkhtmltopdf/packaging/releases/download/$WKHTMLTOPDF_VERSION/$downloaded_file"
+    replacement = "curl --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 30 --max-time 300 -fsSLO https://github.com/wkhtmltopdf/packaging/releases/download/$WKHTMLTOPDF_VERSION/$downloaded_file"
+    if containerfile.count(original) != 1:
+        raise RuntimeError("Pinned wkhtmltopdf download instruction changed; review builder patch")
+    return containerfile.replace(original, replacement, 1)
+
+
+def cache_flags(reuse_cache):
+    return [] if reuse_cache else ["--no-cache"]
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--reuse-cache", action="store_true",
+                        help="Reuse local BuildKit layers for a development retry")
+    args = parser.parse_args()
     lock_bytes = (ROOT / "dependencies.lock.json").read_bytes()
     lock = json.loads(lock_bytes)
     manifest = json.loads((ROOT / "apps.json").read_text())
@@ -46,13 +64,16 @@ def main():
         revision = run(["git", "-C", tmp, "rev-parse", "HEAD"], capture_output=True).stdout.strip()
         if revision != lock["upstream_build"]["commit"]:
             raise RuntimeError("Unexpected upstream builder revision")
+        containerfile = Path(tmp) / "images/custom/Containerfile"
+        containerfile.write_text(harden_download(containerfile.read_text()))
+        print("Using reviewed wkhtmltopdf download retry patch (TLS verification unchanged).", flush=True)
         with tempfile.TemporaryDirectory(prefix="shopono-iid-") as iid_dir:
             iid = Path(iid_dir) / "image-id"
-            run(["docker", "build", "--pull", "--no-cache",
+            run(["docker", "build", "--pull", *cache_flags(args.reuse_cache),
                  "--iidfile", str(iid), "--build-arg", "FRAPPE_BRANCH=" + lock["frappe"]["branch"],
                  "--build-arg", "CACHE_BUST=" + hashlib.sha256(lock_bytes).hexdigest(),
                  "--secret", "id=apps_json,src=" + str(ROOT / "apps.json"),
-                 "-f", str(Path(tmp) / "images/custom/Containerfile"), tmp])
+                 "-f", str(containerfile), tmp])
             verify(lock)
             image_id = iid.read_text().strip()
             run(["docker", "tag", image_id, tag])
