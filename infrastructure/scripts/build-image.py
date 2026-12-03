@@ -11,7 +11,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 
 def run(args, **kwargs):
-    return subprocess.run(args, check=True, text=True, **kwargs)
+    return subprocess.run(args, check=kwargs.pop('check', True), text=True, **kwargs)
 
 def resolve_ref(entry):
     ref = entry["ref"]
@@ -55,10 +55,130 @@ def cache_flags(reuse_cache):
     return [] if reuse_cache else ["--no-cache"]
 
 
+LAB_IMAGE = "shopono/shop-lab:fb328208"
+LAB_DIGEST = "84fb6c8e47ee5f0afa63ca5edda674b50997685a0c1fde01a093f5fb4a3ac11f"
+WEB_IMAGE = "shopono/commerce:16.61.0-1"
+
+# This Dockerfile deliberately has no external syntax directive.
+# Keep the already-built framework assets. Only build Webshop's two bundles.
+LAB_DOCKERFILE = r"""FROM shopono/shop-lab:fb328208
+USER frappe
+WORKDIR /home/frappe/frappe-bench
+ENV PATH=/home/frappe/.nvm/current/bin:$PATH
+ENV UV_HTTP_CONNECT_TIMEOUT=45 UV_HTTP_TIMEOUT=120 UV_HTTP_RETRIES=8 UV_CONCURRENT_DOWNLOADS=4
+COPY --chown=frappe:0 webshop apps/webshop
+COPY --chown=frappe:0 asset-check.py /tmp/shopono-asset-check.py
+RUN set -eu; \
+    node --version; yarn --version; \
+    test -d apps/frappe/node_modules; test -d assets; \
+    test ! -e sites/assets; test ! -L sites/assets; \
+    env/bin/python -m pip uninstall -y shop; \
+    rm -rf apps/shop assets/shop; \
+    uv pip install --no-deps --python env/bin/python -e apps/webshop; \
+    printf 'frappe\nerpnext\npayments\nbuilder\nwebshop\n' > sites/apps.txt; \
+    ln -s /home/frappe/frappe-bench/assets sites/assets; \
+    ln -s /home/frappe/frappe-bench/apps/webshop/webshop/public assets/webshop; \
+    env/bin/python /tmp/shopono-asset-check.py prepare; \
+    cd apps/frappe; \
+    FRAPPE_DOCKER_BUILD=1 CI=1 yarn run production --apps webshop; \
+    cd /home/frappe/frappe-bench; \
+    env/bin/python /tmp/shopono-asset-check.py verify; \
+    rm sites/assets
+"""
+
+LAB_ASSET_CHECK = r"""import importlib.util
+import json
+from pathlib import Path
+import sys
+
+root = Path("/home/frappe/frappe-bench")
+assets = root / "assets"
+snapshot = Path("/tmp/shopono-prior-assets.json")
+names = ("assets.json", "assets-rtl.json")
+def load(name):
+    p = assets / name
+    return json.loads(p.read_text()) if p.is_file() else {}
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+if sys.argv[1] == "prepare":
+    old = {}
+    require((assets / "assets.json").is_file(), "Missing framework asset manifest")
+    for name in names:
+        current = load(name)
+        old[name] = {k:v for k,v in current.items()
+                     if not (isinstance(v,str) and v.startswith("/assets/shop/"))}
+        (assets / name).write_text(json.dumps(old[name], indent=2))
+    snapshot.write_text(json.dumps(old))
+elif sys.argv[1] == "verify":
+    previous = json.loads(snapshot.read_text())
+    for name in names:
+        current = load(name)
+        require(all(current.get(k)==v for k,v in previous[name].items()),
+                "Existing framework asset manifest changed: "+name)
+    # The normal Frappe esbuild task produces both LTR and RTL CSS.
+    for name, key in (("assets.json", "web.bundle.js"),
+                      ("assets.json", "webshop-web.bundle.css"),
+                      ("assets-rtl.json", "rtl_webshop-web.bundle.css")):
+        v = load(name).get(key, "")
+        require(isinstance(v,str) and v.startswith("/assets/webshop/"),
+                "Missing Webshop bundle mapping: "+key)
+        file = root / v.lstrip("/")
+        require(file.is_file() and file.stat().st_size>0, "Missing Webshop bundle file: "+key)
+    require(importlib.util.find_spec("webshop") is not None, "Webshop not importable")
+    require(importlib.util.find_spec("shop") is None, "Shop still importable")
+    require({p.name for p in (root/"apps").iterdir() if p.is_dir()} ==
+            {"frappe","erpnext","payments","builder","webshop"}, "Unexpected application directories")
+    print("Webshop assets and app isolation verified")
+else:
+    raise RuntimeError("Unknown verification mode")
+"""
+
+def verify_lab_base():
+    ids = run(["docker","image","ls","--no-trunc","--format","{{.ID}}",LAB_IMAGE],
+              capture_output=True).stdout.split()
+    if [x.removeprefix("sha256:") for x in ids] != [LAB_DIGEST]:
+        raise RuntimeError("Local Shop Lab image differs from recorded manifest; review before reuse")
+
+
+def build_from_lab(lock, tag):
+    """Explicit local development fallback, not the canonical clean build."""
+    if tag != WEB_IMAGE or {x["url"].rsplit("/",1)[-1] for x in lock["apps"]} != {"erpnext","payments","webshop","builder"}:
+        raise RuntimeError("Local fallback is restricted to the Webshop merchant image")
+    if run(["docker","image","inspect",tag],capture_output=True,check=False).returncode == 0:
+        raise RuntimeError("Merchant image already exists; refusing to overwrite it")
+    verify_lab_base()
+    entry = next(x for x in lock["apps"] if x["url"]=="https://github.com/frappe/webshop")
+    with tempfile.TemporaryDirectory(prefix="shopono-merchant-from-lab-") as tmp:
+        work = Path(tmp)
+        app = work/"webshop"
+        run(["git","init","-q",str(app)])
+        run(["git","-C",str(app),"fetch","--depth=1",entry["url"],entry["commit"]])
+        run(["git","-C",str(app),"checkout","--detach","FETCH_HEAD"])
+        if run(["git","-C",str(app),"rev-parse","HEAD"],capture_output=True).stdout.strip()!=entry["commit"]:
+            raise RuntimeError("Unexpected Webshop checkout")
+        import shutil
+        shutil.rmtree(app/".git")
+        (work/"Dockerfile").write_text(LAB_DOCKERFILE)
+        (work/"asset-check.py").write_text(LAB_ASSET_CHECK)
+        iid = work/"image-id"
+        run(["docker","build","--pull=false","--iidfile",str(iid),str(work)])
+        verify_lab_base()
+        verify(lock)
+        image_id = iid.read_text().strip()
+        run(["docker","run","--rm","--pull=never","--network","none","--entrypoint","/bin/sh",
+             image_id,"-c","cd /home/frappe/frappe-bench && env/bin/python /tmp/shopono-asset-check.py verify"])
+        run(["docker","tag",image_id,tag])
+        print("Built local development fallback",tag,image_id,"; Site provisioning still requires validation.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reuse-cache", action="store_true",
                         help="Reuse local BuildKit layers for a development retry")
+    parser.add_argument("--from-shop-lab", action="store_true",
+                        help="Build development merchant image from the verified local Shop Lab image")
     args = parser.parse_args()
     lock_bytes = (ROOT / "dependencies.lock.json").read_bytes()
     lock = json.loads(lock_bytes)
@@ -72,6 +192,8 @@ def main():
               capture_output=True)
     tag = json.loads(cfg.stdout)["services"]["backend"]["image"]
     verify(lock)
+    if args.from_shop_lab:
+        return build_from_lab(lock, tag)
     with tempfile.TemporaryDirectory(prefix="shopono-frappe-docker-") as tmp:
         run(["git", "init", "-q", tmp])
         run(["git", "-C", tmp, "fetch", "--depth=1", lock["upstream_build"]["url"],

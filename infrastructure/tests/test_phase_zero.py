@@ -155,6 +155,24 @@ class SourceTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             b.harden_python_downloads(fixture + "\n" + fixture)
 
+    def test_lab_derivative_recipe_is_local_and_targeted(self):
+        recipe = b.LAB_DOCKERFILE
+        self.assertTrue(recipe.startswith("FROM shopono/shop-lab:fb328208\n"))
+        self.assertNotIn("# syntax=", recipe)
+        self.assertIn("uv pip install --no-deps", recipe)
+        self.assertIn("yarn run production --apps webshop", recipe)
+        self.assertIn("env/bin/python -m pip uninstall -y shop", recipe)
+        self.assertIn("asset-check.py verify", recipe)
+        compile(b.LAB_ASSET_CHECK, "<asset-check>", "exec")
+
+    def test_lab_base_requires_recorded_image(self):
+        from types import SimpleNamespace
+        with patch.object(b,"run",return_value=SimpleNamespace(stdout="sha256:"+b.LAB_DIGEST+"\n")):
+            b.verify_lab_base()
+        with patch.object(b,"run",return_value=SimpleNamespace(stdout="sha256:"+"0"*64)):
+            with self.assertRaises(RuntimeError):
+                b.verify_lab_base()
+
     def test_build_cache_explicit_opt_in(self):
         self.assertEqual(b.cache_flags(False), ["--no-cache"])
         self.assertEqual(b.cache_flags(True), [])
