@@ -28,3 +28,6 @@ Status: experiment implemented; final engine decision pending. Frappe Shop at fb
 
 ## ADR-008 — native Frappe control plane and local operator boundary
 Status: implemented first MVP, runtime unverified. Separate Frappe-only platform DB/Bench, native DocTypes and Desk Page with platform-specific roles, local explicit operator CLI for privileged work. Web APIs never execute shell, no remote access to Docker. Use existing Webshop baseline for local provisioning verification while Shop safety gates remain open. Provisioned is a local readiness state, not public active. Defer real suspension/deletion and automated worker reconciliation until actual routing and security semantics are designed.
+
+## ADR-009 — staged acceptance before automation
+Use one safe local B1 script for read-only inspection, opt-in native tests on a fresh isolated DB, and explicit two-store provisioning against a pre-existing, verified Webshop baseline. No mutation of live Shop lab; no test runner on existing control-plane DB. No secrets in report. Native tests and live DB grant checks are gates, not assumed successful. Do not begin unattended privileged provisioning until lifecycle and crash recovery boundaries are reviewed.

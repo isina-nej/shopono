@@ -34,3 +34,6 @@ Production requires trusted TLS ingress, domain allowlist, secrets management, r
 
 ## Platform local dev
 Use [control-plane runbook](control-plane.md); dedicated project shopono-platform-dev at 8092, Frappe-only Site, reuses local Shop lab base image but independent volumes. The host bridge targets existing phase-zero Webshop at 8090, not Shop lab 8091. Never print generated .env. Do not delete partial Sites or retry an ambiguous job without reconciliation.
+
+## A1 local handoff
+Use [A1/B1](a1-b1.md) to verify existing dev stacks, or create a dedicated scratch platform test project. The scratch project uses a different image, Compose name and volumes; success stops it without volume deletion. Failed attempts retain data for diagnosis; never blindly remove volumes or retry ambiguous requests.

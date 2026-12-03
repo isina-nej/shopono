@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-01",
-  "reviewed_source_commit": "90bdab0563d7c216e5ddb0a6bd0d43e385b7c3a7",
-  "stage": "native-control-plane-mvp-implemented-runtime-unverified",
+  "reviewed_source_commit": "5eee7fba7fcd80414d46dc1fc861c68243497273",
+  "stage": "a1-stabilization-code-implemented-platform-bootstrap-user-verified",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -15,7 +15,7 @@
     },
     {
       "path": ".gitignore",
-      "blob_sha": "8b41a3a2ea40635f9825dbdae8812a566a9a8c59",
+      "blob_sha": "845e9507ee83da7b820bbf7000d0632a92c1a6f9",
       "role": "excludes local credentials, backups and generated files",
       "state": "observed"
     },
@@ -171,7 +171,7 @@
     },
     {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_tenant/test_shopono_tenant.py",
-      "blob_sha": "2037393989e9ba72579adeb65a0334c4759df0c7",
+      "blob_sha": "4040efe62e7559319903717fc908b3470dff87f6",
       "role": "native control-plane application source or fixture",
       "state": "observed"
     },
@@ -207,7 +207,7 @@
     },
     {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/security.py",
-      "blob_sha": "1ebb46f1db84230c0239436600fe2a03c780992c",
+      "blob_sha": "354a4ee03f1b52ee674e45f2f4f067a5f7bd1165",
       "role": "native control-plane application source or fixture",
       "state": "observed"
     },
@@ -254,6 +254,12 @@
       "state": "observed"
     },
     {
+      "path": "infrastructure/scripts/a1-acceptance.py",
+      "blob_sha": "d4ab3b4d9f8e5a5bd3893ecc6441919071c4153c",
+      "role": "B1 acceptance launcher and live checks",
+      "state": "observed"
+    },
+    {
       "path": "infrastructure/scripts/backup-site.sh",
       "blob_sha": "48baba5405abcacfe0cae43feabf079c1dbec997",
       "role": "operator-triggered Site backup",
@@ -297,7 +303,7 @@
     },
     {
       "path": "infrastructure/scripts/platform-dev.py",
-      "blob_sha": "add46c8f5be7b13fe763a258c78dca98f524d6b2",
+      "blob_sha": "aca8363a2876d197a0187dec4e3454b538b16fd0",
       "role": "isolated platform launcher and host provisioning bridge",
       "state": "observed"
     },
@@ -317,6 +323,12 @@
       "path": "infrastructure/scripts/smoke-test.py",
       "blob_sha": "48d08a9bd48826f6162b77d61f073a6872736283",
       "role": "read-only runtime HTTP checks",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/tests/test_a1_acceptance.py",
+      "blob_sha": "2a0aa463789f3ec52bd8f14dc86ffb784212ca22",
+      "role": "A1 acceptance offline tests",
       "state": "observed"
     },
     {
@@ -424,6 +436,13 @@
       "infrastructure/apps/commerce_platform/commerce_platform/operator.py",
       "infrastructure/scripts/platform-dev.py",
       "infrastructure/tests/test_platform_dev.py"
+    ],
+    "acceptance": [
+      "document/a1-b1.md",
+      "document/testing.md",
+      "document/status.md",
+      "infrastructure/scripts/a1-acceptance.py",
+      "infrastructure/tests/test_a1_acceptance.py"
     ]
   },
   "context_pack": [
@@ -445,12 +464,13 @@
     "document/sources.md",
     "document/shop-engine-evaluation.md",
     "document/theme-engine.md",
-    "document/control-plane.md"
+    "document/control-plane.md",
+    "document/a1-b1.md"
   ],
   "planned_modules": [
     {
       "id": "commerce_platform",
-      "status": "implemented-initial-mvp-runtime-unverified",
+      "status": "initial-mvp-user-reported-bootstrap-passed-acceptance-pending",
       "responsibility": "central tenant registry, audited provisioning and Desk page; billing/domain/theme catalog pending"
     },
     {

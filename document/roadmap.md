@@ -17,3 +17,6 @@ Phase 1 includes isolated Frappe Shop vs Webshop assessment. Run phase-zero runt
 
 ## Progress update
 Shop lab user-reported build, installation, basic routes and theme switch/return passed (S1 and partial S2/S4). Native platform MVP code now implemented in parallel with unresolved commerce evaluation. Next: isolated platform build/install and end-to-end job test with two synthetic tenants on Webshop baseline; verify actual permissions/DB isolation. Subsequent phases add merchant-safe theme editing, lifecycle actions, plans/domains and subscriptions.
+
+## A1/B1 checkpoint
+Sprint 1 stabilization: source implementation complete; local acceptance pending. Gates: previous runtime evidence recorded, offline CI, read-only smoke/guest checks, fresh native role/lifecycle tests, two actual merchant Sites and bidirectional DB denial. Then implement controlled background worker, explicit merchant ownership and crash recovery. Do not mark A1 complete or choose Shop engine until required runtime gates pass. See [A1/B1](a1-b1.md).

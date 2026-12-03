@@ -41,3 +41,6 @@ stateDiagram-v2
 
 ## Remaining product requirements
 Merchant Owner/Staff and Support with scoped audit; public domain routing/verification; active/suspended lifecycle tied to real access; subscriptions/plans; theme catalog and per-tenant customization; backups/restores; automatic background execution with constrained service identity and reconciliation; authenticated negative isolation tests; Shop engine security evaluation. Do not simulate suspension or activation by changing a status field only. Do not expose platform API or host bridge publicly. Shop remains experimental on separate single-Site Bench.
+
+## Updated runtime evidence
+The user successfully built and installed v0.1.0, ran migrate, and logged in on the independent platform Site (baseline 23678f5). The earlier runtime-unverified statement is superseded for bootstrap only; no verified two-store job/role execution yet. A1 uses an exact installed-app allowlist, preclaim provisioning-script checks and captured/sanitized subprocess results. The host bridge accepts an explicit platform workspace so the B1 script can reuse the existing installation. New source changes tested in offline CI only until local report arrives. See [A1/B1](a1-b1.md).

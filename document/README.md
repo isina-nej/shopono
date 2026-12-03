@@ -57,3 +57,6 @@ Source and tests describe actual behavior. Runtime claims need execution evidenc
 
 ## Native platform MVP
 Read [control-plane](control-plane.md) for implemented scope, local install and operator commands. App source: ../infrastructure/apps/commerce_platform/; platform launch: infrastructure/scripts/platform-dev.py. Do not confuse the isolated experimental Shop lab with the separate platform Site or shared merchant baseline.
+
+## A1/B1 execution
+[A1 stabilization and B1 local acceptance](a1-b1.md) is the current handoff and pass/fail matrix. Use the existing worktree paths, not the parent directory which is not a Git repository.
