@@ -165,6 +165,10 @@ class SourceTests(unittest.TestCase):
         self.assertIn("asset-check.py verify", recipe)
         compile(b.LAB_ASSET_CHECK, "<asset-check>", "exec")
 
+    def test_lab_lock_matches_recorded_compatible_refs(self):
+        lock = json.loads((ROOT / "dependencies.lock.json").read_text())
+        self.assertEqual({x["url"]:x["commit"] for x in [lock["frappe"], *lock["apps"]]}, b.LAB_COMPATIBLE_LOCK)
+
     def test_lab_base_requires_recorded_image(self):
         from types import SimpleNamespace
         with patch.object(b,"run",return_value=SimpleNamespace(stdout="sha256:"+b.LAB_DIGEST+"\n")):

@@ -58,6 +58,13 @@ def cache_flags(reuse_cache):
 LAB_IMAGE = "shopono/shop-lab:fb328208"
 LAB_DIGEST = "84fb6c8e47ee5f0afa63ca5edda674b50997685a0c1fde01a093f5fb4a3ac11f"
 WEB_IMAGE = "shopono/commerce:16.61.0-1"
+LAB_COMPATIBLE_LOCK = {
+    "https://github.com/frappe/frappe": "8b19f8c8e334b48e14ecee7231a1a98774c2ebd5",
+    "https://github.com/frappe/erpnext": "d770a3a62e21113b61c0c9fb932ad5ee236b74ef",
+    "https://github.com/frappe/payments": "b51f7a9887e1182d114598f0b8ab3ff06150ca0e",
+    "https://github.com/frappe/webshop": "5d14c61f4a771587ebdc0b6a1fec2c8921cf60bf",
+    "https://github.com/frappe/builder": "1ecc0a51c50efa68fd5d5c8a2cba5d903f927d30",
+}
 
 # This Dockerfile deliberately has no external syntax directive.
 # Keep the already-built framework assets. Only build Webshop's two bundles.
@@ -144,7 +151,7 @@ def verify_lab_base():
 
 def build_from_lab(lock, tag):
     """Explicit local development fallback, not the canonical clean build."""
-    if tag != WEB_IMAGE or {x["url"].rsplit("/",1)[-1] for x in lock["apps"]} != {"erpnext","payments","webshop","builder"}:
+    if tag != WEB_IMAGE or {x["url"]:x["commit"] for x in [lock["frappe"], *lock["apps"]]} != LAB_COMPATIBLE_LOCK:
         raise RuntimeError("Local fallback is restricted to the Webshop merchant image")
     if run(["docker","image","inspect",tag],capture_output=True,check=False).returncode == 0:
         raise RuntimeError("Merchant image already exists; refusing to overwrite it")
