@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-01",
-  "reviewed_source_commit": "16ac7dad9187d249119e0b3ddf1d813aaff44504",
-  "stage": "a1-stabilization-code-implemented-platform-bootstrap-user-verified",
+  "reviewed_source_commit": "61c8a72a8ca43276809771162cd24881abf4f061",
+  "stage": "a1-stabilization-native-tests-user-verified-merchant-isolation-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
