@@ -81,7 +81,7 @@ def guest_denied():
                  "/api/resource/Shopono%20Tenant",
                  "/api/method/commerce_platform.operator.inspect?job=invalid"):
         status,_=http(p.SITE,p.PORT,path)
-        require(status in (401,403,417))
+        require(status in (401,403))
     return "Guest API/DocType/local operator method blocked"
 
 def shop_readonly(work):
@@ -242,20 +242,26 @@ def main():
     args=parser.parse_args()
     if bool(args.merchant_dir)!=bool(args.sites or args.provision_pair):
         parser.error("--merchant-dir requires --sites or --provision-pair")
-    checked("Offline tests and native validators",lambda: (p.run(["bash","scripts/check.sh"],cwd=ROOT,capture=True), "check.sh passed")[1])
-    if checked("Platform model",lambda:verify_platform(args.platform_dir.resolve())):
-        checked("Platform installed apps / scripts",lambda:platform_readonly(args.platform_dir.resolve()))
-        checked("Platform HTTP ping",lambda:ping(p.SITE,p.PORT))
-        checked("Platform anonymous access denied",guest_denied)
+    offline_ok=checked("Offline tests and native validators",lambda: (p.run(["bash","scripts/check.sh"],cwd=ROOT,capture=True), "check.sh passed")[1])
+    platform_ok=checked("Platform model",lambda:verify_platform(args.platform_dir.resolve()))
+    if platform_ok:
+        app_ok=checked("Platform installed apps / scripts",lambda:platform_readonly(args.platform_dir.resolve()))
+        ping_ok=checked("Platform HTTP ping",lambda:ping(p.SITE,p.PORT))
+        guest_ok=checked("Platform anonymous access denied",guest_denied)
+        platform_ok=app_ok and ping_ok and guest_ok
     else:
         record("Platform runtime","BLOCKED","Existing environment not verified")
     checked("Shop lab installed apps and routes",lambda:shop_readonly(args.shop_dir.resolve()))
-    if args.native_tests:
+    if args.native_tests and offline_ok:
         checked("Native Frappe lifecycle and role tests",native_tests)
+    elif args.native_tests:
+        record("Native Frappe lifecycle and role tests","BLOCKED","Offline checks failed")
     else:
         record("Native Frappe lifecycle and role tests","SKIP","Pass --native-tests to run on a new isolated DB")
-    if args.provision_pair:
+    if args.provision_pair and offline_ok and platform_ok:
         checked("Provision two stores and negative DB isolation",lambda:provision_pair(args.platform_dir,args.merchant_dir))
+    elif args.provision_pair:
+        record("Provision two stores and negative DB isolation","BLOCKED","Platform or offline checks failed")
     elif args.sites:
         checked("Merchant database negative isolation",lambda:db_isolation(args.merchant_dir.resolve(),args.sites))
     else:

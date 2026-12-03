@@ -23,7 +23,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_guest_must_be_denied_on_all_routes(self):
         with patch.object(a,"http",return_value=(403,b"")):
             self.assertIn("blocked",a.guest_denied())
-        with patch.object(a,"http",side_effect=[(403,b""),(200,b""),(403,b"")]):
+        with patch.object(a,"http",side_effect=[(403,b""),(417,b""),(403,b"")]):
             with self.assertRaises(RuntimeError):
                 a.guest_denied()
 
