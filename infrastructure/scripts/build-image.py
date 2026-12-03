@@ -35,6 +35,22 @@ def harden_download(containerfile):
     return containerfile.replace(original, replacement, 1)
 
 
+def harden_python_downloads(containerfile, reuse_cache=False):
+    """Tune only the pinned builder's bench init step, preserving TLS/index policy."""
+    anchor = "RUN --mount=type=secret,id=apps_json,target=/opt/frappe/apps.json,uid=1000,gid=0"
+    marker = '  : "${CACHE_BUST}" && '
+    if containerfile.count(anchor) != 1 or containerfile.count(marker) != 1:
+        raise RuntimeError("Pinned bench init instruction changed; review builder patch")
+    settings = ("UV_HTTP_CONNECT_TIMEOUT=45 UV_HTTP_TIMEOUT=120 UV_HTTP_RETRIES=8 "
+                "UV_CONCURRENT_DOWNLOADS=4 UV_CONCURRENT_BUILDS=2")
+    if reuse_cache:
+        mount = (" --mount=type=cache,id=shopono-uv-builder-v1,"
+                 "target=/home/frappe/.cache/shopono-uv,uid=1000,gid=0,mode=0700,sharing=locked")
+        containerfile = containerfile.replace(anchor, anchor + mount, 1)
+        settings += " UV_CACHE_DIR=/home/frappe/.cache/shopono-uv UV_LINK_MODE=copy"
+    return containerfile.replace(marker, "  export " + settings + " && " + "\\" + "\n" + marker, 1)
+
+
 def cache_flags(reuse_cache):
     return [] if reuse_cache else ["--no-cache"]
 
@@ -65,8 +81,10 @@ def main():
         if revision != lock["upstream_build"]["commit"]:
             raise RuntimeError("Unexpected upstream builder revision")
         containerfile = Path(tmp) / "images/custom/Containerfile"
-        containerfile.write_text(harden_download(containerfile.read_text()))
-        print("Using reviewed wkhtmltopdf download retry patch (TLS verification unchanged).", flush=True)
+        containerfile.write_text(harden_python_downloads(harden_download(containerfile.read_text()), args.reuse_cache))
+        print("Using reviewed wkhtmltopdf/uv retry patches (TLS verification unchanged).", flush=True)
+        if args.reuse_cache:
+            print("Local BuildKit layers and uv package cache enabled.", flush=True)
         with tempfile.TemporaryDirectory(prefix="shopono-iid-") as iid_dir:
             iid = Path(iid_dir) / "image-id"
             run(["docker", "build", "--pull", *cache_flags(args.reuse_cache),

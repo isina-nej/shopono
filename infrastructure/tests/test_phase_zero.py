@@ -130,6 +130,31 @@ class SourceTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             b.harden_download(original + "\n" + original)
 
+    def test_uv_download_settings_and_cache_mount(self):
+        anchor = "RUN --mount=type=secret,id=apps_json,target=/opt/frappe/apps.json,uid=1000,gid=0"
+        marker = '  : "${CACHE_BUST}" && '
+        fixture = anchor + " " + "\\" + "\n" + marker + "\\" + "\n  bench init"
+        clean = b.harden_python_downloads(fixture)
+        cached = b.harden_python_downloads(fixture, True)
+        for patched in (clean, cached):
+            for setting in ("UV_HTTP_CONNECT_TIMEOUT=45", "UV_HTTP_TIMEOUT=120",
+                            "UV_HTTP_RETRIES=8", "UV_CONCURRENT_DOWNLOADS=4",
+                            "UV_CONCURRENT_BUILDS=2"):
+                self.assertIn(setting, patched)
+            self.assertIn(marker, patched)
+            self.assertIn("bench init", patched)
+            self.assertNotIn("UV_INSECURE_HOST", patched)
+            self.assertNotIn("UV_INDEX_URL", patched)
+            self.assertNotIn("UV_NO_VERIFY", patched)
+        self.assertNotIn("--mount=type=cache", clean)
+        self.assertIn("--mount=type=cache,id=shopono-uv-builder-v1", cached)
+        self.assertIn("uid=1000,gid=0,mode=0700,sharing=locked", cached)
+        self.assertIn("UV_CACHE_DIR=/home/frappe/.cache/shopono-uv UV_LINK_MODE=copy", cached)
+        with self.assertRaises(RuntimeError):
+            b.harden_python_downloads("FROM base")
+        with self.assertRaises(RuntimeError):
+            b.harden_python_downloads(fixture + "\n" + fixture)
+
     def test_build_cache_explicit_opt_in(self):
         self.assertEqual(b.cache_flags(False), ["--no-cache"])
         self.assertEqual(b.cache_flags(True), [])
