@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-01",
-  "reviewed_source_commit": "d1cc1eba3801775bb0570394fcc8dbdd3b8cfa8f",
+  "reviewed_source_commit": "149fae17c96ec5bdda1cc8d18fd079d4f82e55da",
   "stage": "a1-stabilization-native-tests-user-verified-merchant-isolation-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
@@ -33,7 +33,7 @@
     },
     {
       "path": "infrastructure/README.md",
-      "blob_sha": "865bc68b4e741ce294b12dbcab722f3445202a6d",
+      "blob_sha": "e8139e7301cfdb3ef5276f783482a7bf0ce1d2e1",
       "role": "clean bootstrap and migration warnings",
       "state": "observed"
     },
