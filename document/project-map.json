@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-01",
-  "reviewed_source_commit": "0c8d4f22aa8cb8b41282e4e9c0ebfc36280bfeaf",
+  "reviewed_source_commit": "d1cc1eba3801775bb0570394fcc8dbdd3b8cfa8f",
   "stage": "a1-stabilization-native-tests-user-verified-merchant-isolation-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
@@ -267,7 +267,7 @@
     },
     {
       "path": "infrastructure/scripts/build-image.py",
-      "blob_sha": "5f054ed8fdbff4795c7f2a1cb9c079cbd5cca6a9",
+      "blob_sha": "66efab6aaa21429a30cd794901cd04645ddac28f",
       "role": "official custom image builder and ref verification",
       "state": "observed"
     },
@@ -339,7 +339,7 @@
     },
     {
       "path": "infrastructure/tests/test_phase_zero.py",
-      "blob_sha": "73fe11e470722bf6e8b32a0f3073ab765b43bf77",
+      "blob_sha": "c3eaf219ccdfce8afd0ca81b62d3a7830380c7cb",
       "role": "offline provisioning and source tests",
       "state": "observed"
     },
