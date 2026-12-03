@@ -47,3 +47,6 @@ The user ran 28 prior offline tests (24+4) with OK, native Compose and nginx val
 
 ## Regression and diagnostic additions
 The real loopback HTTPServer test invokes ping without mocking the transport, catching module/function shadowing. Native stage test ensures secret-bearing subprocess output is not printed. --native-retry creates a fresh project and scratch DB without deleting the prior failed artifacts; stage errors identify the failed command category. Local re-test pending.
+
+## B1 second report (2026-12-04)
+User run at 1c0aab2: all six offline/model/app/HTTP/Guest/Shop checks passed. Fresh scratch shopono-a1-test-0ee2eae3 built and provisioned successfully, but failed at enable tests with ValueError; scratch stopped and volumes retained. Frappe v16.61.0 frappe/commands/utils.py uses ast.literal_eval for set-config -p, so lowercase true was invalid. Corrected to repr(True) and added regression test for the actual CLI argument. Native test execution and merchant isolation remain unverified. Retry via --native-tests --native-retry; no main changes or deletion of previous scratch data.

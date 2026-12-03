@@ -255,7 +255,7 @@
     },
     {
       "path": "infrastructure/scripts/a1-acceptance.py",
-      "blob_sha": "567de8e3467d0dcc8f42888ace64d68170eccb6e",
+      "blob_sha": "48262818470be3806e9f0be21d36e56a2fc9e359",
       "role": "B1 acceptance launcher and live checks",
       "state": "observed"
     },
@@ -327,7 +327,7 @@
     },
     {
       "path": "infrastructure/tests/test_a1_acceptance.py",
-      "blob_sha": "856a7b13de76a2a23c5dec80eedf4ecdd13cb205",
+      "blob_sha": "3176a49988ea03d905324f41d08aff136699fdc7",
       "role": "A1 acceptance offline tests",
       "state": "observed"
     },

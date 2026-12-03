@@ -221,6 +221,11 @@ def native_stage(stage, fn):
 def test_compose(*args,env=None,capture=False,check=True):
     return p.compose(*args,env=env,capture=capture,check=check,cwd=TEST_WORK,project=TEST_PROJECT)
 
+def enable_native_tests():
+    # Frappe v16 set-config --parse uses ast.literal_eval, not JSON.
+    return test_compose("run","--rm","--no-deps","-T","backend","bench","--site",p.SITE,
+                        "set-config","-p","allow_tests",repr(True),capture=True)
+
 def native_tests(fresh=False):
     global TEST_WORK, TEST_PROJECT, TEST_IMAGE
     if fresh:
@@ -259,7 +264,7 @@ def native_tests(fresh=False):
         native_stage("check configurator",configurator)
         native_stage("provision Site",lambda:test_compose("run","--rm","--no-deps","-T","-e","ADMIN_PASSWORD","provisioner",p.SITE,
                      env=dict(p.clean_env(),ADMIN_PASSWORD=secrets.token_hex(32)),capture=True))
-        native_stage("enable tests",lambda:test_compose("run","--rm","--no-deps","-T","backend","bench","--site",p.SITE,"set-config","-p","allow_tests","true",capture=True))
+        native_stage("enable tests",enable_native_tests)
         result=native_stage("run Frappe tests",lambda:test_compose("run","--rm","--no-deps","-T","backend","bench","--site",p.SITE,"run-tests",
                             "--app","commerce_platform",capture=True))
         def summary():

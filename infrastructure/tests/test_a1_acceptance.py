@@ -67,6 +67,15 @@ class AcceptanceTests(unittest.TestCase):
             a.native_stage("run Frappe tests",fail)
         self.assertEqual(str(ctx.exception),"run Frappe tests: CalledProcessError (exit 1); error types: ModuleNotFoundError")
 
+    def test_enable_native_tests_uses_python_literal(self):
+        import ast
+        with patch.object(a,"test_compose") as call:
+            a.enable_native_tests()
+            args=call.call_args.args
+            self.assertEqual(args[-4:-1],("set-config","-p","allow_tests"))
+            self.assertIs(ast.literal_eval(args[-1]),True)
+            self.assertEqual(call.call_args.kwargs,{"capture":True})
+
     def test_db_script_compiles(self):
         compile(a.DB_CHECK,"<database_probe>","exec")
 
