@@ -11,3 +11,6 @@
 | 6 | backups/restore automation, migrations, monitoring, CI, commercial readiness | R7, load/security and incident drills |
 
 Next action: run clean isolated Docker build and runtime gates. Do not migrate old volumes first. Fix any discovered incompatibility in topic branch; record actual app/image versions. Phase 0 cannot be declared fully accepted until R1/R2 pass. Do not start production/public ingress before appropriate security controls.
+
+## Parallel A3 track
+See [A3 roadmap](frontend/roadmap.md). Research and initial commercial prototype committed independently from A1; actual catalog, operations Site, customer identity, payments, provisioning and B3 visual acceptance remain future gates.

@@ -33,3 +33,6 @@ check.sh runs unit tests and docs checker; validates native Compose model when a
 All R1–R8 remain open. After clean bootstrap run `python3 infrastructure/scripts/smoke-test.py platform.localhost fashion.localhost mobile.localhost`; this only tests read-only ping/protected/unknown-host. Authenticated tests need synthetic tenant data. Record commands, versions, outcome and sanitized evidence.
 
 CI workflow .github/workflows/phase-zero.yml runs check.sh with REQUIRE_TOOLS=1 on development branch pushes and pull requests. CI does not build the image or start real Sites. Check actual run outcome rather than assuming success.
+
+## A3 frontend tests
+From frontend/: npm install, npm test (Node test runner for unique slugs, filtering, recommendation and local brief validation); npm run build; npx playwright install chromium; npm run test:e2e (desktop/mobile Chromium, RTL/navigation, filter/detail/demo, local brief, route status). CI on A3 push and main PR. Check actual run results; unit tests do not establish browser or production readiness. Accessibility and performance field targets require later audits.

@@ -1,12 +1,18 @@
 {
   "schema_version": 1,
   "project": "Shopono",
-  "reviewed_on": "2026-12-01",
-  "reviewed_source_commit": "224b516146e41843f8ab2f9491e1dc95670f11da",
-  "stage": "phase-zero-local-infrastructure-implemented-runtime-unverified",
+  "reviewed_on": "2026-12-04",
+  "reviewed_source_commit": "0f5260f6869924b5e966c086328d206aa6f10162",
+  "stage": "phase-zero-baseline-a3-commercial-frontend-prototype-implemented-ci-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
+    {
+      "path": ".github/workflows/a3-frontend.yml",
+      "blob_sha": "5419c6a28f81b2385e374179fccca79a494ad486",
+      "role": "frontend verification",
+      "state": "observed"
+    },
     {
       "path": ".github/workflows/phase-zero.yml",
       "blob_sha": "a8a692832370083886468e745fff9943f8581382",
@@ -15,14 +21,194 @@
     },
     {
       "path": ".gitignore",
-      "blob_sha": "118310e8348f473d165a209bc2fcb975f00f0c1c",
+      "blob_sha": "8ff000a0596b1cf29727e54a2643b8f12d40fc40",
       "role": "excludes local credentials, backups and generated files",
+      "state": "observed"
+    },
+    {
+      "path": "README.md",
+      "blob_sha": "58d712921a228691de52c6e0321ec36404d5a23a",
+      "role": "project entrypoint",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/README.md",
+      "blob_sha": "5956dc9c03fa248df4621cc9eeb9d9f64dacd992",
+      "role": "independent frontend runtime/config/catalog",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/about/page.jsx",
+      "blob_sha": "2480d95da1dfad0e8f2973d30b2ef685fbcc5291",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/compare/page.jsx",
+      "blob_sha": "4229ebe66b4e86b73be9547a5c07e51b46552358",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/contact/page.jsx",
+      "blob_sha": "c9bc2902cbe065c1f0fc8697c3d9f6bf1a78103e",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/custom/page.jsx",
+      "blob_sha": "893c7f57867fe6f17b6697a07f1e444f9e570274",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/demo/[slug]/page.jsx",
+      "blob_sha": "ace19c2deb9b2676800f87ca1aaf6d843109320d",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/globals.css",
+      "blob_sha": "3ea7d4cd7c3f0a2b53de644aaaa342df1a0818d3",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/layout.jsx",
+      "blob_sha": "b71104f00cff664054c1a4236ac214f11f9aa4f2",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/not-found.jsx",
+      "blob_sha": "3f9adabbd7b5808bae01e696302250e0546507ec",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/page.jsx",
+      "blob_sha": "d029fbb01d7afe5416348ccce06b1f1359d7da7a",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/request/page.jsx",
+      "blob_sha": "e7cfe754420e1f08505e0270675a9252a6dd7940",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/services/page.jsx",
+      "blob_sha": "38b499cce96cf2663a1832260500f1d4117d70e1",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/stores/[slug]/page.jsx",
+      "blob_sha": "4a9f92046d12bc51e96d9659492dd1660ff97f0c",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/stores/page.jsx",
+      "blob_sha": "65340b556af27cdd13ab80af7e730c230248c1fd",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/studio/page.jsx",
+      "blob_sha": "76891af4c26b6e333fa6ed2e21713992aad64aa5",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/components/catalog.jsx",
+      "blob_sha": "3129b1bf78d8e85ec84dc19c705b175253a0ec50",
+      "role": "reusable public UI",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/components/demo.jsx",
+      "blob_sha": "6bfbde82c09c4b05e4f77bed9d7098b99a43d95f",
+      "role": "reusable public UI",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/components/finder.jsx",
+      "blob_sha": "0d026bf0c13f3f882c6f8158611e5b3db742a146",
+      "role": "reusable public UI",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/components/site.jsx",
+      "blob_sha": "c4a108ae3b6a9d133a398ff60d0011df2da27a5d",
+      "role": "reusable public UI",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/components/store-preview.jsx",
+      "blob_sha": "3cf271c11b6c84dec56d5d3526a26233c3411cec",
+      "role": "reusable public UI",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/e2e/public.spec.mjs",
+      "blob_sha": "e5a0db199507c1e7f1abd3d1cf736826cc7d66c6",
+      "role": "frontend verification",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/lib/catalog.mjs",
+      "blob_sha": "9f2f6c0313d92587b7a92eb59e2327ca2d864ae2",
+      "role": "independent frontend runtime/config/catalog",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/next.config.mjs",
+      "blob_sha": "0ab0e40bd2d30f0a256f9f1b43a18dfe1d20a713",
+      "role": "independent frontend runtime/config/catalog",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/package.json",
+      "blob_sha": "bcf5748064c110befe7d9da22d55a5f496745ec1",
+      "role": "independent frontend runtime/config/catalog",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/playwright.config.mjs",
+      "blob_sha": "3f6a81b982fb213c40d40e196ae5e8f5223c8b3e",
+      "role": "independent frontend runtime/config/catalog",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/public/robots.txt",
+      "blob_sha": "1f53798bb4fe33c86020be7f10c44f29486fd190",
+      "role": "independent frontend runtime/config/catalog",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/scripts/serve.mjs",
+      "blob_sha": "4b713ce6573ea94d61a5726004953a9d8aa35e16",
+      "role": "independent frontend runtime/config/catalog",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/tests/catalog.test.mjs",
+      "blob_sha": "e154d90c3a98dace2bab75dfc7752003ec378808",
+      "role": "frontend verification",
       "state": "observed"
     },
     {
       "path": "infrastructure/.env.example",
       "blob_sha": "0ebd76c08440535741900daefbd32e9d04f4b0ff",
       "role": "isolated local project and port configuration; no real secret",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/README.md",
+      "blob_sha": "865bc68b4e741ce294b12dbcab722f3445202a6d",
+      "role": "clean bootstrap and migration warnings",
       "state": "observed"
     },
     {
@@ -59,12 +245,6 @@
       "path": "infrastructure/nginx.conf",
       "blob_sha": "68337ea706bfb53710ff033b6391174860364c1e",
       "role": "local site routing, static assets and sanitized proxy headers",
-      "state": "observed"
-    },
-    {
-      "path": "infrastructure/README.md",
-      "blob_sha": "865bc68b4e741ce294b12dbcab722f3445202a6d",
-      "role": "clean bootstrap and migration warnings",
       "state": "observed"
     },
     {
@@ -132,12 +312,6 @@
       "blob_sha": "04054286a60d5a46aef318d10e2b2082e8b55a41",
       "role": "offline provisioning and source tests",
       "state": "observed"
-    },
-    {
-      "path": "README.md",
-      "blob_sha": "58d712921a228691de52c6e0321ec36404d5a23a",
-      "role": "project entrypoint",
-      "state": "observed"
     }
   ],
   "services": [
@@ -201,6 +375,21 @@
       "document/status.md",
       "document/testing.md",
       "infrastructure/scripts/check.sh"
+    ],
+    "frontend": [
+      "document/frontend/research.md",
+      "document/frontend/product-requirements.md",
+      "document/frontend/architecture.md",
+      "document/frontend/design-system.md",
+      "document/frontend/sitemap.md",
+      "document/frontend/roadmap.md",
+      "frontend/README.md",
+      "frontend/package.json",
+      "frontend/app/page.jsx",
+      "frontend/app/globals.css",
+      "frontend/lib/catalog.mjs",
+      "frontend/tests/catalog.test.mjs",
+      "frontend/e2e/public.spec.mjs"
     ]
   },
   "context_pack": [
@@ -219,7 +408,11 @@
     "document/roadmap.md",
     "document/decisions.md",
     "document/contributing.md",
-    "document/sources.md"
+    "document/sources.md",
+    "document/frontend/product-requirements.md",
+    "document/frontend/architecture.md",
+    "document/frontend/sitemap.md",
+    "document/frontend/roadmap.md"
   ],
   "planned_modules": [
     {
@@ -231,6 +424,11 @@
       "id": "commerce_iran",
       "status": "placeholder",
       "responsibility": "localization and Iran integrations"
+    },
+    {
+      "id": "public_frontend",
+      "status": "prototype-source-implemented-runtime-unverified",
+      "responsibility": "official commercial website and future customer portal"
     }
   ],
   "invariants": [

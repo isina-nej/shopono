@@ -22,3 +22,6 @@ Provisioner validates *.localhost hostnames/passwords, serializes jobs with floc
 12 offline/mock tests passed in local isolated fixture; exact source hashes checked. Real nginx syntax and synthetic edge routing tested. Full image build, Compose native validation, Site creation, database isolation, checkout, WebSocket and backups/restore not verified. No custom Python Frappe apps, API or control plane; commerce_platform and commerce_iran are README placeholders. See [testing](testing.md) and [roadmap](roadmap.md).
 
 Follow root AGENTS.md. Do not merge/deploy or use destructive operations without approval. Use `bash infrastructure/scripts/check.sh` and update docs/fingerprints on changes.
+
+## A3 frontend handoff
+For official commercial public website (not merchant storefront) route `frontend` via context.py. Next static export, RTL Persian, CSS tokens, no network/credentials. See [A3 PRD](frontend/product-requirements.md) and [architecture](frontend/architecture.md). A3 is independent of unfinished A1; no production API or public deployment.

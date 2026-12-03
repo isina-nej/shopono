@@ -19,7 +19,18 @@
     "infrastructure/apps/*/README.md",
     "infrastructure/dependencies.lock.json",
     "infrastructure/scripts/*.py",
-    "infrastructure/tests/*.py"
+    "infrastructure/tests/*.py",
+    "frontend/README.md",
+    "frontend/package.json",
+    "frontend/app/**/*.jsx",
+    "frontend/app/**/*.css",
+    "frontend/components/**/*.jsx",
+    "frontend/lib/*.mjs",
+    "frontend/tests/*.mjs",
+    "frontend/e2e/*.mjs",
+    "frontend/next.config.mjs",
+    "frontend/playwright.config.mjs",
+    "frontend/scripts/*.mjs"
   ],
   "ignore": {
     "useGitignore": true,
@@ -35,7 +46,12 @@
       "**/*.sql*",
       "**/*.pem",
       "**/*.key",
-      "**/*.log"
+      "**/*.log",
+      "frontend/node_modules/**",
+      "frontend/.next/**",
+      "frontend/out/**",
+      "frontend/test-results/**",
+      "frontend/playwright-report/**"
     ]
   },
   "security": {
