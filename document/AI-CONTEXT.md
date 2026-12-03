@@ -25,3 +25,6 @@ Follow root AGENTS.md. Do not merge/deploy or use destructive operations without
 
 ## A3 frontend handoff
 For official commercial public website (not merchant storefront) route `frontend` via context.py. Next static export, RTL Persian, CSS tokens, no network/credentials. See [A3 PRD](frontend/product-requirements.md) and [architecture](frontend/architecture.md). A3 is independent of unfinished A1; no production API or public deployment.
+
+## A3 V2
+See [V2 design](frontend/v2-design.md); do not confuse decorative WebGL with a real store preview or a functioning commercial backend.

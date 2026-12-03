@@ -2,14 +2,14 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-04",
-  "reviewed_source_commit": "0f5260f6869924b5e966c086328d206aa6f10162",
-  "stage": "phase-zero-baseline-a3-commercial-frontend-prototype-implemented-ci-pending",
+  "reviewed_source_commit": "3b031c09e4438cd7bfd27e136d21406a3516f0e9",
+  "stage": "a3-v2-creative-preview-local-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
     {
       "path": ".github/workflows/a3-frontend.yml",
-      "blob_sha": "5419c6a28f81b2385e374179fccca79a494ad486",
+      "blob_sha": "c252601305f26422edadf97b2fe3b12da479cadf",
       "role": "frontend verification",
       "state": "observed"
     },
@@ -33,7 +33,7 @@
     },
     {
       "path": "frontend/README.md",
-      "blob_sha": "5956dc9c03fa248df4621cc9eeb9d9f64dacd992",
+      "blob_sha": "0a64805dfc608ff98e6ee2ec3d7781dc4c69b395",
       "role": "independent frontend runtime/config/catalog",
       "state": "observed"
     },
@@ -57,7 +57,7 @@
     },
     {
       "path": "frontend/app/custom/page.jsx",
-      "blob_sha": "893c7f57867fe6f17b6697a07f1e444f9e570274",
+      "blob_sha": "a00c230803c0f9e9a8e691fd9aa1f23ed1ac56ad",
       "role": "public Next.js route or visual tokens",
       "state": "observed"
     },
@@ -75,7 +75,7 @@
     },
     {
       "path": "frontend/app/layout.jsx",
-      "blob_sha": "b71104f00cff664054c1a4236ac214f11f9aa4f2",
+      "blob_sha": "744ab6acf4bb09f658a9562daaa6e28023e3b72d",
       "role": "public Next.js route or visual tokens",
       "state": "observed"
     },
@@ -87,7 +87,7 @@
     },
     {
       "path": "frontend/app/page.jsx",
-      "blob_sha": "d029fbb01d7afe5416348ccce06b1f1359d7da7a",
+      "blob_sha": "4913c470d62f409fdd87f95e8c093e47693c8a0c",
       "role": "public Next.js route or visual tokens",
       "state": "observed"
     },
@@ -99,7 +99,7 @@
     },
     {
       "path": "frontend/app/services/page.jsx",
-      "blob_sha": "38b499cce96cf2663a1832260500f1d4117d70e1",
+      "blob_sha": "ab89e590c9f4c1ef78c9d75e30b8457d359a5bb4",
       "role": "public Next.js route or visual tokens",
       "state": "observed"
     },
@@ -117,9 +117,15 @@
     },
     {
       "path": "frontend/app/studio/page.jsx",
-      "blob_sha": "76891af4c26b6e333fa6ed2e21713992aad64aa5",
+      "blob_sha": "4a2e11a923684d6755b6391f5193418ac9050897",
       "role": "public Next.js route or visual tokens",
       "state": "observed"
+    },
+    {
+      "role": "V2 UI, dependency lock or acceptance test",
+      "state": "observed",
+      "path": "frontend/app/v2.css",
+      "blob_sha": "ba069b113de61b89ed3603ff78b09d25df70080e"
     },
     {
       "path": "frontend/components/catalog.jsx",
@@ -152,10 +158,40 @@
       "state": "observed"
     },
     {
+      "role": "V2 UI, dependency lock or acceptance test",
+      "state": "observed",
+      "path": "frontend/components/v2-home.jsx",
+      "blob_sha": "28ad958345410eb6aae9af62d185d0c70eac679a"
+    },
+    {
+      "role": "V2 UI, dependency lock or acceptance test",
+      "state": "observed",
+      "path": "frontend/components/v2-motion.jsx",
+      "blob_sha": "42c5eab6195fc84f05fbc72173f48064a41eda9c"
+    },
+    {
+      "role": "V2 UI, dependency lock or acceptance test",
+      "state": "observed",
+      "path": "frontend/components/v2-scene.jsx",
+      "blob_sha": "3175462c832d947e137354ab5e37121bae04c970"
+    },
+    {
+      "role": "V2 UI, dependency lock or acceptance test",
+      "state": "observed",
+      "path": "frontend/components/v2-service-page.jsx",
+      "blob_sha": "6759d6022148790c98985ee411f01afb1d35f878"
+    },
+    {
       "path": "frontend/e2e/public.spec.mjs",
       "blob_sha": "e5a0db199507c1e7f1abd3d1cf736826cc7d66c6",
       "role": "frontend verification",
       "state": "observed"
+    },
+    {
+      "role": "V2 UI, dependency lock or acceptance test",
+      "state": "observed",
+      "path": "frontend/e2e/v2.spec.mjs",
+      "blob_sha": "9a497903e6e9b7b01b4201536b329eb3b9b604e4"
     },
     {
       "path": "frontend/lib/catalog.mjs",
@@ -165,19 +201,25 @@
     },
     {
       "path": "frontend/next.config.mjs",
-      "blob_sha": "0ab0e40bd2d30f0a256f9f1b43a18dfe1d20a713",
+      "blob_sha": "4caa42f5cedf5cd2c3793dce28246c74a232ded6",
       "role": "independent frontend runtime/config/catalog",
       "state": "observed"
     },
     {
+      "role": "V2 UI, dependency lock or acceptance test",
+      "state": "observed",
+      "path": "frontend/package-lock.json",
+      "blob_sha": "2fd808a656214775dce2270b600fdd920a37a4d0"
+    },
+    {
       "path": "frontend/package.json",
-      "blob_sha": "bcf5748064c110befe7d9da22d55a5f496745ec1",
+      "blob_sha": "b5a803b676f623f3d52c09c81227087cddffa1a5",
       "role": "independent frontend runtime/config/catalog",
       "state": "observed"
     },
     {
       "path": "frontend/playwright.config.mjs",
-      "blob_sha": "3f6a81b982fb213c40d40e196ae5e8f5223c8b3e",
+      "blob_sha": "525f80ed922746fc72ad751dafec14d72aebe737",
       "role": "independent frontend runtime/config/catalog",
       "state": "observed"
     },
@@ -189,7 +231,7 @@
     },
     {
       "path": "frontend/scripts/serve.mjs",
-      "blob_sha": "4b713ce6573ea94d61a5726004953a9d8aa35e16",
+      "blob_sha": "17b1e36efa32ddcaf7377c89641462beb61ad788",
       "role": "independent frontend runtime/config/catalog",
       "state": "observed"
     },
@@ -389,7 +431,13 @@
       "frontend/app/globals.css",
       "frontend/lib/catalog.mjs",
       "frontend/tests/catalog.test.mjs",
-      "frontend/e2e/public.spec.mjs"
+      "frontend/e2e/public.spec.mjs",
+      "document/frontend/v2-design.md",
+      "frontend/components/v2-home.jsx",
+      "frontend/components/v2-scene.jsx",
+      "frontend/components/v2-motion.jsx",
+      "frontend/app/v2.css",
+      "frontend/e2e/v2.spec.mjs"
     ]
   },
   "context_pack": [
@@ -412,7 +460,8 @@
     "document/frontend/product-requirements.md",
     "document/frontend/architecture.md",
     "document/frontend/sitemap.md",
-    "document/frontend/roadmap.md"
+    "document/frontend/roadmap.md",
+    "document/frontend/v2-design.md"
   ],
   "planned_modules": [
     {

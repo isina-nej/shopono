@@ -1,7 +1,7 @@
 name: A3 public frontend checks
 on:
   push:
-    branches: ['development/a3-public-frontend']
+    branches: ['development/a3-public-frontend', 'development/a3-v2-creative']
   pull_request:
     branches: [main]
     paths: ['frontend/**', '.github/workflows/a3-frontend.yml']

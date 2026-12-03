@@ -26,3 +26,6 @@ Local Docker/old data state, candidate image build compatibility, actual provisi
 
 ## A3 independent public frontend
 A3 branch off main adds commercial frontend prototype under frontend/. Homepage, three service journeys, growth, comparison, four fictional concepts with filtering/detail/responsive preview, local needs brief and about/contact. No actual pricing, auth, lead submission, orders, provisioning or payment. A1 is a separate branch; this does not change A1 runtime. Browser/build verification pending CI and B3 local review.
+
+## A3 V2
+Creative redesign source prepared on independent V2 branch. No production deployment or live orders. Check CI/local reports for actual build, browser and visual results.

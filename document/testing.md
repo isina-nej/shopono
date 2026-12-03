@@ -36,3 +36,6 @@ CI workflow .github/workflows/phase-zero.yml runs check.sh with REQUIRE_TOOLS=1 
 
 ## A3 frontend tests
 From frontend/: npm install, npm test (Node test runner for unique slugs, filtering, recommendation and local brief validation); npm run build; npx playwright install chromium; npm run test:e2e (desktop/mobile Chromium, RTL/navigation, filter/detail/demo, local brief, route status). CI on A3 push and main PR. Check actual run results; unit tests do not establish browser or production readiness. Accessibility and performance field targets require later audits.
+
+## V2 tests
+Existing V1 route/finder/catalog tests plus V2 theme selection, gallery, pause and reduced-motion checks. Run `npm test`, `npm run build`, `npm run test:e2e` under frontend/. V2 uses port 3004.
