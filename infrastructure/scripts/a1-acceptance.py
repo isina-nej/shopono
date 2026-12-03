@@ -10,7 +10,6 @@ import re
 import secrets
 import subprocess
 import sys
-import time
 
 ROOT = Path(__file__).resolve().parents[1]
 PARENT = ROOT.parents[1]
@@ -154,6 +153,44 @@ def db_isolation(work,sites):
             and all(v is True for v in evidence.values()))
     return "Real DB credentials: own SELECT works; cross SELECT denied in both directions"
 
+def same_running_workdir(work, project):
+    ids=p.compose("ps","-q","backend",cwd=work,project=project,capture=True).stdout.split()
+    require(len(ids)==1)
+    actual=p.run(["docker","inspect","-f",'{{index .Config.Labels "com.docker.compose.project.working_dir"}}',
+                  ids[0]],cwd=work,capture=True).stdout.strip()
+    require(Path(actual).resolve()==work.resolve())
+
+def provision_pair(platform, merchant):
+    platform=platform.resolve()
+    merchant=merchant.resolve()
+    verify_platform(platform)
+    platform_readonly(platform)
+    same_running_workdir(platform,p.PROJECT)
+    project="shopono-phase-zero"
+    p.validate_model(p.model(merchant,project),project,"shopono/commerce:16.61.0-1",8090)
+    same_running_workdir(merchant,project)
+    require(not safe_exec(merchant,project))
+    require('os.environ.get("SHOPONO_REQUIRE_NEW") == "1"' in (merchant/"scripts/provision.py").read_text())
+    # New names are synthetic and intentionally unique. The operator explicitly
+    # supplies a separate password per test Site; no secret is retained in report.
+    sites=[]
+    for suffix in ("a","b"):
+        slug="a1-"+secrets.token_hex(5)+"-"+suffix
+        admin=p.password("Unique test store "+suffix.upper()+" Administrator password (16+ chars): ")
+        result=p.compose("exec","-T","backend","bench","--site",p.SITE,"execute",
+                         "commerce_platform.api.request_store","--kwargs",
+                         repr({"slug":slug,"display_name":"A1 synthetic "+suffix.upper()}),
+                         cwd=platform,project=p.PROJECT,capture=True)
+        request=json.loads(result.stdout.strip())
+        require(request["tenant"]==slug+".localhost" and request["status"]=="Queued")
+        # Report non-secret identifiers before privileged work to aid recovery.
+        record("Synthetic request "+suffix.upper(),"PASS",request["tenant"]+" / job "+request["job"])
+        p.provision_job(request["job"],merchant,platform_work=platform,admin_password=admin)
+        after=p.call_operator("inspect",{"job":request["job"]},work=platform)
+        require(after["status"]=="Succeeded" and after["tenant"]==request["tenant"])
+        sites.append(request["tenant"])
+    return db_isolation(merchant,sites)
+
 def test_compose(*args,env=None,capture=False,check=True):
     return p.compose(*args,env=env,capture=capture,check=check,cwd=TEST_WORK,project=TEST_PROJECT)
 
@@ -188,7 +225,8 @@ def native_tests():
     # unittest normally reports summary to stderr. Do not print raw test output.
     combined=result.stdout+"\n"+result.stderr
     match=re.search(r"Ran (\d+) tests?",combined)
-    require(match is not None and int(match.group(1))>=3 and re.search(r"(?m)^OK\s*$",combined) is not None)
+    require(match is not None and int(match.group(1))>=3 and re.search(r"(?m)^OK\s*$",combined) is not None
+            and re.search(r"skipped=\d+",combined) is None)
     test_compose("down",capture=True)  # preserve test DB for inspection; never delete automatically
     return match.group(1)+" native Frappe tests passed on fresh isolated DB; stopped, volumes preserved"
 
@@ -198,10 +236,12 @@ def main():
     parser.add_argument("--shop-dir",type=Path,default=PARENT/"shopono-shop-lab/infrastructure/.shop-lab")
     parser.add_argument("--native-tests",action="store_true",help="Create fresh isolated test DB and build lightweight app image")
     parser.add_argument("--merchant-dir",type=Path)
-    parser.add_argument("--sites",nargs=2)
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument("--sites",nargs=2)
+    group.add_argument("--provision-pair",action="store_true",help="Create two new synthetic stores on a running Webshop baseline")
     args=parser.parse_args()
-    if bool(args.merchant_dir)!=bool(args.sites):
-        parser.error("--merchant-dir and --sites must be supplied together")
+    if bool(args.merchant_dir)!=bool(args.sites or args.provision_pair):
+        parser.error("--merchant-dir requires --sites or --provision-pair")
     checked("Offline tests and native validators",lambda: (p.run(["bash","scripts/check.sh"],cwd=ROOT,capture=True), "check.sh passed")[1])
     if checked("Platform model",lambda:verify_platform(args.platform_dir.resolve())):
         checked("Platform installed apps / scripts",lambda:platform_readonly(args.platform_dir.resolve()))
@@ -214,7 +254,9 @@ def main():
         checked("Native Frappe lifecycle and role tests",native_tests)
     else:
         record("Native Frappe lifecycle and role tests","SKIP","Pass --native-tests to run on a new isolated DB")
-    if args.sites:
+    if args.provision_pair:
+        checked("Provision two stores and negative DB isolation",lambda:provision_pair(args.platform_dir,args.merchant_dir))
+    elif args.sites:
         checked("Merchant database negative isolation",lambda:db_isolation(args.merchant_dir.resolve(),args.sites))
     else:
         record("Merchant database negative isolation","SKIP","Requires two existing synthetic Webshop Sites")

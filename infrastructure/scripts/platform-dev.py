@@ -141,9 +141,9 @@ def start():
     compose("exec","-T","backend","bench","--site",SITE,"migrate")
     print("Platform: http://platform-dev.localhost:8092/desk/shopono-platform")
 
-def call_operator(method, args):
+def call_operator(method, args, work=WORK):
     result = compose("exec","-T","backend","bench","--site",SITE,"execute",
-                     "commerce_platform.operator."+method,"--kwargs",repr(args),capture=True)
+                     "commerce_platform.operator."+method,"--kwargs",repr(args),capture=True,cwd=work)
     return json.loads(result.stdout.strip())
 
 VERIFY = r"""
@@ -165,12 +165,15 @@ print(json.dumps({"site_ready": (path/".shopono-ready").is_file(),
                   "distinct_database_user": bool(user) and user!="root" and all(user!=u for d,u in others)}))
 """
 
-def provision_job(job, merchant):
+def provision_job(job, merchant, platform_work=WORK, admin_password=None):
     if not re.fullmatch(r"[a-zA-Z0-9_-]{1,140}", job):
         raise ValueError("Invalid job identifier")
     merchant = merchant.resolve()
+    platform_work = platform_work.resolve()
+    validate(platform_work)
+    validate_model(model(platform_work, PROJECT), PROJECT, IMAGE, PORT)
     # Explicitly target the existing isolated Webshop baseline, not the Shop lab.
-    if merchant == WORK.resolve() or merchant == (ROOT/".shop-lab").resolve():
+    if merchant == platform_work or merchant == (ROOT/".shop-lab").resolve():
         raise RuntimeError("Cannot provision onto a platform or Shop lab")
     project = "shopono-phase-zero"
     m = model(merchant, project)
@@ -181,7 +184,7 @@ def provision_job(job, merchant):
                    cwd=merchant,project=project,capture=True).stdout.strip()
     if safe != "0":
         raise RuntimeError("Shared merchant Bench has server scripts enabled")
-    pending = call_operator("inspect", {"job":job})
+    pending = call_operator("inspect", {"job":job}, work=platform_work)
     if pending["status"] != "Queued":
         raise RuntimeError("Job is not queued")
     site = pending["tenant"]
@@ -191,8 +194,10 @@ def provision_job(job, merchant):
     script = (merchant/"scripts/provision.py").read_text()
     if 'os.environ.get("SHOPONO_REQUIRE_NEW") == "1"' not in script:
         raise RuntimeError("Merchant stack must use the updated provisioning script")
-    admin = password("New merchant Administrator password (16+ characters): ")
-    claimed = call_operator("claim", {"job":job})
+    admin = admin_password if admin_password is not None else password("New merchant Administrator password (16+ characters): ")
+    if len(admin) < 16 or admin.startswith("change-this") or "\n" in admin or "\r" in admin:
+        raise ValueError("Invalid merchant password")
+    claimed = call_operator("claim", {"job":job}, work=platform_work)
     attempt = claimed["attempt"]
     try:
         # REQUIRE_NEW is checked inside the existing provisioner filesystem lock.
@@ -212,12 +217,12 @@ def provision_job(job, merchant):
             conn.close()
         if not all(evidence.values()):
             raise RuntimeError("Merchant readiness verification failed")
-        call_operator("finish",{"job":job,"attempt":attempt,"evidence":evidence})
+        call_operator("finish",{"job":job,"attempt":attempt,"evidence":evidence},work=platform_work)
         print("Provisioned and verified:",site)
     except Exception:
         # A failed/ambiguous attempt may leave an actual Site. No force or auto-adoption.
         try:
-            call_operator("fail",{"job":job,"attempt":attempt})
+            call_operator("fail",{"job":job,"attempt":attempt},work=platform_work)
         except Exception:
             print("Job result could not be recorded; inspect before retrying.",file=sys.stderr)
         raise

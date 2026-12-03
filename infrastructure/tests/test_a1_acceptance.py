@@ -1,0 +1,59 @@
+import importlib.util
+import json
+from pathlib import Path
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+ROOT=Path(__file__).resolve().parents[1]
+spec=importlib.util.spec_from_file_location("a1",ROOT/"scripts/a1-acceptance.py")
+a=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(a)
+
+class AcceptanceTests(unittest.TestCase):
+    def setUp(self):
+        a.REPORT.clear()
+
+    def test_errors_are_redacted(self):
+        def secret_error():
+            raise RuntimeError("secret-password")
+        self.assertFalse(a.checked("test",secret_error))
+        self.assertEqual(a.REPORT,[{"check":"test","status":"FAIL","detail":"RuntimeError"}])
+
+    def test_guest_must_be_denied_on_all_routes(self):
+        with patch.object(a,"http",return_value=(403,b"")):
+            self.assertIn("blocked",a.guest_denied())
+        with patch.object(a,"http",side_effect=[(403,b""),(200,b""),(403,b"")]):
+            with self.assertRaises(RuntimeError):
+                a.guest_denied()
+
+    def test_database_probe_rejects_missing_or_false_evidence(self):
+        good={"distinct_databases":True,"distinct_users":True,"own_read":True,"cross_read_denied_both_directions":True}
+        with patch.object(a.p,"model"), patch.object(a.p,"validate_model"), patch.object(a,"safe_exec",return_value=False), \
+             patch.object(a,"apps",return_value={"frappe","erpnext","payments","webshop","builder"}), patch.object(a,"ping"), \
+             patch.object(a.p,"compose",return_value=SimpleNamespace(stdout=json.dumps(good))) as cmd:
+            self.assertIn("both directions",a.db_isolation(ROOT,["alpha.localhost","beta.localhost"]))
+            self.assertIn("env/bin/python",cmd.call_args.args)
+            cmd.return_value.stdout=json.dumps({**good,"cross_read_denied_both_directions":False})
+            with self.assertRaises(RuntimeError):
+                a.db_isolation(ROOT,["alpha.localhost","beta.localhost"])
+            with self.assertRaises(RuntimeError):
+                a.db_isolation(ROOT,["alpha.localhost","alpha.localhost"])
+
+    def test_db_script_compiles(self):
+        compile(a.DB_CHECK,"<database_probe>","exec")
+
+    def test_native_test_refuses_existing_workspace(self):
+        with patch.object(a,"TEST_WORK",ROOT):
+            with self.assertRaises(RuntimeError):
+                a.native_tests()
+
+    def test_provision_pair_requires_correct_running_workspace(self):
+        with patch.object(a,"verify_platform"),patch.object(a,"platform_readonly"), \
+             patch.object(a,"same_running_workdir",side_effect=RuntimeError),patch.object(a.p,"provision_job") as provision:
+            with self.assertRaises(RuntimeError):
+                a.provision_pair(ROOT,ROOT)
+            provision.assert_not_called()
+
+if __name__=="__main__":
+    unittest.main()
