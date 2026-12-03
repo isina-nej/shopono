@@ -31,3 +31,5 @@ Source review 90bdab0563d7c216e5ddb0a6bd0d43e385b7c3a7: commerce_platform v0.1.0
 
 ## A1 stabilization
 User confirms platform bootstrap/login; local log records 28 tests, image build, installation and migration, not job/role verification. A1 script provides read-only health/guest checks, isolated native Frappe tests and explicit two-store Webshop provisioning with real negative DB read tests. Read [A1/B1](a1-b1.md) before further work. Do not treat skipped tests as passed. Existing Shop lab and platform environments remain unchanged; no main merge.
+
+B1 first runtime report: three initial checks passed, HTTP probe failed due to source name collision (corrected), native test subprocess failure still unresolved, provisioning pair blocked. Use corrected script --native-tests --native-retry. See A1/B1 runbook.

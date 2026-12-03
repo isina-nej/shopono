@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-01",
-  "reviewed_source_commit": "5eee7fba7fcd80414d46dc1fc861c68243497273",
+  "reviewed_source_commit": "16ac7dad9187d249119e0b3ddf1d813aaff44504",
   "stage": "a1-stabilization-code-implemented-platform-bootstrap-user-verified",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
@@ -15,7 +15,7 @@
     },
     {
       "path": ".gitignore",
-      "blob_sha": "845e9507ee83da7b820bbf7000d0632a92c1a6f9",
+      "blob_sha": "d4f90e820dcb7053b024c71774d15e45307afcc6",
       "role": "excludes local credentials, backups and generated files",
       "state": "observed"
     },
@@ -255,7 +255,7 @@
     },
     {
       "path": "infrastructure/scripts/a1-acceptance.py",
-      "blob_sha": "d4ab3b4d9f8e5a5bd3893ecc6441919071c4153c",
+      "blob_sha": "567de8e3467d0dcc8f42888ace64d68170eccb6e",
       "role": "B1 acceptance launcher and live checks",
       "state": "observed"
     },
@@ -327,7 +327,7 @@
     },
     {
       "path": "infrastructure/tests/test_a1_acceptance.py",
-      "blob_sha": "2a0aa463789f3ec52bd8f14dc86ffb784212ca22",
+      "blob_sha": "856a7b13de76a2a23c5dec80eedf4ecdd13cb205",
       "role": "A1 acceptance offline tests",
       "state": "observed"
     },
