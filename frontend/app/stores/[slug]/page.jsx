@@ -1,0 +1,5 @@
+import {notFound} from "next/navigation";import {stores} from "../../../lib/catalog.mjs";import {StorePreview} from "../../../components/store-preview";import {ButtonLink,PageIntro,CTA} from "../../../components/site";
+export function generateStaticParams(){return stores.map(s=>({slug:s.slug}))}
+export const dynamicParams=false;
+export async function generateMetadata({params}){const {slug}=await params;return {title:stores.find(s=>s.slug===slug)?.name||"طرح فروشگاه"}}
+export default async function Page({params}){const {slug}=await params;const store=stores.find(s=>s.slug===slug);if(!store)notFound();return <><PageIntro eyebrow={store.tag+" / نمونه مفهومی"} title={store.name} description={store.summary}><div className="actions"><ButtonLink href={"/demo/"+store.slug+"/"}>دیدن پیش‌نمایش</ButtonLink><ButtonLink href="/request/" secondary>نیازسنجی فروشگاه</ButtonLink></div></PageIntro><section className="shell section compact"><div className="detail-preview"><StorePreview store={store} large/></div><p className="notice">این طرح یک نمونه بصری برای ارزیابی است؛ امکانات، قیمت و امکان تحویل واقعی هنوز تأیید نشده‌اند.</p></section><CTA/></>}
