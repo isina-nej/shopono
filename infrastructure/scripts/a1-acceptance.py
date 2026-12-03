@@ -161,7 +161,32 @@ def same_running_workdir(work, project):
                   ids[0]],cwd=work,capture=True).stdout.strip()
     require(Path(actual).resolve()==work.resolve())
 
-def provision_pair(platform, merchant):
+def acceptance_password(suffix, other=None):
+    while True:
+        try:
+            value=p.password("Unique test store "+suffix.upper()+" Administrator password (16+ chars): ")
+        except ValueError:
+            print("Password rejected: use at least 16 characters, no placeholder prefix or line breaks.",flush=True)
+            continue
+        if other is not None and value==other:
+            print("Use a different password for the second store.",flush=True)
+            continue
+        return value
+
+
+def resume_site_a(platform,merchant,job):
+    require(re.fullmatch(r"[a-zA-Z0-9_-]{1,140}",job) is not None)
+    existing=p.call_operator("inspect",{"job":job},work=platform)
+    site=existing["tenant"]
+    require(existing["job"]==job and existing["status"]=="Succeeded"
+            and re.fullmatch(r"a1-[0-9a-f]{10}-a\.localhost",site) is not None)
+    require(apps(merchant,"shopono-phase-zero",site)=={"frappe","erpnext","payments","webshop","builder"})
+    ping(site,8090)
+    record("Existing synthetic store A","PASS",site+" / job "+job)
+    return site
+
+
+def provision_pair(platform, merchant, resume_job=None):
     platform=platform.resolve()
     merchant=merchant.resolve()
     verify_platform(platform)
@@ -172,24 +197,28 @@ def provision_pair(platform, merchant):
     same_running_workdir(merchant,project)
     require(not safe_exec(merchant,project))
     require('os.environ.get("SHOPONO_REQUIRE_NEW") == "1"' in (merchant/"scripts/provision.py").read_text())
-    # New names are synthetic and intentionally unique. The operator explicitly
-    # supplies a separate password per test Site; no secret is retained in report.
     sites=[]
-    for suffix in ("a","b"):
+    if resume_job:
+        sites.append(resume_site_a(platform,merchant,resume_job))
+        # Never ask for, reset or retain A's existing password.
+        pending=[("b",acceptance_password("b"))]
+    else:
+        first=acceptance_password("a")
+        pending=[("a",first),("b",acceptance_password("b",first))]
+    for suffix,admin in pending:
         slug="a1-"+secrets.token_hex(5)+"-"+suffix
-        admin=p.password("Unique test store "+suffix.upper()+" Administrator password (16+ chars): ")
         result=p.compose("exec","-T","backend","bench","--site",p.SITE,"execute",
                          "commerce_platform.api.request_store","--kwargs",
                          repr({"slug":slug,"display_name":"A1 synthetic "+suffix.upper()}),
                          cwd=platform,project=p.PROJECT,capture=True)
         request=json.loads(result.stdout.strip())
         require(request["tenant"]==slug+".localhost" and request["status"]=="Queued")
-        # Report non-secret identifiers before privileged work to aid recovery.
         record("Synthetic request "+suffix.upper(),"PASS",request["tenant"]+" / job "+request["job"])
         p.provision_job(request["job"],merchant,platform_work=platform,admin_password=admin)
         after=p.call_operator("inspect",{"job":request["job"]},work=platform)
         require(after["status"]=="Succeeded" and after["tenant"]==request["tenant"])
         sites.append(request["tenant"])
+        record("Synthetic store "+suffix.upper()+" ready","PASS",request["tenant"])
     return db_isolation(merchant,sites)
 
 class NativeFailure(RuntimeError):
@@ -295,7 +324,10 @@ def main():
     group=parser.add_mutually_exclusive_group()
     group.add_argument("--sites",nargs=2)
     group.add_argument("--provision-pair",action="store_true",help="Create two new synthetic stores on a running Webshop baseline")
+    parser.add_argument("--resume-job",help="With --provision-pair, reuse an explicitly identified successful synthetic A job")
     args=parser.parse_args()
+    if args.resume_job and not args.provision_pair:
+        parser.error("--resume-job requires --provision-pair")
     if args.native_retry and not args.native_tests:
         parser.error("--native-retry requires --native-tests")
     if bool(args.merchant_dir)!=bool(args.sites or args.provision_pair):
@@ -317,7 +349,7 @@ def main():
     else:
         record("Native Frappe lifecycle and role tests","SKIP","Pass --native-tests to run on a new isolated DB")
     if args.provision_pair and offline_ok and platform_ok:
-        checked("Provision two stores and negative DB isolation",lambda:provision_pair(args.platform_dir,args.merchant_dir))
+        checked("Provision two stores and negative DB isolation",lambda:provision_pair(args.platform_dir,args.merchant_dir,args.resume_job))
     elif args.provision_pair:
         record("Provision two stores and negative DB isolation","BLOCKED","Platform or offline checks failed")
     elif args.sites:

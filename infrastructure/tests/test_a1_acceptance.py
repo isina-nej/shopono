@@ -84,6 +84,40 @@ class AcceptanceTests(unittest.TestCase):
             with self.assertRaises(a.NativeFailure):
                 a.native_tests()
 
+    def test_password_reprompts_and_rejects_duplicate(self):
+        with patch.object(a.p,"password",side_effect=[ValueError("private"),"a"*16,"b"*16]) as prompt:
+            self.assertEqual(a.acceptance_password("b","a"*16),"b"*16)
+            self.assertEqual(prompt.call_count,3)
+
+    def test_resume_reuses_only_verified_successful_synthetic_a(self):
+        site="a1-dbdaa50fa0-a.localhost"
+        job="job123"
+        with patch.object(a.p,"call_operator",return_value={"job":job,"tenant":site,"status":"Succeeded"}) as op, \
+             patch.object(a,"apps",return_value={"frappe","erpnext","payments","webshop","builder"}), patch.object(a,"ping"):
+            self.assertEqual(a.resume_site_a(ROOT,ROOT,job),site)
+            op.return_value["status"]="Failed"
+            with self.assertRaises(RuntimeError):
+                a.resume_site_a(ROOT,ROOT,job)
+            op.return_value.update(status="Succeeded",tenant="other.localhost")
+            with self.assertRaises(RuntimeError):
+                a.resume_site_a(ROOT,ROOT,job)
+
+    def test_resume_creates_only_b(self):
+        site="a1-dbdaa50fa0-a.localhost"
+        new="a1-0123456789-b.localhost"
+        with patch.object(a,"verify_platform"),patch.object(a,"platform_readonly"),patch.object(a,"same_running_workdir"), \
+             patch.object(a.p,"model"),patch.object(a.p,"validate_model"),patch.object(a,"safe_exec",return_value=False), \
+             patch.object(a,"resume_site_a",return_value=site),patch.object(a,"acceptance_password",return_value="b"*16) as prompt, \
+             patch.object(a.secrets,"token_hex",return_value="0123456789"), \
+             patch.object(a.p,"compose",return_value=SimpleNamespace(stdout=json.dumps({"tenant":new,"job":"jobB","status":"Queued"}))), \
+             patch.object(a.p,"provision_job") as provision, \
+             patch.object(a.p,"call_operator",return_value={"tenant":new,"status":"Succeeded"}), \
+             patch.object(a,"db_isolation",return_value="verified") as probe:
+            self.assertEqual(a.provision_pair(ROOT,ROOT,"jobA"),"verified")
+            prompt.assert_called_once_with("b")
+            provision.assert_called_once()
+            probe.assert_called_once_with(ROOT.resolve(),[site,new])
+
     def test_provision_pair_requires_correct_running_workspace(self):
         with patch.object(a,"verify_platform"),patch.object(a,"platform_readonly"), \
              patch.object(a,"same_running_workdir",side_effect=RuntimeError),patch.object(a.p,"provision_job") as provision:
