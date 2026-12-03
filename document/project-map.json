@@ -3,7 +3,7 @@
   "project": "Shopono",
   "reviewed_on": "2026-12-01",
   "reviewed_source_commit": "a6d61d3aadb548fe230832bc9274adcc08ebd24e",
-  "stage": "a1-first-merchant-user-verified-second-and-db-isolation-pending",
+  "stage": "a1-two-merchants-and-bidirectional-db-read-denial-user-verified-full-security-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
