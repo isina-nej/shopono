@@ -187,17 +187,17 @@ def provision_job(job, merchant):
     site = pending["tenant"]
     if not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?\.localhost", site) or site in ("platform.localhost",SITE,"shop-lab.localhost"):
         raise ValueError("Invalid merchant target")
+    # Reject incompatible provisioner before changing the queued job.
+    script = (merchant/"scripts/provision.py").read_text()
+    if 'os.environ.get("SHOPONO_REQUIRE_NEW") == "1"' not in script:
+        raise RuntimeError("Merchant stack must use the updated provisioning script")
     admin = password("New merchant Administrator password (16+ characters): ")
     claimed = call_operator("claim", {"job":job})
     attempt = claimed["attempt"]
     try:
-        # REQUIRE_NEW is checked inside the existing provisioner's filesystem lock.
-        # Verify the running branch's provisioner script before using this guard.
-        script = (merchant/"scripts/provision.py").read_text()
-        if 'os.environ.get("SHOPONO_REQUIRE_NEW") == "1"' not in script:
-            raise RuntimeError("Merchant stack must use the updated provisioning script")
+        # REQUIRE_NEW is checked inside the existing provisioner filesystem lock.
         compose("run","--rm","--no-deps","-T","-e","ADMIN_PASSWORD","-e","SHOPONO_REQUIRE_NEW=1",
-                "provisioner",site,cwd=merchant,project=project,env=dict(clean_env(),ADMIN_PASSWORD=admin))
+                "provisioner",site,cwd=merchant,project=project,env=dict(clean_env(),ADMIN_PASSWORD=admin),capture=True)
         evidence = json.loads(compose("exec","-T","backend","python3","-c",VERIFY,site,
                                       cwd=merchant,project=project,capture=True).stdout)
         apps = json.loads(compose("exec","-T","backend","bench","--site",site,"list-apps","--format","json",

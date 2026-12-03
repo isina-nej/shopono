@@ -12,6 +12,9 @@ class TestShoponoTenant(IntegrationTestCase):
         self.old_user = frappe.session.user
         frappe.set_user("Administrator")
         self.addCleanup(frappe.set_user, self.old_user)
+        self.addCleanup(frappe.db.rollback)
+        if not frappe.conf.get('allow_tests'):
+            self.fail('Test Site must explicitly allow tests')
 
     def test_transactional_lifecycle(self):
         slug = "test-" + uuid.uuid4().hex[:12]
@@ -43,3 +46,40 @@ class TestShoponoTenant(IntegrationTestCase):
             api.request_store("bad","Bad")
         with self.assertRaises(frappe.PermissionError):
             operator.inspect("anything")
+
+    def make_user(self, role=None):
+        email = "a1-" + uuid.uuid4().hex + "@example.invalid"
+        doc = frappe.get_doc({"doctype":"User", "email":email, "first_name":"A1 Test",
+                              "enabled":1, "send_welcome_email":0, "user_type":"System User"})
+        if role:
+            doc.append("roles", {"role":role})
+        doc.insert(ignore_permissions=True)
+        return email
+
+    def test_native_role_boundaries(self):
+        owner = self.make_user(policy.OWNER)
+        operator_user = self.make_user(policy.OPERATOR)
+        outsider = self.make_user()
+        request = api.request_store("test-" + uuid.uuid4().hex[:12], "Role test")
+        job = request["job"]
+        operator.claim(job)
+        operator.fail(job, 1)
+        for user in (owner, operator_user):
+            frappe.set_user(user)
+            self.assertIn("counts", api.overview())
+            self.assertTrue(frappe.has_permission(service.TENANT, "read", doc=request["tenant"]))
+            for dt in (service.TENANT, service.JOB, service.AUDIT):
+                for perm in ("create", "write", "delete", "share"):
+                    self.assertFalse(frappe.has_permission(dt, perm), (dt, perm))
+            with self.assertRaises(frappe.PermissionError):
+                operator.inspect(job)
+        with self.assertRaises(frappe.PermissionError):
+            api.retry(job)
+        frappe.set_user(outsider)
+        with self.assertRaises(frappe.PermissionError):
+            api.overview()
+        with self.assertRaises(frappe.PermissionError):
+            api.request_store("test-" + uuid.uuid4().hex[:12], "Denied")
+        self.assertFalse(frappe.has_permission(service.TENANT, "read", doc=request["tenant"]))
+        frappe.set_user(owner)
+        self.assertEqual(api.retry(job)["status"], "Queued")

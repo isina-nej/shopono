@@ -4,7 +4,7 @@ from commerce_platform.policy import PLATFORM_SITE, ROLES, OWNER
 def assert_platform():
     if (frappe.local.site != PLATFORM_SITE
             or frappe.get_common_site_config().get("server_script_enabled")
-            or any(app in frappe.get_installed_apps() for app in ("shop", "webshop", "erpnext", "builder"))):
+            or set(frappe.get_installed_apps()) - {"frappe", "commerce_platform"}):
         frappe.throw("Control plane requires its own dedicated Frappe-only Site with server scripts disabled.",
                      frappe.PermissionError)
 

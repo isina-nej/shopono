@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""A1/B1 local acceptance. Read-only by default; optional fresh isolated native tests."""
+import argparse
+import http.client
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+PARENT = ROOT.parents[1]
+spec = importlib.util.spec_from_file_location("platform_dev", ROOT/"scripts/platform-dev.py")
+p = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(p)
+TEST_PROJECT = "shopono-a1-test"
+TEST_IMAGE = "shopono/platform-a1:0.1.0"
+TEST_PORT = 8093
+TEST_WORK = ROOT / ".a1-test"
+REPORT = []
+
+def record(name, state, detail=""):
+    REPORT.append({"check":name,"status":state,"detail":detail})
+    print(f"{state}: {name}" + (f" — {detail}" if detail else ""), flush=True)
+
+def checked(name, fn):
+    try:
+        detail = fn()
+        record(name,"PASS",detail or "")
+        return True
+    except Exception as exc:
+        # Never output captured stdout, command arguments, configuration or raw DB exceptions.
+        record(name,"FAIL",type(exc).__name__)
+        return False
+
+def require(condition):
+    if not condition:
+        raise RuntimeError("Acceptance condition failed")
+
+def http(site, port, path, extra=None):
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=30)
+    try:
+        conn.request("GET",path,headers={"Host":f"{site}:{port}",**(extra or {})})
+        response = conn.getresponse()
+        return response.status,response.read(1024*1024)
+    finally:
+        conn.close()
+
+def ping(site,port):
+    code,body = http(site,port,"/api/method/ping")
+    require(code==200 and json.loads(body).get("message")=="pong")
+    return "HTTP 200 pong"
+
+def verify_platform(work):
+    p.validate(work)
+    p.validate_model(p.model(work,p.PROJECT),p.PROJECT,p.IMAGE,p.PORT)
+    return "Compose identity and local-only port verified"
+
+def apps(work,project,site):
+    result=p.compose("exec","-T","backend","bench","--site",site,"list-apps","--format","json",
+                     cwd=work,project=project,capture=True)
+    return set(json.loads(result.stdout)[site])
+
+def safe_exec(work,project):
+    out=p.compose("exec","-T","backend","python3","-c",
+                 "import json; print(int(bool(json.load(open('sites/common_site_config.json')).get('server_script_enabled'))))",
+                 cwd=work,project=project,capture=True).stdout.strip()
+    require(out in ("0","1"))
+    return out=="1"
+
+def platform_readonly(work):
+    require(apps(work,p.PROJECT,p.SITE)=={"frappe","commerce_platform"})
+    require(not safe_exec(work,p.PROJECT))
+    return "Only Frappe + commerce_platform; server scripts disabled"
+
+def guest_denied():
+    for path in ("/api/method/commerce_platform.api.overview",
+                 "/api/resource/Shopono%20Tenant",
+                 "/api/method/commerce_platform.operator.inspect?job=invalid"):
+        status,_=http(p.SITE,p.PORT,path)
+        require(status in (401,403,417))
+    return "Guest API/DocType/local operator method blocked"
+
+def shop_readonly(work):
+    # Reuse the lab's own validation logic, without preparing/starting anything.
+    spec=importlib.util.spec_from_file_location("shop_lab",ROOT/"scripts/shop-lab.py")
+    lab=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lab)
+    lab.validate(work)
+    lab.validate_model(p.model(work,lab.PROJECT))
+    require(apps(work,lab.PROJECT,lab.SITE)=={"frappe","erpnext","payments","builder","shop"})
+    require(safe_exec(work,lab.PROJECT))
+    for route in ("/","/shop","/builder","/products","/cart","/checkout"):
+        status,_=http(lab.SITE,lab.PORT,route)
+        require(status==200)
+    return "Five apps and six routes; no theme changes"
+
+DB_CHECK = r"""
+import json, re, sys
+from pathlib import Path
+import pymysql
+root=Path("sites")
+common=json.loads((root/"common_site_config.json").read_text())
+def settings(site):
+    c={**common,**json.loads((root/site/"site_config.json").read_text())}
+    db=c["db_name"]
+    user=c.get("db_user") or db
+    if not re.fullmatch(r"[a-zA-Z0-9_]+",db) or user.lower()=="root":
+        raise RuntimeError("Unexpected database identity")
+    return db,user,c
+a,b=map(settings,sys.argv[1:3])
+assert a[0]!=b[0] and a[1]!=b[1]
+def inspect(own,other):
+    db,user,c=own
+    conn=pymysql.connect(host=c["db_host"],port=int(c.get("db_port",3306)),user=user,
+        password=c["db_password"],database=db,connect_timeout=8,read_timeout=8,write_timeout=8)
+    try:
+        with conn.cursor() as cur:
+            cur.execute("SELECT DATABASE(), CURRENT_USER()")
+            actual_db,actual_user=cur.fetchone()
+            assert actual_db==db and actual_user.split("@",1)[0]==user
+            cur.execute("SELECT 1 FROM "+chr(96)+"tabDocType"+chr(96)+" LIMIT 1")
+            assert cur.fetchone()
+            try:
+                cur.execute("SELECT 1 FROM "+chr(96)+other[0]+chr(96)+"."+chr(96)+"tabDocType"+chr(96)+" LIMIT 1")
+            except pymysql.MySQLError as exc:
+                if exc.args[0] not in (1044,1142):
+                    raise
+            else:
+                raise RuntimeError("Cross-database SELECT unexpectedly allowed")
+    finally:
+        conn.close()
+inspect(a,b)
+inspect(b,a)
+print(json.dumps({"distinct_databases":True,"distinct_users":True,"own_read":True,"cross_read_denied_both_directions":True}))
+"""
+
+def db_isolation(work,sites):
+    project="shopono-phase-zero"
+    p.validate_model(p.model(work,project),project,"shopono/commerce:16.61.0-1",8090)
+    require(not safe_exec(work,project))
+    require(len(set(sites))==2 and all(re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?\.localhost",s) for s in sites))
+    for site in sites:
+        require({"frappe","erpnext","payments","webshop","builder"}<=apps(work,project,site))
+        ping(site,8090)
+    out=p.compose("exec","-T","backend","env/bin/python","-c",DB_CHECK,*sites,
+                  cwd=work,project=project,capture=True).stdout
+    evidence=json.loads(out)
+    require(set(evidence)=={"distinct_databases","distinct_users","own_read","cross_read_denied_both_directions"}
+            and all(v is True for v in evidence.values()))
+    return "Real DB credentials: own SELECT works; cross SELECT denied in both directions"
+
+def test_compose(*args,env=None,capture=False,check=True):
+    return p.compose(*args,env=env,capture=capture,check=check,cwd=TEST_WORK,project=TEST_PROJECT)
+
+def native_tests():
+    # A new workspace every time; refuse existing volumes/containers rather than adopt.
+    require(not TEST_WORK.exists() and not TEST_WORK.is_symlink())
+    for resource,command in (
+        ("containers",["docker","ps","-aq","--filter","label=com.docker.compose.project="+TEST_PROJECT]),
+        ("volumes",["docker","volume","ls","-q","--filter","label=com.docker.compose.project="+TEST_PROJECT]),
+        ("networks",["docker","network","ls","-q","--filter","label=com.docker.compose.project="+TEST_PROJECT])):
+        require(not p.run(command,cwd=ROOT,capture=True).stdout.strip())
+    p.prepare(ROOT,TEST_WORK)
+    env=TEST_WORK/".env"
+    value=env.read_text().replace("COMPOSE_PROJECT_NAME="+p.PROJECT,"COMPOSE_PROJECT_NAME="+TEST_PROJECT).replace("FRAPPE_IMAGE="+p.IMAGE,"FRAPPE_IMAGE="+TEST_IMAGE).replace("HTTP_PORT="+str(p.PORT),"HTTP_PORT="+str(TEST_PORT))
+    env.write_text(value)
+    (TEST_WORK/".shopono-platform").write_text(TEST_PROJECT+"\n")
+    model=p.model(TEST_WORK,TEST_PROJECT)
+    p.validate_model(model,TEST_PROJECT,TEST_IMAGE,TEST_PORT)
+    p.run(["docker","image","inspect",p.BASE_IMAGE],cwd=ROOT,capture=True)
+    p.run(["docker","build","--pull=false","-t",TEST_IMAGE,"-f",str(ROOT/"apps/commerce_platform/Dockerfile"),
+           str(ROOT/"apps/commerce_platform")],cwd=ROOT,capture=True)
+    test_compose("up","-d","--wait","--wait-timeout","180","mariadb","redis-cache","redis-queue",capture=True)
+    test_compose("up","-d","configurator",capture=True)
+    test_compose("wait","configurator",capture=True)
+    cid=test_compose("ps","-a","-q","configurator",capture=True).stdout.strip()
+    require(bool(cid) and p.run(["docker","inspect","-f","{{.State.ExitCode}}",cid],cwd=ROOT,capture=True).stdout.strip()=="0")
+    test_compose("run","--rm","--no-deps","-T","-e","ADMIN_PASSWORD","provisioner",p.SITE,
+                 env=dict(p.clean_env(),ADMIN_PASSWORD=secrets.token_hex(32)),capture=True)
+    test_compose("run","--rm","--no-deps","-T","backend","bench","--site",p.SITE,"set-config","-p","allow_tests","true",capture=True)
+    result=test_compose("run","--rm","--no-deps","-T","backend","bench","--site",p.SITE,"run-tests",
+                        "--app","commerce_platform",capture=True)
+    # unittest normally reports summary to stderr. Do not print raw test output.
+    combined=result.stdout+"\n"+result.stderr
+    match=re.search(r"Ran (\d+) tests?",combined)
+    require(match is not None and int(match.group(1))>=3 and re.search(r"(?m)^OK\s*$",combined) is not None)
+    test_compose("down",capture=True)  # preserve test DB for inspection; never delete automatically
+    return match.group(1)+" native Frappe tests passed on fresh isolated DB; stopped, volumes preserved"
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--platform-dir",type=Path,default=PARENT/"shopono-platform-dev/infrastructure/.platform-dev")
+    parser.add_argument("--shop-dir",type=Path,default=PARENT/"shopono-shop-lab/infrastructure/.shop-lab")
+    parser.add_argument("--native-tests",action="store_true",help="Create fresh isolated test DB and build lightweight app image")
+    parser.add_argument("--merchant-dir",type=Path)
+    parser.add_argument("--sites",nargs=2)
+    args=parser.parse_args()
+    if bool(args.merchant_dir)!=bool(args.sites):
+        parser.error("--merchant-dir and --sites must be supplied together")
+    checked("Offline tests and native validators",lambda: (p.run(["bash","scripts/check.sh"],cwd=ROOT,capture=True), "check.sh passed")[1])
+    if checked("Platform model",lambda:verify_platform(args.platform_dir.resolve())):
+        checked("Platform installed apps / scripts",lambda:platform_readonly(args.platform_dir.resolve()))
+        checked("Platform HTTP ping",lambda:ping(p.SITE,p.PORT))
+        checked("Platform anonymous access denied",guest_denied)
+    else:
+        record("Platform runtime","BLOCKED","Existing environment not verified")
+    checked("Shop lab installed apps and routes",lambda:shop_readonly(args.shop_dir.resolve()))
+    if args.native_tests:
+        checked("Native Frappe lifecycle and role tests",native_tests)
+    else:
+        record("Native Frappe lifecycle and role tests","SKIP","Pass --native-tests to run on a new isolated DB")
+    if args.sites:
+        checked("Merchant database negative isolation",lambda:db_isolation(args.merchant_dir.resolve(),args.sites))
+    else:
+        record("Merchant database negative isolation","SKIP","Requires two existing synthetic Webshop Sites")
+    print("===== A1 SAFE REPORT =====")
+    print(json.dumps(REPORT,indent=2))
+    print("No credentials or raw database records included. Native test artifacts are retained.")
+    return int(any(r["status"] in ("FAIL","BLOCKED") for r in REPORT))
+
+if __name__=="__main__":
+    sys.exit(main())
