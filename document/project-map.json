@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-01",
-  "reviewed_source_commit": "149fae17c96ec5bdda1cc8d18fd079d4f82e55da",
-  "stage": "a1-stabilization-native-tests-and-merchant-bootstrap-user-verified-isolation-pending",
+  "reviewed_source_commit": "a6d61d3aadb548fe230832bc9274adcc08ebd24e",
+  "stage": "a1-first-merchant-user-verified-second-and-db-isolation-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -255,7 +255,7 @@
     },
     {
       "path": "infrastructure/scripts/a1-acceptance.py",
-      "blob_sha": "48262818470be3806e9f0be21d36e56a2fc9e359",
+      "blob_sha": "a05b8ab88b24e3be6e2ce9c7962776d600a89d72",
       "role": "B1 acceptance launcher and live checks",
       "state": "observed"
     },
@@ -327,7 +327,7 @@
     },
     {
       "path": "infrastructure/tests/test_a1_acceptance.py",
-      "blob_sha": "3176a49988ea03d905324f41d08aff136699fdc7",
+      "blob_sha": "3bbbdd71252b9c265ded3cb7d2a22e801b660b0b",
       "role": "A1 acceptance offline tests",
       "state": "observed"
     },
