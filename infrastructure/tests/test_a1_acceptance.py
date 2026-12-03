@@ -1,5 +1,8 @@
 import importlib.util
 import json
+import subprocess
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -21,9 +24,9 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(a.REPORT,[{"check":"test","status":"FAIL","detail":"RuntimeError"}])
 
     def test_guest_must_be_denied_on_all_routes(self):
-        with patch.object(a,"http",return_value=(403,b"")):
+        with patch.object(a,"http_get",return_value=(403,b"")):
             self.assertIn("blocked",a.guest_denied())
-        with patch.object(a,"http",side_effect=[(403,b""),(417,b""),(403,b"")]):
+        with patch.object(a,"http_get",side_effect=[(403,b""),(417,b""),(403,b"")]):
             with self.assertRaises(RuntimeError):
                 a.guest_denied()
 
@@ -40,12 +43,36 @@ class AcceptanceTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 a.db_isolation(ROOT,["alpha.localhost","alpha.localhost"])
 
+    def test_http_real_loopback(self):
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200 if self.headers.get("Host","").startswith("example.localhost:") else 400)
+                self.end_headers()
+                self.wfile.write(b'{"message":"pong"}')
+            def log_message(self,*args):
+                pass
+        with HTTPServer(("127.0.0.1",0),Handler) as server:
+            thread=threading.Thread(target=server.serve_forever,daemon=True)
+            thread.start()
+            try:
+                self.assertEqual(a.ping("example.localhost",server.server_port),"HTTP 200 pong")
+            finally:
+                server.shutdown()
+                thread.join()
+
+    def test_native_stage_redacts_subprocess_output(self):
+        def fail():
+            raise subprocess.CalledProcessError(1,["secret-arg"],output="password=secret",stderr="ModuleNotFoundError: secret")
+        with self.assertRaises(a.NativeFailure) as ctx:
+            a.native_stage("run Frappe tests",fail)
+        self.assertEqual(str(ctx.exception),"run Frappe tests: CalledProcessError (exit 1); error types: ModuleNotFoundError")
+
     def test_db_script_compiles(self):
         compile(a.DB_CHECK,"<database_probe>","exec")
 
     def test_native_test_refuses_existing_workspace(self):
         with patch.object(a,"TEST_WORK",ROOT):
-            with self.assertRaises(RuntimeError):
+            with self.assertRaises(a.NativeFailure):
                 a.native_tests()
 
     def test_provision_pair_requires_correct_running_workspace(self):

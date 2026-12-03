@@ -33,14 +33,15 @@ def checked(name, fn):
         return True
     except Exception as exc:
         # Never output captured stdout, command arguments, configuration or raw DB exceptions.
-        record(name,"FAIL",type(exc).__name__)
+        detail = str(exc) if isinstance(exc, NativeFailure) else type(exc).__name__
+        record(name,"FAIL",detail)
         return False
 
 def require(condition):
     if not condition:
         raise RuntimeError("Acceptance condition failed")
 
-def http(site, port, path, extra=None):
+def http_get(site, port, path, extra=None):
     conn = http.client.HTTPConnection("127.0.0.1", port, timeout=30)
     try:
         conn.request("GET",path,headers={"Host":f"{site}:{port}",**(extra or {})})
@@ -50,7 +51,7 @@ def http(site, port, path, extra=None):
         conn.close()
 
 def ping(site,port):
-    code,body = http(site,port,"/api/method/ping")
+    code,body = http_get(site,port,"/api/method/ping")
     require(code==200 and json.loads(body).get("message")=="pong")
     return "HTTP 200 pong"
 
@@ -80,7 +81,7 @@ def guest_denied():
     for path in ("/api/method/commerce_platform.api.overview",
                  "/api/resource/Shopono%20Tenant",
                  "/api/method/commerce_platform.operator.inspect?job=invalid"):
-        status,_=http(p.SITE,p.PORT,path)
+        status,_=http_get(p.SITE,p.PORT,path)
         require(status in (401,403))
     return "Guest API/DocType/local operator method blocked"
 
@@ -94,7 +95,7 @@ def shop_readonly(work):
     require(apps(work,lab.PROJECT,lab.SITE)=={"frappe","erpnext","payments","builder","shop"})
     require(safe_exec(work,lab.PROJECT))
     for route in ("/","/shop","/builder","/products","/cart","/checkout"):
-        status,_=http(lab.SITE,lab.PORT,route)
+        status,_=http_get(lab.SITE,lab.PORT,route)
         require(status==200)
     return "Five apps and six routes; no theme changes"
 
@@ -191,55 +192,107 @@ def provision_pair(platform, merchant):
         sites.append(request["tenant"])
     return db_isolation(merchant,sites)
 
+class NativeFailure(RuntimeError):
+    """Contains only fixed stage names, exit codes and allowlisted error types."""
+
+NATIVE_STAGES = {"preflight","prepare","validate model","base image","build image","start db/redis",
+                 "configure","wait configurator","check configurator","provision Site",
+                 "enable tests","run Frappe tests","verify summary","stop scratch"}
+
+def native_stage(stage, fn):
+    require(stage in NATIVE_STAGES)
+    print("NATIVE: "+stage,flush=True)
+    try:
+        return fn()
+    except Exception as exc:
+        detail=stage+": "+type(exc).__name__
+        if isinstance(exc, subprocess.CalledProcessError):
+            detail+=" (exit "+str(exc.returncode)+")"
+            output=(exc.stdout or "")+"\n"+(exc.stderr or "")
+            # Never include raw output, traceback locals, passwords or command args.
+            allowed=("ModuleNotFoundError","ImportError","AssertionError","AttributeError",
+                     "ValidationError","PermissionError","OperationalError","IntegrityError",
+                     "TypeError","ValueError","RuntimeError","UsageError","FileNotFoundError")
+            errors=sorted(set(re.findall(r"(?m)^\s*(?:[a-zA-Z_][\w.]*\.)?("+"|".join(allowed)+r"):",output)))
+            if errors:
+                detail+="; error types: "+", ".join(errors)
+        raise NativeFailure(detail) from None
+
 def test_compose(*args,env=None,capture=False,check=True):
     return p.compose(*args,env=env,capture=capture,check=check,cwd=TEST_WORK,project=TEST_PROJECT)
 
-def native_tests():
-    # A new workspace every time; refuse existing volumes/containers rather than adopt.
-    require(not TEST_WORK.exists() and not TEST_WORK.is_symlink())
-    for resource,command in (
-        ("containers",["docker","ps","-aq","--filter","label=com.docker.compose.project="+TEST_PROJECT]),
-        ("volumes",["docker","volume","ls","-q","--filter","label=com.docker.compose.project="+TEST_PROJECT]),
-        ("networks",["docker","network","ls","-q","--filter","label=com.docker.compose.project="+TEST_PROJECT])):
-        require(not p.run(command,cwd=ROOT,capture=True).stdout.strip())
-    p.prepare(ROOT,TEST_WORK)
-    env=TEST_WORK/".env"
-    value=env.read_text().replace("COMPOSE_PROJECT_NAME="+p.PROJECT,"COMPOSE_PROJECT_NAME="+TEST_PROJECT).replace("FRAPPE_IMAGE="+p.IMAGE,"FRAPPE_IMAGE="+TEST_IMAGE).replace("HTTP_PORT="+str(p.PORT),"HTTP_PORT="+str(TEST_PORT))
-    env.write_text(value)
-    (TEST_WORK/".shopono-platform").write_text(TEST_PROJECT+"\n")
-    model=p.model(TEST_WORK,TEST_PROJECT)
-    p.validate_model(model,TEST_PROJECT,TEST_IMAGE,TEST_PORT)
-    p.run(["docker","image","inspect",p.BASE_IMAGE],cwd=ROOT,capture=True)
-    p.run(["docker","build","--pull=false","-t",TEST_IMAGE,"-f",str(ROOT/"apps/commerce_platform/Dockerfile"),
-           str(ROOT/"apps/commerce_platform")],cwd=ROOT,capture=True)
-    test_compose("up","-d","--wait","--wait-timeout","180","mariadb","redis-cache","redis-queue",capture=True)
-    test_compose("up","-d","configurator",capture=True)
-    test_compose("wait","configurator",capture=True)
-    cid=test_compose("ps","-a","-q","configurator",capture=True).stdout.strip()
-    require(bool(cid) and p.run(["docker","inspect","-f","{{.State.ExitCode}}",cid],cwd=ROOT,capture=True).stdout.strip()=="0")
-    test_compose("run","--rm","--no-deps","-T","-e","ADMIN_PASSWORD","provisioner",p.SITE,
-                 env=dict(p.clean_env(),ADMIN_PASSWORD=secrets.token_hex(32)),capture=True)
-    test_compose("run","--rm","--no-deps","-T","backend","bench","--site",p.SITE,"set-config","-p","allow_tests","true",capture=True)
-    result=test_compose("run","--rm","--no-deps","-T","backend","bench","--site",p.SITE,"run-tests",
-                        "--app","commerce_platform",capture=True)
-    # unittest normally reports summary to stderr. Do not print raw test output.
-    combined=result.stdout+"\n"+result.stderr
-    match=re.search(r"Ran (\d+) tests?",combined)
-    require(match is not None and int(match.group(1))>=3 and re.search(r"(?m)^OK\s*$",combined) is not None
-            and re.search(r"skipped=\d+",combined) is None)
-    test_compose("down",capture=True)  # preserve test DB for inspection; never delete automatically
-    return match.group(1)+" native Frappe tests passed on fresh isolated DB; stopped, volumes preserved"
+def native_tests(fresh=False):
+    global TEST_WORK, TEST_PROJECT, TEST_IMAGE
+    if fresh:
+        suffix=secrets.token_hex(4)
+        TEST_WORK=ROOT/(".a1-test-"+suffix)
+        TEST_PROJECT="shopono-a1-test-"+suffix
+        TEST_IMAGE="shopono/platform-a1:retry-"+suffix
+    # Fresh scratch, no reuse of the failed Site. Nothing is deleted.
+    def preflight():
+        require(not TEST_WORK.exists() and not TEST_WORK.is_symlink())
+        for command in (
+            ["docker","ps","-aq","--filter","label=com.docker.compose.project="+TEST_PROJECT],
+            ["docker","volume","ls","-q","--filter","label=com.docker.compose.project="+TEST_PROJECT],
+            ["docker","network","ls","-q","--filter","label=com.docker.compose.project="+TEST_PROJECT]):
+            require(not p.run(command,cwd=ROOT,capture=True).stdout.strip())
+    native_stage("preflight",preflight)
+    def prepare():
+        p.prepare(ROOT,TEST_WORK)
+        env=TEST_WORK/".env"
+        value=env.read_text().replace("COMPOSE_PROJECT_NAME="+p.PROJECT,"COMPOSE_PROJECT_NAME="+TEST_PROJECT).replace("FRAPPE_IMAGE="+p.IMAGE,"FRAPPE_IMAGE="+TEST_IMAGE).replace("HTTP_PORT="+str(p.PORT),"HTTP_PORT="+str(TEST_PORT))
+        env.write_text(value)
+        (TEST_WORK/".shopono-platform").write_text(TEST_PROJECT+"\n")
+    native_stage("prepare",prepare)
+    print("NATIVE scratch project: "+TEST_PROJECT,flush=True)
+    native_stage("validate model",lambda:p.validate_model(p.model(TEST_WORK,TEST_PROJECT),TEST_PROJECT,TEST_IMAGE,TEST_PORT))
+    native_stage("base image",lambda:p.run(["docker","image","inspect",p.BASE_IMAGE],cwd=ROOT,capture=True))
+    native_stage("build image",lambda:p.run(["docker","build","--pull=false","-t",TEST_IMAGE,"-f",str(ROOT/"apps/commerce_platform/Dockerfile"),
+           str(ROOT/"apps/commerce_platform")],cwd=ROOT,capture=True))
+    try:
+        native_stage("start db/redis",lambda:test_compose("up","-d","--wait","--wait-timeout","180","mariadb","redis-cache","redis-queue",capture=True))
+        native_stage("configure",lambda:test_compose("up","-d","configurator",capture=True))
+        native_stage("wait configurator",lambda:test_compose("wait","configurator",capture=True))
+        def configurator():
+            cid=test_compose("ps","-a","-q","configurator",capture=True).stdout.strip()
+            require(bool(cid) and p.run(["docker","inspect","-f","{{.State.ExitCode}}",cid],cwd=ROOT,capture=True).stdout.strip()=="0")
+        native_stage("check configurator",configurator)
+        native_stage("provision Site",lambda:test_compose("run","--rm","--no-deps","-T","-e","ADMIN_PASSWORD","provisioner",p.SITE,
+                     env=dict(p.clean_env(),ADMIN_PASSWORD=secrets.token_hex(32)),capture=True))
+        native_stage("enable tests",lambda:test_compose("run","--rm","--no-deps","-T","backend","bench","--site",p.SITE,"set-config","-p","allow_tests","true",capture=True))
+        result=native_stage("run Frappe tests",lambda:test_compose("run","--rm","--no-deps","-T","backend","bench","--site",p.SITE,"run-tests",
+                            "--app","commerce_platform",capture=True))
+        def summary():
+            combined=result.stdout+"\n"+result.stderr
+            combined=re.sub(r"\x1b\[[0-9;]*m","",combined)
+            match=re.search(r"Ran (\d+) tests?",combined)
+            require(match is not None and int(match.group(1))>=3 and re.search(r"(?m)^OK\s*$",combined) is not None
+                    and re.search(r"skipped=\d+",combined) is None)
+            return match.group(1)
+        count=native_stage("verify summary",summary)
+    except BaseException:
+        # Keep DB volumes and workspace; stop only this verified scratch project.
+        try:
+            native_stage("stop scratch",lambda:test_compose("down",capture=True))
+        except NativeFailure:
+            print("Scratch stop failed; inspect this scratch project locally.",flush=True)
+        raise
+    native_stage("stop scratch",lambda:test_compose("down",capture=True))
+    return count+" native Frappe tests passed on fresh isolated DB; stopped, volumes preserved"
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--platform-dir",type=Path,default=PARENT/"shopono-platform-dev/infrastructure/.platform-dev")
     parser.add_argument("--shop-dir",type=Path,default=PARENT/"shopono-shop-lab/infrastructure/.shop-lab")
     parser.add_argument("--native-tests",action="store_true",help="Create fresh isolated test DB and build lightweight app image")
+    parser.add_argument("--native-retry",action="store_true",help="Use a new uniquely named scratch project; keep prior artifacts")
     parser.add_argument("--merchant-dir",type=Path)
     group=parser.add_mutually_exclusive_group()
     group.add_argument("--sites",nargs=2)
     group.add_argument("--provision-pair",action="store_true",help="Create two new synthetic stores on a running Webshop baseline")
     args=parser.parse_args()
+    if args.native_retry and not args.native_tests:
+        parser.error("--native-retry requires --native-tests")
     if bool(args.merchant_dir)!=bool(args.sites or args.provision_pair):
         parser.error("--merchant-dir requires --sites or --provision-pair")
     offline_ok=checked("Offline tests and native validators",lambda: (p.run(["bash","scripts/check.sh"],cwd=ROOT,capture=True), "check.sh passed")[1])
@@ -253,7 +306,7 @@ def main():
         record("Platform runtime","BLOCKED","Existing environment not verified")
     checked("Shop lab installed apps and routes",lambda:shop_readonly(args.shop_dir.resolve()))
     if args.native_tests and offline_ok:
-        checked("Native Frappe lifecycle and role tests",native_tests)
+        checked("Native Frappe lifecycle and role tests",lambda:native_tests(fresh=args.native_retry))
     elif args.native_tests:
         record("Native Frappe lifecycle and role tests","BLOCKED","Offline checks failed")
     else:
