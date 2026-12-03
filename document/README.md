@@ -48,3 +48,6 @@ The check compares reviewed Git blob fingerprints against tracked source files a
 ## Truth hierarchy
 
 Source and tests describe actual behavior. Runtime claims need execution evidence. Decisions explain rationale; proposals are not implementation. Status labels: **observed**, **verified runtime**, **proposed**, **unknown**. These docs are a starting map, not authority to skip relevant source inspection.
+
+## A3 public commercial frontend
+[Research](frontend/research.md), [PRD](frontend/product-requirements.md), [architecture](frontend/architecture.md), [design system](frontend/design-system.md), [sitemap](frontend/sitemap.md), [roadmap](frontend/roadmap.md).

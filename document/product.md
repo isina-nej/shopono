@@ -25,3 +25,6 @@ Marketplace commission, cross-store customer identity, shared catalog, multi-reg
 
 ## Quality constraints
 Database-per-Site; shared code, no per-tenant fork; no forced paid dependencies; configuration and secrets separate; simple operator UX; tenant isolation is tested rather than assumed. See [security](security.md).
+
+## A3 commercial front
+Shopono also sells ready, assisted semi-custom and bespoke store services plus growth services to merchants. Next.js applies to the official commercial site, not a rewrite of tenant storefronts. See [A3 PRD](frontend/product-requirements.md).

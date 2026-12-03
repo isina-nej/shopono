@@ -22,3 +22,6 @@ Title / status (proposed, accepted, superseded) / date / context / decision / co
 
 ## ADR-006 — isolate phase-zero development stack
 Status: implemented in development branch, runtime unverified. Decision: fresh Compose project shopono-phase-zero, loopback port 8090, no automatic old-volume adoption; privileged manual provisioning service, ready marker, shared baked image, strict local host routing. Consequences: old environment remains separate; custom domains/TLS require future design. Candidate upstream refs checked before/after build; no fully immutable transitive lock yet. Acceptance R1–R6 in testing.md.
+
+## A3 ADR — independent commercial frontend
+Static Next.js prototype on a branch off main, no backend credentials and no live orders. Separate business operations Site later; retain Frappe-only control plane and tenant boundaries. See [architecture](frontend/architecture.md).
