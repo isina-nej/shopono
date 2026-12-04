@@ -4,3 +4,6 @@ B3 owner: approve naming, brand colors, actual catalog, price model and service 
 
 ## V2 design iteration
 See [V2 design](v2-design.md). Browser acceptance, actual license audit, visual review, and WebGL performance remain gates.
+
+## V3 cinematic hero
+See [design and acceptance](v3-cinematic.md). First implementation on independent branch; CI and visual acceptance pending. Do not mark unrelated signup, payments or publishing complete.

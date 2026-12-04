@@ -2,14 +2,14 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-04",
-  "reviewed_source_commit": "0f932009bbe6238d49e0361626d83ac372d1d461",
-  "stage": "six-phase-native-and-tenant-read-write-verified-worker-regressions-and-queue-passed-live-worker-pending",
+  "reviewed_source_commit": "8815d4b72a61ad624bb72478e4efb84eae9a3916",
+  "stage": "a3-v3-cinematic-hero-source-implemented-ci-and-browser-review-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
     {
       "path": ".github/workflows/a3-frontend.yml",
-      "blob_sha": "43eafea112652a045c59b34dd65a9299287d34a8",
+      "blob_sha": "c7e8436b7a06e4b1881197948fa068beef32dee9",
       "role": "frontend verification",
       "state": "observed"
     },
@@ -63,7 +63,7 @@
     },
     {
       "path": "frontend/app/layout.jsx",
-      "blob_sha": "744ab6acf4bb09f658a9562daaa6e28023e3b72d",
+      "blob_sha": "5967c18bfa2419c983d87751fb2bcaad3d9aeb61",
       "role": "public Next.js route or visual tokens",
       "state": "observed"
     },
@@ -116,6 +116,12 @@
       "blob_sha": "ba069b113de61b89ed3603ff78b09d25df70080e"
     },
     {
+      "path": "frontend/app/v3.css",
+      "role": "original cinematic public hero",
+      "state": "implemented-unverified",
+      "blob_sha": "532eca7548357d5539c0815f315bdc376221b732"
+    },
+    {
       "path": "frontend/components/catalog.jsx",
       "blob_sha": "3129b1bf78d8e85ec84dc19c705b175253a0ec50",
       "role": "reusable public UI",
@@ -149,7 +155,7 @@
       "role": "V2 UI, dependency lock or acceptance test",
       "state": "observed",
       "path": "frontend/components/v2-home.jsx",
-      "blob_sha": "28ad958345410eb6aae9af62d185d0c70eac679a"
+      "blob_sha": "50b0167a8b05174775b1313a40776229ad13b8cf"
     },
     {
       "role": "V2 UI, dependency lock or acceptance test",
@@ -170,6 +176,12 @@
       "blob_sha": "6759d6022148790c98985ee411f01afb1d35f878"
     },
     {
+      "path": "frontend/components/v3-hero.jsx",
+      "role": "original cinematic public hero",
+      "state": "implemented-unverified",
+      "blob_sha": "ea017a23a6904e9c332b000bca76886a83d54d03"
+    },
+    {
       "path": "frontend/e2e/public.spec.mjs",
       "blob_sha": "e5a0db199507c1e7f1abd3d1cf736826cc7d66c6",
       "role": "frontend verification",
@@ -182,10 +194,22 @@
       "blob_sha": "9a497903e6e9b7b01b4201536b329eb3b9b604e4"
     },
     {
+      "path": "frontend/e2e/v3.spec.mjs",
+      "role": "cinematic regression tests",
+      "state": "implemented-unverified",
+      "blob_sha": "37f7958c500fe0b69de9fd73c240b046f36e7d0d"
+    },
+    {
       "path": "frontend/lib/catalog.mjs",
       "blob_sha": "9f2f6c0313d92587b7a92eb59e2327ca2d864ae2",
       "role": "independent frontend runtime/config/catalog",
       "state": "observed"
+    },
+    {
+      "path": "frontend/lib/cinematic.mjs",
+      "role": "original cinematic public hero",
+      "state": "implemented-unverified",
+      "blob_sha": "72dc0710c0ea678c86765e484fea9bc718342d3d"
     },
     {
       "path": "frontend/next.config.mjs",
@@ -234,6 +258,12 @@
       "blob_sha": "e154d90c3a98dace2bab75dfc7752003ec378808",
       "role": "frontend verification",
       "state": "observed"
+    },
+    {
+      "path": "frontend/tests/cinematic.test.mjs",
+      "role": "cinematic regression tests",
+      "state": "implemented-unverified",
+      "blob_sha": "019c3fba62d3c39b62d110b41259baf083cb0122"
     },
     {
       "path": "infrastructure/.env.example",
@@ -775,7 +805,13 @@
       "frontend/components/v2-scene.jsx",
       "frontend/components/v2-motion.jsx",
       "frontend/app/v2.css",
-      "frontend/e2e/v2.spec.mjs"
+      "frontend/e2e/v2.spec.mjs",
+      "document/frontend/v3-cinematic.md",
+      "frontend/components/v3-hero.jsx",
+      "frontend/app/v3.css",
+      "frontend/lib/cinematic.mjs",
+      "frontend/tests/cinematic.test.mjs",
+      "frontend/e2e/v3.spec.mjs"
     ],
     "execution": [
       "document/six-phase-execution.md",
@@ -815,7 +851,8 @@
     "document/frontend/v2-design.md",
     "document/six-phase-execution.md",
     "document/six-phase-gates.json",
-    "document/TODO.md"
+    "document/TODO.md",
+    "document/frontend/v3-cinematic.md"
   ],
   "planned_modules": [
     {

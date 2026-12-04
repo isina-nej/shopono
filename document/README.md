@@ -66,3 +66,6 @@ See [execution and acceptance](six-phase-execution.md) and [30-task checklist](s
 
 ## TODO refresh — 2026-12-04
 Integration commit 3b965d2: backend CI 47235758553 and A3 frontend CI 47235758545 both completed successfully. Backend validator step includes document/tools/context.py --check; frontend workflow succeeded. This does not establish new local runtime behavior. The [TODO](TODO.md) and [machine-readable checklist](six-phase-gates.json) now record 1 source-scoped verified integration, 1 CI-passed implementation awaiting runtime, 12 partial and 16 pending tasks, with next actions. Main remains unchanged; no deployment or migration authorized.
+
+## A3 V3 cinematic hero (separate branch, 2026-12-04)
+See [V3 cinematic design and acceptance](frontend/v3-cinematic.md). Original scroll-driven storefront exploded view, using existing Motion + CSS perspective with no new dependencies. Preserves A1/A3 routes and backend; static fallback for mobile/reduced motion/pause. Source implemented, new CI and local browser/visual review pending. This is a separate creative branch; six-phase integration and main are unchanged.
