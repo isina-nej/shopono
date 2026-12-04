@@ -1,0 +1,15 @@
+// Synthetic products; no remote calls, real customer identity, checkout or payment.
+export const collections=[{id:"digital",name:"کالای دیجیتال",icon:"phone"},{id:"fashion",name:"مد و پوشاک",icon:"shirt"},{id:"home",name:"خانه و آشپزخانه",icon:"home"},{id:"beauty",name:"زیبایی و سلامت",icon:"bottle"},{id:"audio",name:"صوت و تصویر",icon:"headphones"},{id:"sport",name:"ورزش و سفر",icon:"bag"}];
+export const products=[
+{id:"p1",name:"هدفون بی‌سیم مدل Air",collection:"audio",priceIrr:18900000,oldPriceIrr:24900000,available:8,image:"headphones",rating:4.7,colors:["#202637","#e9ddd2"],description:"هدفون سبک با طراحی روزمره."},
+{id:"p2",name:"گوشی هوشمند مدل Nova",collection:"digital",priceIrr:145000000,oldPriceIrr:159000000,available:5,image:"phone",rating:4.5,colors:["#303b4f","#c1d5cc"],description:"نمایشگر بزرگ و طراحی مینیمال."},
+{id:"p3",name:"کوله پشتی شهری",collection:"sport",priceIrr:7900000,oldPriceIrr:9900000,available:12,image:"bag",rating:4.4,colors:["#8b7967","#35404a"],description:"سبک و جادار برای استفاده روزانه."},
+{id:"p4",name:"سرم مراقبت پوست",collection:"beauty",priceIrr:3850000,oldPriceIrr:4900000,available:6,image:"bottle",rating:4.6,colors:["#c8a47f"],description:"بسته‌بندی نمونه برای نمایش قالب."},
+{id:"p5",name:"تیشرت پنبه‌ای روزمره",collection:"fashion",priceIrr:4500000,oldPriceIrr:5800000,available:9,image:"shirt",rating:4.3,colors:["#b5c3cf","#e0c3b4"],description:"پارچه نرم با فرم آزاد."},
+{id:"p6",name:"چراغ مطالعه مینیمال",collection:"home",priceIrr:12500000,oldPriceIrr:14900000,available:0,image:"home",rating:4.2,colors:["#9b8b73"],description:"نور مناسب میز کار."}
+];
+export const fixture={store:{name:"مگا",logo:"",announcement:"نسخه نمایشی",brands:["NOVA","LUMA","NORD","FORMA","VIVA"]},collections,products,navigation:[{label:"خانه",page:"home"},{label:"همه محصولات",page:"catalog"},{label:"سبد خرید",page:"cart"},{label:"حساب من",page:"account"}],customer:null,orders:[]};
+export function listProducts({query="",collection="",sort="default"}={}){const q=String(query).trim().toLowerCase();const rows=products.filter(p=>(!collection||p.collection===collection)&&p.name.toLowerCase().includes(q));if(sort==="cheap")rows.sort((a,b)=>a.priceIrr-b.priceIrr);if(sort==="expensive")rows.sort((a,b)=>b.priceIrr-a.priceIrr);return rows;}
+export function changeCart(cart,id,quantity){const p=products.find(x=>x.id===id);if(!p||!Number.isInteger(quantity)||quantity<0||quantity>p.available)throw Error("Invalid quantity or stock");const next={...cart};if(quantity===0)delete next[id];else next[id]=quantity;return next;}
+export function cartSummary(cart){const lines=Object.entries(cart).map(([id,quantity])=>{const p=products.find(x=>x.id===id);if(!p||!Number.isInteger(quantity)||quantity<1||quantity>p.available)throw Error("Invalid cart");return {product:p,quantity,totalIrr:p.priceIrr*quantity}});return {lines,totalIrr:lines.reduce((s,x)=>s+x.totalIrr,0)};}
+export function unavailableAction(){throw Error("Live commerce adapter is not implemented");}
