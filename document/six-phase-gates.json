@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-04",
-  "scope": "30 requested tasks; branch consolidation including V3; production and newest revision acceptance pending",
+  "scope": "30 requested tasks; source consolidation and one-shot worker provisioning verified; remaining runtime/security/release gates open",
   "gates": [
     {
       "id": "P1-1",
       "phase": "core",
       "task": "Worker and automatic provisioning",
-      "state": "implemented-unverified",
-      "evidence": "All 9 targeted worker tests (including 4 new regressions) passed locally at 765f46c. Empty queue and sole nonempty synthetic request verified by user. Job 640rgref4d for worker-test-01.localhost queued, attempt 0. No live worker creation yet.",
-      "next_action": "Run one-shot worker --apply only after a fresh queue check confirms the sole expected Job 640rgref4d and no concurrent operator/worker. Verify Succeeded attempt 1, queue empty, Site and distinct DB/user; never repeat request or start --watch yet.",
+      "state": "verified-runtime",
+      "evidence": "User local one-shot Worker run at 59a2870 verified job 640rgref4d, worker-test-01.localhost, Succeeded attempt 1 and empty queue afterward. Nine targeted tests and both queue shapes previously passed. Scope: one-shot automated provisioning; crash recovery, watch, concurrent fencing and repeated apply acceptance remain separate gates.",
+      "next_action": "Perform read-only third Site audit and repeat empty-queue inspection; test explicit job fencing, reconciliation and duplicate prevention before enabling watch.",
       "priority": "P0"
     },
     {
@@ -289,7 +289,7 @@
     "current_source_status": "pending; previously recorded CI runs apply to prior tested revision"
   },
   "summary": {
-    "implemented-unverified": 1,
+    "verified-runtime": 1,
     "partial": 12,
     "pending": 16,
     "verified-source": 1
@@ -313,7 +313,15 @@
     "bidirectional_select_denial": "passed",
     "bidirectional_zero_row_insert_update_delete_denial": "passed",
     "authenticated_session_isolation": "skipped; requires distinct existing non-admin merchant accounts",
-    "worker_live_provisioning": "not tested",
+    "worker_live_provisioning": {
+      "tested_commit": "59a287059241bab61311d1f751ce446bcd8aa83b",
+      "job": "640rgref4d",
+      "tenant": "worker-test-01.localhost",
+      "status": "Succeeded",
+      "attempt": 1,
+      "queue_after": [],
+      "evidence": "User-reported one-shot --apply; both provisioner and worker verification messages; worker implementation requires succeeded status and incremented attempt before printing success. Distinct DB/user configuration verified by existing bridge; third-tenant cross SQL grants not independently probed. No watch or crash recovery test."
+    },
     "worker_readonly_queue": "Passed at 0e4092a: context.py --check 110 source files, 11 routes, 28 pack entries; worker returned explicit [] after preflight and validated local Frappe query. No queued jobs at time of probe. No --apply, --watch or Site mutation.",
     "worker_regression": {
       "commit": "765f46c65e1a877e0a50759d24dfc9cf17c2ea9d",
@@ -328,6 +336,19 @@
       "status": "Queued",
       "attempt": 0,
       "observed_jobs": 1
+    },
+    "v3_preview": {
+      "tested_commit": "e9ba1972f536bb86c06321e50e5e7517b788647c",
+      "context_check": "115 source files, 11 routes, 29 pack entries",
+      "npm_ci": "48 packages installed; audit reported zero vulnerabilities",
+      "unit_passed": 6,
+      "unit_failed": 0,
+      "dev_ready_ms": 336,
+      "root_http_status": 200,
+      "root_request_ms": 382,
+      "dev_stopped": true,
+      "browser_e2e": "not reported",
+      "visual_performance": "not established"
     }
   }
 }
