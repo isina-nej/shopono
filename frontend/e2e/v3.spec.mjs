@@ -6,10 +6,15 @@ test("V3 cinematic hero follows scroll in both directions",async({page},info)=>{
   const hero=page.locator(".v3-hero");
   await expect(hero).toHaveAttribute("data-cinematic","active");
   const point=async p=>{await hero.evaluate((el,p)=>window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY+(el.offsetHeight-window.innerHeight)*p),p)};
+  await point(.05);
+  const initial=await page.locator(".v3-rig").evaluate(el=>getComputedStyle(el).transform);
   await point(.53);
   await expect(hero).toHaveAttribute("data-chapter","inside");
+  await expect.poll(()=>page.locator(".v3-rig").evaluate(el=>getComputedStyle(el).transform)).not.toBe(initial);
+  await expect.poll(()=>page.locator(".v3-sticky").evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThan(3);
   await point(.93);
   await expect(hero).toHaveAttribute("data-chapter","launch");
+  await expect.poll(()=>page.locator(".v3-wash").evaluate(el=>Number(getComputedStyle(el).opacity))).toBeGreaterThan(.35);
   await point(.05);
   await expect(hero).toHaveAttribute("data-chapter","assemble");
   await page.getByRole("button",{name:"توقف حرکت"}).click();

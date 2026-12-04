@@ -19,7 +19,7 @@ function useDesktop(){
   },[]);
   return desktop;
 }
-function channel(progress,name){return useTransform(progress,p=>sample(name,p))}
+function useChannel(progress,name){return useTransform(progress,p=>sample(name,p))}
 function Panel({store,kind}){
   if(kind==="products")return <div className="v3-panel-content"><div className="v3-panel-top"><span>02 / CATALOG</span><span>↗</span></div><strong>محصولات</strong><div className="v3-product-stack">{store.products.slice(0,3).map((item,i)=><div key={item}><ProductArt tone={store.tone} kind={i}/><span>{item}</span></div>)}</div><div className="v3-panel-rule"/></div>;
   return <div className="v3-panel-content"><div className="v3-panel-top"><span>03 / CONTROL</span><span>✳</span></div><strong>مدیریت فروشگاه</strong><div className="v3-dash-chart">{[30,48,38,64,55,83,70,95].map((h,i)=><i key={i} style={{height:h+"%"}}/>)}</div><div className="v3-dash-label"><span>سفارش‌ها</span><span>موجودی</span></div><div className="v3-panel-rule"/><small>پیش‌نمایش مفهومی</small></div>;
@@ -34,16 +34,16 @@ export default function CinematicHero(){
   const store=stores[selected];
   const {scrollYProgress:progress}=useScroll({target:section,offset:["start start","end end"]});
   useMotionValueEvent(progress,"change",p=>setChapter(chapterIndex(p)));
-  const rotateY=channel(progress,"turn"),rotateX=channel(progress,"tilt");
-  const scale=channel(progress,"scale"),left=channel(progress,"left"),right=channel(progress,"right");
-  const depth=channel(progress,"depth"),wings=channel(progress,"wings"),platform=channel(progress,"platform"),wash=channel(progress,"wash");
+  const rotateY=useChannel(progress,"turn"),rotateX=useChannel(progress,"tilt");
+  const scale=useChannel(progress,"scale"),left=useChannel(progress,"left"),right=useChannel(progress,"right");
+  const depth=useChannel(progress,"depth"),wings=useChannel(progress,"wings"),platform=useChannel(progress,"platform"),wash=useChannel(progress,"wash");
   const leftTransform=useTransform(()=> "translate3d("+left.get()+"px,-26px,"+depth.get()+"px) rotateY(-12deg)");
   const rightTransform=useTransform(()=> "translate3d("+right.get()+"px,26px,"+depth.get()+"px) rotateY(12deg)");
   const view=chapters[active?chapter:0];
   return <section ref={section} className="v3-hero" data-cinematic={active?"active":"static"} data-chapter={view.id} aria-label="معرفی شاپونو">
     <div className="v3-sticky">
       <div className="v3-grain" aria-hidden="true"/>
-      <div className="v3-scene-top" dir="ltr"><span>SHOPONO® / DIGITAL COMMERCE</span><span>DESIGN STUDY — 003</span></div>
+      <div className="v3-scene-top" dir="ltr"><span>SHOPONO / DIGITAL COMMERCE</span><span>DESIGN STUDY — 003</span></div>
       <div className="shell v3-composition">
         <div className="v3-copy">
           <span className="v3-kicker"><i/> استودیو تجارت دیجیتال</span>

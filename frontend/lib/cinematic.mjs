@@ -3,7 +3,6 @@ export const marks=[0,.24,.50,.74,.92,1];
 export const channels={
   turn:[-32,0,14,0,0,0], tilt:[12,2,-8,0,0,0],
   scale:[.86,1,1.02,1.08,3.8,4.2],
-  cameraX:[0,0,0,0,0,0],
   left:[0,-22,-185,-170,-70,0],right:[0,22,185,170,70,0],
   depth:[-28,-38,55,45,-45,-90],
   wings:[.40,.75,1,1,0,0],
@@ -22,6 +21,8 @@ export function sample(channel,value){
   const values=channels[channel];
   if(!values)throw new Error("Unknown motion channel");
   const p=clamp(value);
+  const exact=marks.indexOf(p);
+  if(exact!==-1)return values[exact];
   let i=marks.findIndex((mark,index)=>index>0&&p<=mark);
   if(i<0)i=marks.length-1;
   const t=(p-marks[i-1])/(marks[i]-marks[i-1]);
