@@ -98,3 +98,35 @@ class TestShoponoTenant(IntegrationTestCase):
         self.assertEqual(frappe.db.get_value("Shopono Plan",result["plan"],"price_irr"),100000)
         with self.assertRaises(frappe.ValidationError):
             api.create_draft_plan(*args)
+
+
+    def test_owner_identity_is_not_transfer_or_login(self):
+        request=api.request_store("test-"+uuid.uuid4().hex[:12],"Ownership test")
+        job=request["job"]
+        owner=self.make_user(policy.OWNER)
+        operator_user=self.make_user(policy.OPERATOR)
+        operator.claim(job)
+        evidence=dict.fromkeys(("site_ready","distinct_database","distinct_database_user","required_apps","http_ping"),True)
+        operator.finish(job,1,evidence)
+        frappe.set_user(operator_user)
+        with self.assertRaises(frappe.PermissionError):
+            api.assign_merchant_identity(request["tenant"],"owner@example.invalid")
+        frappe.set_user(owner)
+        self.assertEqual(api.assign_merchant_identity(request["tenant"],"owner@example.invalid")["status"],"Owner identity recorded")
+        self.assertEqual(api.assign_merchant_identity(request["tenant"],"owner@example.invalid")["status"],"Owner identity recorded")
+        with self.assertRaises(frappe.ValidationError):
+            api.assign_merchant_identity(request["tenant"],"other@example.invalid")
+        self.assertEqual(frappe.db.get_value(service.TENANT,request["tenant"],"merchant_owner_email"),"owner@example.invalid")
+
+    def test_theme_catalog_is_draft_only(self):
+        owner=self.make_user(policy.OWNER)
+        operator_user=self.make_user(policy.OPERATOR)
+        args=("theme-"+uuid.uuid4().hex[:12],"1.0.0","Test package","Webshop","a"*64)
+        frappe.set_user(operator_user)
+        with self.assertRaises(frappe.PermissionError):
+            api.register_theme_draft(*args)
+        frappe.set_user(owner)
+        result=api.register_theme_draft(*args)
+        self.assertEqual(result["status"],"Draft")
+        with self.assertRaises(frappe.ValidationError):
+            api.register_theme_draft(*args)

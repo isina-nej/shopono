@@ -44,3 +44,27 @@ def create_draft_plan(code: str, display_name: str, price_irr: int, interval: st
         frappe.throw("Plan code already reserved.")
     doc=frappe.get_doc({"doctype":"Shopono Plan",**values}).insert(ignore_permissions=True)
     return {"plan":doc.name,"status":doc.status}
+
+
+@frappe.whitelist(methods=["POST"])
+def register_theme_draft(code: str, version: str, display_name: str, engine: str, checksum: str) -> dict:
+    require_operator(owner_only=True)
+    from commerce_platform import policy
+    try:
+        values=policy.theme_draft(code,version,display_name,engine,checksum)
+    except ValueError as exc:
+        frappe.throw(str(exc))
+    if frappe.db.exists("Shopono Theme Package",values["package_id"]):
+        frappe.throw("Theme version already reserved.")
+    doc=frappe.get_doc({"doctype":"Shopono Theme Package",**values}).insert(ignore_permissions=True)
+    return {"package":doc.name,"status":doc.status}
+
+
+@frappe.whitelist(methods=["POST"])
+def assign_merchant_identity(tenant: str, email: str) -> dict:
+    """Reserve owner identity only; no merchant login or role is granted here."""
+    require_operator(owner_only=True)
+    try:
+        return service.assign_merchant_identity(tenant,email)
+    except ValueError as exc:
+        frappe.throw(str(exc))

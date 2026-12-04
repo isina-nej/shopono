@@ -1,0 +1,94 @@
+{
+  "doctype": "DocType",
+  "name": "Shopono Theme Package",
+  "module": "Platform Control",
+  "autoname": "field:package_id",
+  "engine": "InnoDB",
+  "field_order": [
+    "package_id",
+    "theme_code",
+    "version",
+    "display_name",
+    "engine",
+    "checksum",
+    "status"
+  ],
+  "fields": [
+    {
+      "fieldname": "package_id",
+      "label": "Package ID",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1,
+      "unique": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "theme_code",
+      "label": "Theme code",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "version",
+      "label": "Version",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "display_name",
+      "label": "Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "engine",
+      "label": "Engine",
+      "fieldtype": "Select",
+      "reqd": 1,
+      "read_only": 1,
+      "options": "Webshop\nShop Lab"
+    },
+    {
+      "fieldname": "checksum",
+      "label": "SHA-256",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "reqd": 1,
+      "read_only": 1,
+      "options": "Draft",
+      "default": "Draft",
+      "in_list_view": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "Shopono Platform Owner",
+      "read": 1,
+      "report": 1,
+      "select": 1
+    },
+    {
+      "role": "Shopono Platform Operator",
+      "read": 1,
+      "report": 1,
+      "select": 1
+    }
+  ],
+  "track_changes": 1,
+  "allow_rename": 0,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "modified": "2026-12-04 00:00:00.000000",
+  "modified_by": "Administrator",
+  "owner": "Administrator"
+}

@@ -15,8 +15,43 @@ frappe.pages["shopono-platform"].on_page_load = function(wrapper) {
             $("<h3>").text(count).appendTo(card);
         }
         const links = $("<div>").addClass("mb-4").appendTo(body);
-        for (const dt of ["Shopono Tenant", "Shopono Provisioning Job", "Shopono Audit Event"]) {
+        for (const dt of ["Shopono Tenant", "Shopono Provisioning Job", "Shopono Audit Event", "Shopono Plan", "Shopono Theme Package"]) {
             $("<button>").addClass("btn btn-default btn-sm mr-2").text(__(dt)).on("click", () => frappe.set_route("List", dt)).appendTo(links);
+        }
+        if (frappe.user.has_role("Shopono Platform Owner") || frappe.session.user === "Administrator") {
+            const forms = [
+                ["Record merchant identity", "assign_merchant_identity", [
+                    {fieldname:"tenant",label:"Provisioned store",fieldtype:"Link",options:"Shopono Tenant",reqd:1},
+                    {fieldname:"email",label:"Owner email (identity only)",fieldtype:"Data",options:"Email",reqd:1}
+                ]],
+                ["Create draft plan", "create_draft_plan", [
+                    {fieldname:"code",label:"Plan code",fieldtype:"Data",reqd:1},
+                    {fieldname:"display_name",label:"Name",fieldtype:"Data",reqd:1},
+                    {fieldname:"price_irr",label:"Price in IRR",fieldtype:"Data",reqd:1},
+                    {fieldname:"interval",label:"Billing interval",fieldtype:"Select",options:"Monthly\nYearly",reqd:1},
+                    {fieldname:"product_limit",label:"Proposed product limit",fieldtype:"Int",reqd:1},
+                    {fieldname:"storage_mib",label:"Proposed storage MiB",fieldtype:"Int",reqd:1}
+                ]],
+                ["Register draft theme", "register_theme_draft", [
+                    {fieldname:"code",label:"Theme code",fieldtype:"Data",reqd:1},
+                    {fieldname:"version",label:"Version",fieldtype:"Data",reqd:1},
+                    {fieldname:"display_name",label:"Name",fieldtype:"Data",reqd:1},
+                    {fieldname:"engine",label:"Engine",fieldtype:"Select",options:"Webshop\nShop Lab",reqd:1},
+                    {fieldname:"checksum",label:"Artifact SHA-256",fieldtype:"Data",reqd:1}
+                ]]
+            ];
+            for (const [label, method, fields] of forms) {
+                $("<button>").addClass("btn btn-default btn-sm mr-2").text(__(label)).on("click", () => {
+                    const dialog = new frappe.ui.Dialog({title:__(label),fields,primary_action_label:__("Save"),primary_action:async values=>{
+                        if(method==="create_draft_plan") {
+                            if(!/^[0-9]{1,12}$/.test(String(values.price_irr))) {frappe.msgprint(__("Enter whole IRR"));return;}
+                            values.price_irr=Number(values.price_irr);
+                        }
+                        await call(method,values);dialog.hide();await refresh();
+                    }});
+                    dialog.show();
+                }).appendTo(links);
+            }
         }
         $("<h4>").text(__("Recent provisioning jobs")).appendTo(body);
         const table = $("<table>").addClass("table table-bordered").appendTo(body);

@@ -51,3 +51,21 @@ def change(job_name, action, attempt=None, evidence=None):
     job.save(ignore_permissions=True)
     audit(tenant.name, job.name, action.capitalize(), job.attempt)
     return {"tenant": tenant.name, "job": job.name, "status": job.status, "attempt": job.attempt}
+
+
+def assign_merchant_identity(tenant_name, email):
+    email=policy.owner_identity(email)
+    job_name=frappe.db.get_value(JOB,{"tenant":tenant_name},"name")
+    if not job_name:
+        frappe.throw("Provisioning job not found.")
+    tenant,job=locked(job_name)
+    if tenant.status!="Provisioned" or job.status!="Succeeded":
+        frappe.throw("Only verified provisioned Sites can receive an owner identity.")
+    if tenant.merchant_owner_email:
+        if tenant.merchant_owner_email==email:
+            return {"tenant":tenant.name,"status":"Owner identity recorded"}
+        frappe.throw("Owner transfer requires a separate reviewed workflow.")
+    tenant.merchant_owner_email=email
+    tenant.save(ignore_permissions=True)
+    audit(tenant.name,job.name,"OwnerIdentityRecorded",job.attempt)
+    return {"tenant":tenant.name,"status":"Owner identity recorded"}

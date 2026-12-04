@@ -49,9 +49,28 @@ def draft_plan(code, display_name, price_irr, interval, product_limit, storage_m
         raise ValueError("Invalid plan code.")
     if interval not in ("Monthly","Yearly"):
         raise ValueError("Invalid billing interval.")
-    bounds=((price_irr,0,1_000_000_000_000),(product_limit,1,1_000_000),(storage_mib,1,1_048_576))
+    bounds=((price_irr,0,999_999_999_999),(product_limit,1,1_000_000),(storage_mib,1,1_048_576))
     if any(type(value) is not int or not low<=value<=high for value,low,high in bounds):
         raise ValueError("Invalid plan price or limits.")
     return {"plan_code":code,"display_name":label(display_name),"price_irr":price_irr,
-            "billing_interval":interval,"product_limit":product_limit,"storage_mib":storage_mib,
+            "currency":"IRR","billing_interval":interval,"product_limit":product_limit,"storage_mib":storage_mib,
             "status":"Draft"}
+
+
+def theme_draft(code, version, display_name, engine, checksum):
+    """Metadata for a reviewed artifact, never executable templates or code."""
+    if not isinstance(code,str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,39}",code):
+        raise ValueError("Invalid theme code.")
+    if not isinstance(version,str) or not re.fullmatch(r"[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}",version):
+        raise ValueError("Expected numeric semantic version.")
+    if engine not in ("Webshop","Shop Lab"):
+        raise ValueError("Unknown storefront engine.")
+    if not isinstance(checksum,str) or not re.fullmatch(r"[a-f0-9]{64}",checksum):
+        raise ValueError("Expected SHA-256 checksum.")
+    return {"package_id":code+"@"+version,"theme_code":code,"version":version,
+            "display_name":label(display_name),"engine":engine,"checksum":checksum,"status":"Draft"}
+
+def owner_identity(email):
+    if not isinstance(email,str) or len(email)>140 or not re.fullmatch(r"[A-Za-z0-9.!#$%&'*+/=?^_+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+",email):
+        raise ValueError("Invalid merchant email.")
+    return email.lower()

@@ -7,6 +7,7 @@
   "field_order": [
     "plan_code",
     "display_name",
+    "currency",
     "price_irr",
     "billing_interval",
     "product_limit",
@@ -32,11 +33,22 @@
       "read_only": 1
     },
     {
-      "fieldname": "price_irr",
-      "label": "Price (IRR)",
-      "fieldtype": "Long Int",
+      "fieldname": "currency",
+      "fieldtype": "Link",
+      "options": "Currency",
+      "label": "Currency",
+      "default": "IRR",
       "reqd": 1,
       "read_only": 1
+    },
+    {
+      "fieldname": "price_irr",
+      "label": "Price (IRR)",
+      "fieldtype": "Currency",
+      "reqd": 1,
+      "read_only": 1,
+      "options": "currency",
+      "precision": "0"
     },
     {
       "fieldname": "billing_interval",
