@@ -37,3 +37,6 @@ Current manual provisioner only handles new and already-ready Sites; incomplete 
 
 ## Native platform MVP interfaces
 commerce_platform.api.overview GET (Owner/Operator), request_store POST (slug, display_name; Owner/Operator), retry POST (job; Owner only). Responses contain job/state metadata only. Local non-whitelisted commerce_platform.operator.inspect/claim/finish/fail (Administrator CLI, no HTTP) enforce state and attempt. Finish requires all five boolean evidence checks. Native DocTypes Shopono Tenant, Shopono Provisioning Job, Shopono Audit Event. No root/admin passwords, arbitrary URLs or shell commands in API payload. See [control plane](control-plane.md).
+
+## Mega reference theme first increment — 2026-12-04
+Source 5881638133ed729502eea33516b0ffe6b60ebad2 adds a Persian RTL retail reference theme, 22 typed settings, 13 logical views, eight read and eight action identifiers, fixture-only catalog/cart, visual controls and in-memory draft/published snapshots. See [Mega theme](mega-theme.md). No native Builder export/import, tenant persistence, real commerce adapter, merchant authorization or actual checkout. No dependency, Docker, existing Site or main changes. New tests authored; CI/local execution pending.

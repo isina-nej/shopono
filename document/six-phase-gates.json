@@ -329,5 +329,11 @@
       "attempt": 0,
       "observed_jobs": 1
     }
+  },
+  "mega_reference": {
+    "source": "5881638133ed729502eea33516b0ffe6b60ebad2",
+    "state": "implemented-unverified",
+    "scope": "fixture-only theme SDK and editor; no live adapter, installer, persistence or secure merchant editing",
+    "tests": "new unit and browser tests authored, execution pending"
   }
 }

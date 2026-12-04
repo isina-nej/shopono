@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-04",
-  "reviewed_source_commit": "8815d4b72a61ad624bb72478e4efb84eae9a3916",
-  "stage": "all-development-branches-consolidated-v3-acceptance-and-production-gates-pending",
+  "reviewed_source_commit": "5881638133ed729502eea33516b0ffe6b60ebad2",
+  "stage": "mega-reference-theme-fixture-editor-source-added-live-adapter-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -68,6 +68,12 @@
       "state": "observed"
     },
     {
+      "path": "frontend/app/mega.css",
+      "blob_sha": "a06beae0155b22b116c732f866b0c1028082d291",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "frontend/app/not-found.jsx",
       "blob_sha": "3f9adabbd7b5808bae01e696302250e0546507ec",
       "role": "public Next.js route or visual tokens",
@@ -110,6 +116,12 @@
       "state": "observed"
     },
     {
+      "path": "frontend/app/theme-lab/mega/page.jsx",
+      "blob_sha": "34952a604b5af11bc43898c9c39c9209b9704050",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
+    },
+    {
       "role": "V2 UI, dependency lock or acceptance test",
       "state": "observed",
       "path": "frontend/app/v2.css",
@@ -138,6 +150,12 @@
       "blob_sha": "0d026bf0c13f3f882c6f8158611e5b3db742a146",
       "role": "reusable public UI",
       "state": "observed"
+    },
+    {
+      "path": "frontend/components/mega-theme.jsx",
+      "blob_sha": "80ffa6ed4eb5a78f571344ebac8ce5d9c233ef18",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
     },
     {
       "path": "frontend/components/site.jsx",
@@ -180,6 +198,12 @@
       "role": "original cinematic public hero",
       "state": "implemented-unverified",
       "blob_sha": "ea017a23a6904e9c332b000bca76886a83d54d03"
+    },
+    {
+      "path": "frontend/e2e/mega.spec.mjs",
+      "blob_sha": "ca16c7e0581ff130d5ef4309becb84a399f7192a",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
     },
     {
       "path": "frontend/e2e/public.spec.mjs",
@@ -264,6 +288,48 @@
       "role": "cinematic regression tests",
       "state": "implemented-unverified",
       "blob_sha": "019c3fba62d3c39b62d110b41259baf083cb0122"
+    },
+    {
+      "path": "frontend/tests/mega-theme.test.mjs",
+      "blob_sha": "fff62de5dd4f7da2113b9f14750e18abe9969c80",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/themes/mega/bindings.json",
+      "blob_sha": "003c85cd3aaad058dfe3ced83a6ce285d402ae25",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/themes/mega/fixture.mjs",
+      "blob_sha": "154de6332adde4acb20667de27312b5beaeb4894",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/themes/mega/sdk.mjs",
+      "blob_sha": "e4fe43524b76aa13f7b81950a665a2d1e8349023",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/themes/mega/settings.defaults.json",
+      "blob_sha": "afd34a3e1c4970dfce1ee98efc4535bf6528bd01",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/themes/mega/settings.schema.json",
+      "blob_sha": "7808f6b1e64efa4df8a858f70ec12a66e319fbac",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/themes/mega/theme.json",
+      "blob_sha": "1cb0157b2f8ae5f6cd3a389eb53ead7f3ffd3dcb",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
     },
     {
       "path": "infrastructure/.env.example",
@@ -821,6 +887,19 @@
       "infrastructure/scripts/tenant-security.py",
       "infrastructure/apps/commerce_platform/commerce_platform/api.py",
       "document/TODO.md"
+    ],
+    "theme-sdk": [
+      "document/theme-engine.md",
+      "document/mega-theme.md",
+      "document/security.md",
+      "frontend/themes/mega/theme.json",
+      "frontend/themes/mega/settings.schema.json",
+      "frontend/themes/mega/bindings.json",
+      "frontend/themes/mega/sdk.mjs",
+      "frontend/themes/mega/fixture.mjs",
+      "frontend/components/mega-theme.jsx",
+      "frontend/tests/mega-theme.test.mjs",
+      "frontend/e2e/mega.spec.mjs"
     ]
   },
   "context_pack": [
@@ -852,7 +931,8 @@
     "document/six-phase-execution.md",
     "document/six-phase-gates.json",
     "document/TODO.md",
-    "document/frontend/v3-cinematic.md"
+    "document/frontend/v3-cinematic.md",
+    "document/mega-theme.md"
   ],
   "planned_modules": [
     {
