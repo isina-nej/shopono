@@ -11,14 +11,15 @@ Canonical machine-readable checklist: [six-phase-gates.json](six-phase-gates.jso
 - [x] Fresh native Frappe scratch acceptance: 6 tests passed, including plan/theme/owner tests.
 - [x] Storefront smoke and bidirectional SELECT/zero-row INSERT/UPDATE/DELETE denial passed on both existing synthetic stores.
 - [ ] Prepare two distinct non-admin merchant accounts and run authenticated session replay and remaining file/cache/role probes.
-- [ ] Retry corrected read-only worker queue inspection (previous JSONDecodeError); explicit approval and dedicated synthetic job before worker --apply.
+- [x] Corrected read-only worker queue inspection: explicit [] at 0e4092a.
+- [ ] Run targeted worker regression suite and approve a dedicated synthetic job before worker --apply.
 - [ ] Review recovery/fencing, account delivery, real suspension and theme security before public onboarding.
 
 ## Phase 1 — SaaS core
 
 | ID | Task | State | Next action |
 |---|---|---|---|
-| P1-1 | Worker and automatic provisioning | Implemented; corrected revision CI/runtime pending | Retry read-only worker queue; expect [] only on explicit validated empty result. If successful, review one dedicated synthetic job before any --apply. |
+| P1-1 | Worker and automatic provisioning | Read-only queue passed; live provisioning and regression tests pending | Run four new regression tests (worker test module) and context check. Then create one dedicated synthetic request, inspect queue and approve one-shot worker --apply only if it is the sole queued job. Verify job, Site, distinct DB/user and empty queue afterward. |
 | P1-2 | Retry timeout reconciliation and recovery | Partial | Implement worker lease/fencing, explicit reconciliation and crash/timeout tests before automatic mutation retries. |
 | P1-3 | Merchant ownership and account delivery | Partial | Create least-privilege merchant account, secure invitation and role/access tests; retain audited identity reservation. |
 | P1-4 | Real suspend and reactivate | Pending | Implement real routing/access gate; test suspend/reactivate without destroying data. |
@@ -86,3 +87,6 @@ User report at 3b965d2: 58 infrastructure tests + 4 policy tests all OK; context
 
 ## Worker queue decoding fix — 2026-12-04
 User report at e728812: context.py --check passed (110 source files, 11 routes, 28 pack entries); read-only worker stopped with JSONDecodeError. No --apply/--watch used; no provision attempt. Actual failing stage was not logged, and queue emptiness is not yet verified. Pinned [Frappe v16.61.0 execute implementation](https://github.com/frappe/frappe/blob/v16.61.0/frappe/commands/utils.py) prints results only when truthy, so an empty list yields no JSON. Replaced only worker queue read with a fixed env/bin/python query in existing platform backend; explicitly initializes platform-dev.localhost, calls existing require_local, requires exact installed apps, reads bounded queued jobs, rolls back, emits {"jobs":[]} even for empty queue, destroys connection. Strict decoder rejects blank/malformed or invalid payloads and duplicate IDs, never assumes blank means empty. Safe stage labels distinguish preflight/queue failures; four regression tests added. No image rebuild or platform migration required. Retry read-only worker from updated worktree. Prior local 68 tests remain historical; new CI and local retry pending. No main changes.
+
+## Worker read-only acceptance — 2026-12-04
+User local rerun at 0e4092a passed context.py --check (110 source files, 11 routes, 28 pack entries) and returned [] from the corrected worker. This verifies preflight, local platform query and explicit empty-queue handling. No queued jobs at probe time; no --apply/--watch or provisioning, no database mutation. Earlier JSONDecodeError no longer reproduced. New worker regression suite not yet reported as run; prior 68 tests remain historical. Next: targeted worker regression tests, then a dedicated synthetic queued request, inspect and approve one-shot --apply only with the intended sole job in queue. Do not start --watch yet. Preserve previous Sites and volumes. No main changes or platform migration.

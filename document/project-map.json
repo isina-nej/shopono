@@ -3,7 +3,7 @@
   "project": "Shopono",
   "reviewed_on": "2026-12-04",
   "reviewed_source_commit": "0f932009bbe6238d49e0361626d83ac372d1d461",
-  "stage": "six-phase-native-and-tenant-read-write-verified-worker-empty-queue-fix-pending-local-retest",
+  "stage": "six-phase-native-and-tenant-read-write-verified-worker-readonly-queue-passed-live-worker-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [

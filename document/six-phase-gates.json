@@ -8,8 +8,8 @@
       "phase": "core",
       "task": "Worker and automatic provisioning",
       "state": "implemented-unverified",
-      "evidence": "Prior worker mock tests passed. Read-only run at e728812 failed with JSONDecodeError. Pinned Frappe v16.61.0 bench execute source confirms falsey results are not printed. New fixed local Python query emits explicit jobs envelope, checks existing local Administrator guard and exact app inventory, rolls back and destroys connection; four regression tests added. New CI/local retry pending.",
-      "next_action": "Retry read-only worker queue; expect [] only on explicit validated empty result. If successful, review one dedicated synthetic job before any --apply.",
+      "evidence": "Read-only worker queue access and explicit empty result verified by user at 0e4092a. Prior worker mocks passed at 3b965d2; four new regression tests not yet confirmed. Live worker provisioning, nonempty queue and duplicate prevention in runtime still pending.",
+      "next_action": "Run four new regression tests (worker test module) and context check. Then create one dedicated synthetic request, inspect queue and approve one-shot worker --apply only if it is the sole queued job. Verify job, Site, distinct DB/user and empty queue afterward.",
       "priority": "P0"
     },
     {
@@ -314,6 +314,6 @@
     "bidirectional_zero_row_insert_update_delete_denial": "passed",
     "authenticated_session_isolation": "skipped; requires distinct existing non-admin merchant accounts",
     "worker_live_provisioning": "not tested",
-    "worker_readonly_queue": "At e728812, context check passed (110 files, 11 routes, 28 pack entries), worker stopped with JSONDecodeError. No --apply; no provisioning. Exact failing stage not reported. Pinned upstream bench execute suppresses falsey return values, consistent with empty queue. Fixed explicit local JSON envelope; local retry pending."
+    "worker_readonly_queue": "Passed at 0e4092a: context.py --check 110 source files, 11 routes, 28 pack entries; worker returned explicit [] after preflight and validated local Frappe query. No queued jobs at time of probe. No --apply, --watch or Site mutation."
   }
 }
