@@ -1,217 +1,296 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-04",
-  "scope": "30 requested tasks, first increment only",
+  "scope": "30 requested tasks; first increment, CI verified; runtime acceptance pending",
   "gates": [
     {
       "id": "P1-1",
       "phase": "core",
       "task": "Worker and automatic provisioning",
-      "state": "implemented-unverified",
-      "evidence": "Host queue worker with explicit apply/watch, private journal and bounded provision invocation; local acceptance pending."
+      "state": "implemented-ci-passed",
+      "evidence": "Host queue worker with explicit apply/watch, private journal and bounded provision invocation; local acceptance pending. Backend static/mock CI passed on 3b965d2; worker runtime not verified.",
+      "next_action": "Run read-only queue inspection, then one explicitly approved synthetic job with private credential storage; prove success and no duplicate.",
+      "priority": "P0"
     },
     {
       "id": "P1-2",
       "phase": "core",
       "task": "Retry timeout reconciliation and recovery",
       "state": "partial",
-      "evidence": "Queue read retries and fail-closed pending journal; no automatic recovery of ambiguous provisioning; lease expiry and explicit reconciliation workflow pending."
+      "evidence": "Queue read retries and fail-closed pending journal; no automatic recovery of ambiguous provisioning; lease expiry and explicit reconciliation workflow pending. Integration branch CI passed; new runtime behavior not established.",
+      "next_action": "Implement worker lease/fencing, explicit reconciliation and crash/timeout tests before automatic mutation retries.",
+      "priority": "P0"
     },
     {
       "id": "P1-3",
       "phase": "core",
       "task": "Merchant ownership and account delivery",
       "state": "partial",
-      "evidence": "Owner-only audited identity reservation, not merchant account creation or credential handoff."
+      "evidence": "Owner-only audited identity reservation, not merchant account creation or credential handoff. Integration branch CI passed; new runtime behavior not established.",
+      "next_action": "Create least-privilege merchant account, secure invitation and role/access tests; retain audited identity reservation.",
+      "priority": "P0"
     },
     {
       "id": "P1-4",
       "phase": "core",
       "task": "Real suspend and reactivate",
       "state": "pending",
-      "evidence": "No routing gate or enforcement implemented."
+      "evidence": "No routing gate or enforcement implemented.",
+      "next_action": "Implement real routing/access gate; test suspend/reactivate without destroying data.",
+      "priority": "P0"
     },
     {
       "id": "P1-5",
       "phase": "core",
       "task": "Tenant security",
       "state": "partial",
-      "evidence": "Prior bidirectional SELECT denial passed; new zero-row INSERT/UPDATE/DELETE and optional session probes unrun; files/cache remain open."
+      "evidence": "Prior bidirectional SELECT denial passed; new zero-row INSERT/UPDATE/DELETE and optional session probes unrun; files/cache remain open. Integration branch CI passed; new runtime behavior not established.",
+      "next_action": "Run tenant-security.py against the two existing A1 synthetic stores; add authenticated private-file/cache/role and session tests.",
+      "priority": "P0"
     },
     {
       "id": "P2-1",
       "phase": "theme",
       "task": "Final Shop vs Webshop choice",
       "state": "pending",
-      "evidence": "Webshop baseline, isolated Shop experiment; decision gated on checkout, theme preservation and safe editor."
+      "evidence": "Webshop baseline, isolated Shop experiment; decision gated on checkout, theme preservation and safe editor.",
+      "next_action": "Evaluate Shop vs Webshop using checkout, merchant-safe editor, theme retention, migrations and security gates; document ADR.",
+      "priority": "P0"
     },
     {
       "id": "P2-2",
       "phase": "theme",
       "task": "Product and completed order",
       "state": "pending",
-      "evidence": "No end-to-end order evidence."
+      "evidence": "No end-to-end order evidence.",
+      "next_action": "Create synthetic product/stock/price and complete checkout; verify ERPNext order and totals.",
+      "priority": "P0"
     },
     {
       "id": "P2-3",
       "phase": "theme",
       "task": "Safe merchant Builder",
       "state": "pending",
-      "evidence": "No privilege grants; server scripts remain disabled on shared Bench."
+      "evidence": "No privilege grants; server scripts remain disabled on shared Bench.",
+      "next_action": "Define least-privilege merchant editor and reject arbitrary executable scripts at UI/API level.",
+      "priority": "P0"
     },
     {
       "id": "P2-4",
       "phase": "theme",
       "task": "Preserve edits on switch",
       "state": "partial",
-      "evidence": "Prior switch/return verified, edits not tested."
+      "evidence": "Prior switch/return verified, edits not tested.",
+      "next_action": "Edit theme A, switch B, return A; verify saved changes and business data unchanged.",
+      "priority": "P0"
     },
     {
       "id": "P2-5",
       "phase": "theme",
       "task": "Draft preview publish rollback",
       "state": "partial",
-      "evidence": "Draft theme metadata registration only, no artifact installer or publishing."
+      "evidence": "Draft theme metadata registration only, no artifact installer or publishing. Integration branch CI passed; new runtime behavior not established.",
+      "next_action": "Implement versioned tenant-local theme revisions, draft preview, publish and rollback; test access and failure atomicity.",
+      "priority": "P0"
     },
     {
       "id": "P3-1",
       "phase": "merchant",
       "task": "Merchant dashboard",
       "state": "pending",
-      "evidence": "Existing native Desk and experimental Shop UI not a verified simplified merchant portal."
+      "evidence": "Existing native Desk and experimental Shop UI not a verified simplified merchant portal.",
+      "next_action": "Create simplified merchant UI on top of native Frappe/ERPNext with verified role-scoped access.",
+      "priority": "P1"
     },
     {
       "id": "P3-2",
       "phase": "merchant",
       "task": "Product order customer management",
       "state": "partial",
-      "evidence": "ERPNext native capabilities installed; storefront smoke probe added, authenticated workflows pending."
+      "evidence": "ERPNext native capabilities installed; storefront smoke probe added, authenticated workflows pending. Integration branch CI passed; new runtime behavior not established.",
+      "next_action": "Run authenticated product, inventory, order and customer workflows on synthetic data.",
+      "priority": "P1"
     },
     {
       "id": "P3-3",
       "phase": "merchant",
       "task": "Merchant onboarding",
       "state": "partial",
-      "evidence": "Central owner identity only; account, roles and invitation pending."
+      "evidence": "Central owner identity only; account, roles and invitation pending. Integration branch CI passed; new runtime behavior not established.",
+      "next_action": "Implement invited merchant user, scoped roles and onboarding flow; verify no platform rights.",
+      "priority": "P1"
     },
     {
       "id": "P3-4",
       "phase": "merchant",
       "task": "Theme select and customize",
       "state": "pending",
-      "evidence": "No merchant-safe editor implementation."
+      "evidence": "No merchant-safe editor implementation.",
+      "next_action": "Implement structured safe visual customization using selected engine and versioned tenant data.",
+      "priority": "P1"
     },
     {
       "id": "P3-5",
       "phase": "merchant",
       "task": "Brand and domain",
       "state": "pending",
-      "evidence": "Local hostname routing only."
+      "evidence": "Local hostname routing only.",
+      "next_action": "Implement tenant brand settings and verified custom-domain ownership/routing.",
+      "priority": "P1"
     },
     {
       "id": "P4-1",
       "phase": "commercial",
       "task": "Connect A3 to backend",
       "state": "partial",
-      "evidence": "A3 V2 source integrated alongside A1; no API/auth integration."
+      "evidence": "A3 V2 source integrated alongside A1; no API/auth integration. Integration branch CI passed; new runtime behavior not established.",
+      "next_action": "Implement authenticated backend boundary and real A3 customer flow; no browser-side platform credentials.",
+      "priority": "P1"
     },
     {
       "id": "P4-2",
       "phase": "commercial",
       "task": "Customer signup and account",
       "state": "pending",
-      "evidence": "No public signup."
+      "evidence": "No public signup.",
+      "next_action": "Implement customer signup/verification/account and scoped authorization.",
+      "priority": "P1"
     },
     {
       "id": "P4-3",
       "phase": "commercial",
       "task": "Plans and subscriptions",
       "state": "partial",
-      "evidence": "Native draft plan registry; no entitlements, subscriptions, activation or renewals."
+      "evidence": "Native draft plan registry; no entitlements, subscriptions, activation or renewals. Integration branch CI passed; new runtime behavior not established.",
+      "next_action": "Implement active plans, subscription lifecycle and enforced entitlements; draft registry remains non-commercial.",
+      "priority": "P1"
     },
     {
       "id": "P4-4",
       "phase": "commercial",
       "task": "Payment and invoice",
       "state": "pending",
-      "evidence": "No verified provider or invoice integration."
+      "evidence": "No verified provider or invoice integration.",
+      "next_action": "Choose authorized provider, implement sandbox payment verification/idempotency and invoice flow.",
+      "priority": "P1"
     },
     {
       "id": "P4-5",
       "phase": "commercial",
       "task": "Purchase and automatic provisioning",
       "state": "pending",
-      "evidence": "No public checkout or verified payment-to-job flow."
+      "evidence": "No public checkout or verified payment-to-job flow.",
+      "next_action": "Connect verified payment/approved order to idempotent provisioning and merchant handoff.",
+      "priority": "P1"
     },
     {
       "id": "P5-1",
       "phase": "iran",
       "task": "commerce_iran implementation",
       "state": "partial",
-      "evidence": "Pure Python package foundation and tests, not installed into Sites."
+      "evidence": "Pure Python package foundation and tests, not installed into Sites. Integration branch CI passed; new runtime behavior not established.",
+      "next_action": "Integrate commerce_iran as a real Frappe app in dedicated test image and verify install/migrate.",
+      "priority": "P1"
     },
     {
       "id": "P5-2",
       "phase": "iran",
       "task": "Jalali toman and Persian",
       "state": "partial",
-      "evidence": "Exact integer IRR/toman conversion only."
+      "evidence": "Exact integer IRR/toman conversion only. Integration branch CI passed; new runtime behavior not established.",
+      "next_action": "Add Jalali/date/RTL and verified ledger/display integrations; preserve exact IRR arithmetic.",
+      "priority": "P1"
     },
     {
       "id": "P5-3",
       "phase": "iran",
       "task": "Iran payment gateway",
       "state": "pending",
-      "evidence": "No provider adapter or credentials."
+      "evidence": "No provider adapter or credentials.",
+      "next_action": "Select authorized Iranian payment provider; implement verified sandbox callbacks and reconciliation.",
+      "priority": "P2"
     },
     {
       "id": "P5-4",
       "phase": "iran",
       "task": "SMS and shipping",
       "state": "pending",
-      "evidence": "No adapters."
+      "evidence": "No adapters.",
+      "next_action": "Select shipping/SMS providers and implement sandbox integrations, retries and data minimization.",
+      "priority": "P2"
     },
     {
       "id": "P5-5",
       "phase": "iran",
       "task": "Persian storefront templates",
       "state": "pending",
-      "evidence": "Marketing frontend RTL only."
+      "evidence": "Marketing frontend RTL only.",
+      "next_action": "Create Persian merchant storefront themes; validate responsive RTL, checkout and accessibility.",
+      "priority": "P2"
     },
     {
       "id": "P6-1",
       "phase": "release",
       "task": "Integrate development branches",
-      "state": "implemented-unverified",
-      "evidence": "Curated merge of A1 and A3 V2, no main modifications."
+      "state": "verified-source",
+      "evidence": "A1 and A3 V2 integrated in development/six-phase-integration; both CI workflows passed at 3b965d2. Source integration scope complete; main untouched, PR #8 remains draft and runtime acceptance pending.",
+      "next_action": "Keep A1+A3 V2 integrated branch CI green; merge to main only after explicit approval and remaining release gates.",
+      "priority": "P0"
     },
     {
       "id": "P6-2",
       "phase": "release",
       "task": "Canonical production build",
       "state": "pending",
-      "evidence": "Existing derivative development build only."
+      "evidence": "Existing derivative development build only.",
+      "next_action": "Build canonical pinned production image and test install/upgrade independently of local derivative.",
+      "priority": "P1"
     },
     {
       "id": "P6-3",
       "phase": "release",
       "task": "Domain and TLS",
       "state": "pending",
-      "evidence": "No public ingress."
+      "evidence": "No public ingress.",
+      "next_action": "Implement verified domains and TLS renewal in isolated staging.",
+      "priority": "P1"
     },
     {
       "id": "P6-4",
       "phase": "release",
       "task": "Backup and restore",
       "state": "partial",
-      "evidence": "Existing manual backup wrapper; restore drill pending."
+      "evidence": "Existing manual backup wrapper; restore drill pending.",
+      "next_action": "Run independent encrypted backup/restore drill with synthetic tenant and verify data/file integrity.",
+      "priority": "P1"
     },
     {
       "id": "P6-5",
       "phase": "release",
       "task": "Monitoring load and security audit",
       "state": "pending",
-      "evidence": "CI and health checks only; production audits pending."
+      "evidence": "CI and health checks only; production audits pending.",
+      "next_action": "Implement metrics/alerts, load test, security review and incident drill before release.",
+      "priority": "P1"
     }
-  ]
+  ],
+  "reviewed_source_commit": "3b965d2942f833b7be7bd96d205d83558fee4509",
+  "ci": {
+    "backend": {
+      "status": "passed",
+      "run_id": 47235758553,
+      "url": "https://github.com/isina-nej/shopono/actions/runs/47235758553"
+    },
+    "frontend": {
+      "status": "passed",
+      "run_id": 47235758545,
+      "url": "https://github.com/isina-nej/shopono/actions/runs/47235758545"
+    }
+  },
+  "summary": {
+    "implemented-ci-passed": 1,
+    "partial": 12,
+    "pending": 16,
+    "verified-source": 1
+  }
 }

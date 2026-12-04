@@ -74,3 +74,6 @@ User-reported local acceptance at 8f709c3 on 2026-12-04: 10 PASS, 0 FAIL, 1 SKIP
 
 ## Six-phase integration first increment (2026-12-04)
 See [execution and acceptance](six-phase-execution.md) and [30-task checklist](six-phase-gates.json). A1 local evidence preserved, A3 V2 frontend source integrated, guarded host worker, draft theme/plan registry, merchant identity reservation, tenant security probes and Iran money utilities added. No complete SaaS, production, subscriptions, owner account handoff or payment claims. New source/runtime acceptance remains pending.
+
+## TODO refresh — 2026-12-04
+Integration commit 3b965d2: backend CI 47235758553 and A3 frontend CI 47235758545 both completed successfully. Backend validator step includes document/tools/context.py --check; frontend workflow succeeded. This does not establish new local runtime behavior. The [TODO](TODO.md) and [machine-readable checklist](six-phase-gates.json) now record 1 source-scoped verified integration, 1 CI-passed implementation awaiting runtime, 12 partial and 16 pending tasks, with next actions. Main remains unchanged; no deployment or migration authorized.

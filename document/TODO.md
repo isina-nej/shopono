@@ -1,0 +1,81 @@
+# Shopono development TODO
+
+Current review: 2026-12-04; source `3b965d2942f833b7be7bd96d205d83558fee4509`.
+
+Canonical machine-readable checklist: [six-phase-gates.json](six-phase-gates.json). This human-readable view is a snapshot, not an independent source of truth. Completed source integration does not mean release readiness.
+
+**Progress:** 1 source-scoped verified, 1 implemented/CI passed awaiting runtime, 12 partial, 16 pending. Both integration CI workflows passed. Prior A1 two-tenant SELECT denial remains verified on the earlier runtime only.
+
+## Next acceptance gates (P0)
+
+- [ ] Fresh native Frappe scratch acceptance, including new plan/theme/owner tests.
+- [ ] Run zero-row cross-database write probe and storefront smoke on the two existing synthetic tenants; prepare distinct non-admin users before session replay.
+- [ ] Read-only worker queue inspection; explicit approval and dedicated synthetic job before worker --apply.
+- [ ] Review recovery/fencing, account delivery, real suspension and theme security before public onboarding.
+
+## Phase 1 — SaaS core
+
+| ID | Task | State | Next action |
+|---|---|---|---|
+| P1-1 | Worker and automatic provisioning | CI passed; runtime pending | Run read-only queue inspection, then one explicitly approved synthetic job with private credential storage; prove success and no duplicate. |
+| P1-2 | Retry timeout reconciliation and recovery | Partial | Implement worker lease/fencing, explicit reconciliation and crash/timeout tests before automatic mutation retries. |
+| P1-3 | Merchant ownership and account delivery | Partial | Create least-privilege merchant account, secure invitation and role/access tests; retain audited identity reservation. |
+| P1-4 | Real suspend and reactivate | Pending | Implement real routing/access gate; test suspend/reactivate without destroying data. |
+| P1-5 | Tenant security | Partial | Run tenant-security.py against the two existing A1 synthetic stores; add authenticated private-file/cache/role and session tests. |
+
+## Phase 2 — Commerce and themes
+
+| ID | Task | State | Next action |
+|---|---|---|---|
+| P2-1 | Final Shop vs Webshop choice | Pending | Evaluate Shop vs Webshop using checkout, merchant-safe editor, theme retention, migrations and security gates; document ADR. |
+| P2-2 | Product and completed order | Pending | Create synthetic product/stock/price and complete checkout; verify ERPNext order and totals. |
+| P2-3 | Safe merchant Builder | Pending | Define least-privilege merchant editor and reject arbitrary executable scripts at UI/API level. |
+| P2-4 | Preserve edits on switch | Partial | Edit theme A, switch B, return A; verify saved changes and business data unchanged. |
+| P2-5 | Draft preview publish rollback | Partial | Implement versioned tenant-local theme revisions, draft preview, publish and rollback; test access and failure atomicity. |
+
+## Phase 3 — Merchant experience
+
+| ID | Task | State | Next action |
+|---|---|---|---|
+| P3-1 | Merchant dashboard | Pending | Create simplified merchant UI on top of native Frappe/ERPNext with verified role-scoped access. |
+| P3-2 | Product order customer management | Partial | Run authenticated product, inventory, order and customer workflows on synthetic data. |
+| P3-3 | Merchant onboarding | Partial | Implement invited merchant user, scoped roles and onboarding flow; verify no platform rights. |
+| P3-4 | Theme select and customize | Pending | Implement structured safe visual customization using selected engine and versioned tenant data. |
+| P3-5 | Brand and domain | Pending | Implement tenant brand settings and verified custom-domain ownership/routing. |
+
+## Phase 4 — Commercial SaaS
+
+| ID | Task | State | Next action |
+|---|---|---|---|
+| P4-1 | Connect A3 to backend | Partial | Implement authenticated backend boundary and real A3 customer flow; no browser-side platform credentials. |
+| P4-2 | Customer signup and account | Pending | Implement customer signup/verification/account and scoped authorization. |
+| P4-3 | Plans and subscriptions | Partial | Implement active plans, subscription lifecycle and enforced entitlements; draft registry remains non-commercial. |
+| P4-4 | Payment and invoice | Pending | Choose authorized provider, implement sandbox payment verification/idempotency and invoice flow. |
+| P4-5 | Purchase and automatic provisioning | Pending | Connect verified payment/approved order to idempotent provisioning and merchant handoff. |
+
+## Phase 5 — Iran localization
+
+| ID | Task | State | Next action |
+|---|---|---|---|
+| P5-1 | commerce_iran implementation | Partial | Integrate commerce_iran as a real Frappe app in dedicated test image and verify install/migrate. |
+| P5-2 | Jalali toman and Persian | Partial | Add Jalali/date/RTL and verified ledger/display integrations; preserve exact IRR arithmetic. |
+| P5-3 | Iran payment gateway | Pending | Select authorized Iranian payment provider; implement verified sandbox callbacks and reconciliation. |
+| P5-4 | SMS and shipping | Pending | Select shipping/SMS providers and implement sandbox integrations, retries and data minimization. |
+| P5-5 | Persian storefront templates | Pending | Create Persian merchant storefront themes; validate responsive RTL, checkout and accessibility. |
+
+## Phase 6 — Release
+
+| ID | Task | State | Next action |
+|---|---|---|---|
+| P6-1 | Integrate development branches | Verified (source scope only) | Keep A1+A3 V2 integrated branch CI green; merge to main only after explicit approval and remaining release gates. |
+| P6-2 | Canonical production build | Pending | Build canonical pinned production image and test install/upgrade independently of local derivative. |
+| P6-3 | Domain and TLS | Pending | Implement verified domains and TLS renewal in isolated staging. |
+| P6-4 | Backup and restore | Partial | Run independent encrypted backup/restore drill with synthetic tenant and verify data/file integrity. |
+| P6-5 | Monitoring load and security audit | Pending | Implement metrics/alerts, load test, security review and incident drill before release. |
+
+## Evidence and boundaries
+
+- [Backend CI](https://github.com/isina-nej/shopono/actions/runs/47235758553) and [frontend CI](https://github.com/isina-nej/shopono/actions/runs/47235758545): success for reviewed source.
+- [A1 local acceptance](a1-b1.md): prior real database read denial and provisioning.
+- [Execution runbook](six-phase-execution.md): safe local acceptance commands.
+- No new runtime logs received for six-phase integration; no main merge, deploy, schema migration or live payment authorization.

@@ -3,7 +3,7 @@
   "project": "Shopono",
   "reviewed_on": "2026-12-01",
   "reviewed_source_commit": "00af3264ec1a5b337ca7bd795a0010e46ddb9128",
-  "stage": "six-phase-integration-first-increment-runtime-acceptance-pending",
+  "stage": "six-phase-integration-ci-passed-local-runtime-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -783,7 +783,8 @@
       "document/a1-b1.md",
       "infrastructure/scripts/provision-worker.py",
       "infrastructure/scripts/tenant-security.py",
-      "infrastructure/apps/commerce_platform/commerce_platform/api.py"
+      "infrastructure/apps/commerce_platform/commerce_platform/api.py",
+      "document/TODO.md"
     ]
   },
   "context_pack": [
@@ -813,7 +814,8 @@
     "document/frontend/roadmap.md",
     "document/frontend/v2-design.md",
     "document/six-phase-execution.md",
-    "document/six-phase-gates.json"
+    "document/six-phase-gates.json",
+    "document/TODO.md"
   ],
   "planned_modules": [
     {
