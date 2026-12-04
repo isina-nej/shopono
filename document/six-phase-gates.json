@@ -233,8 +233,8 @@
       "phase": "release",
       "task": "Integrate development branches",
       "state": "verified-source",
-      "evidence": "All branch ancestry consolidated in main ee04459 via PR #10; user local fast-forward to same commit and context.py --check passed (115 source files, 11 routes, 29 pack entries).",
-      "next_action": "Keep main baseline; run production build and browser E2E and remaining release/security gates. Preserve untracked local files and do not stage secrets.",
+      "evidence": "All branches merged in main ee04459; local synchronization and context check passed; subsequent local integrated suite passed 62 infrastructure + 4 policy + 6 frontend unit + 16 Chromium cases, 2 intentional skips, static export generated 19/19 pages.",
+      "next_action": "Keep verified main baseline; retain automated checks and review remaining backend production image, authenticated tenant security, recovery and release gates. Visual review on actual devices remains separate.",
       "priority": "P0"
     },
     {
@@ -242,7 +242,7 @@
       "phase": "release",
       "task": "Canonical production build",
       "state": "pending",
-      "evidence": "Existing derivative development build only.",
+      "evidence": "Public frontend production static export succeeded locally (19 pages); merchant backend still uses derivative development image; canonical pinned backend build and upgrade verification pending.",
       "next_action": "Build canonical pinned production image and test install/upgrade independently of local derivative.",
       "priority": "P1"
     },
@@ -347,7 +347,7 @@
       "root_http_status": 200,
       "root_request_ms": 382,
       "dev_stopped": true,
-      "browser_e2e": "not reported",
+      "browser_e2e": "Subsequent consolidated main local run: 16 Chromium cases passed, 2 environment-specific intentional skips; V3 forward/reverse, sticky transform, accent wash, pause, reduced motion and mobile fallback verified by browser assertions.",
       "visual_performance": "not established"
     },
     "consolidated_main": {
@@ -357,7 +357,25 @@
       "tracked_changes_reported": false,
       "untracked_local_files_present": true,
       "prior_local_changes_preserved": "scoped stash for .gitignore and AGENTS.md",
-      "runtime": "no full suite rerun in this report"
+      "runtime": "User-reported local offline, static export and Chromium acceptance on synchronized main workspace; 88 passed, 2 intentionally skipped. Native Frappe and live tenant suites not rerun.",
+      "acceptance": {
+        "infrastructure_tests_passed": 62,
+        "policy_tests_passed": 4,
+        "frontend_unit_passed": 6,
+        "chromium_desktop_passed": 8,
+        "chromium_mobile_passed": 8,
+        "chromium_skipped": 2,
+        "failed": 0,
+        "total_passed": 88,
+        "context_check": "115 source files, 11 routes, 29 pack entries",
+        "compose_model": "passed",
+        "nginx_syntax": "passed",
+        "npm_audit_reported_vulnerabilities": 0,
+        "static_pages_generated": 19,
+        "static_export": "passed",
+        "playwright_seconds": 6.2,
+        "limitations": "User log does not print git SHA in this invocation; previous local log confirmed ee04459. No native Frappe or live tenant tests in this run. Chromium only; no real mobile hardware, visual quality, load or production backend image verification."
+      }
     }
   }
 }
