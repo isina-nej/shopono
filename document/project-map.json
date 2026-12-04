@@ -3,7 +3,7 @@
   "project": "Shopono",
   "reviewed_on": "2026-12-01",
   "reviewed_source_commit": "00af3264ec1a5b337ca7bd795a0010e46ddb9128",
-  "stage": "six-phase-integration-ci-passed-local-runtime-acceptance-pending",
+  "stage": "six-phase-integration-ci-native-and-tenant-read-write-user-verified-remaining-security-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [

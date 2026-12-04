@@ -8,8 +8,9 @@ Canonical machine-readable checklist: [six-phase-gates.json](six-phase-gates.jso
 
 ## Next acceptance gates (P0)
 
-- [ ] Fresh native Frappe scratch acceptance, including new plan/theme/owner tests.
-- [ ] Run zero-row cross-database write probe and storefront smoke on the two existing synthetic tenants; prepare distinct non-admin users before session replay.
+- [x] Fresh native Frappe scratch acceptance: 6 tests passed, including plan/theme/owner tests.
+- [x] Storefront smoke and bidirectional SELECT/zero-row INSERT/UPDATE/DELETE denial passed on both existing synthetic stores.
+- [ ] Prepare two distinct non-admin merchant accounts and run authenticated session replay and remaining file/cache/role probes.
 - [ ] Read-only worker queue inspection; explicit approval and dedicated synthetic job before worker --apply.
 - [ ] Review recovery/fencing, account delivery, real suspension and theme security before public onboarding.
 
@@ -21,7 +22,7 @@ Canonical machine-readable checklist: [six-phase-gates.json](six-phase-gates.jso
 | P1-2 | Retry timeout reconciliation and recovery | Partial | Implement worker lease/fencing, explicit reconciliation and crash/timeout tests before automatic mutation retries. |
 | P1-3 | Merchant ownership and account delivery | Partial | Create least-privilege merchant account, secure invitation and role/access tests; retain audited identity reservation. |
 | P1-4 | Real suspend and reactivate | Pending | Implement real routing/access gate; test suspend/reactivate without destroying data. |
-| P1-5 | Tenant security | Partial | Run tenant-security.py against the two existing A1 synthetic stores; add authenticated private-file/cache/role and session tests. |
+| P1-5 | Tenant security | Partial | Prepare two distinct least-privilege synthetic merchant users; run session replay, private file/cache and role boundary tests. Do not repeat passing SQL probes unless source/environment changes. |
 
 ## Phase 2 — Commerce and themes
 
@@ -78,4 +79,7 @@ Canonical machine-readable checklist: [six-phase-gates.json](six-phase-gates.jso
 - [Backend CI](https://github.com/isina-nej/shopono/actions/runs/47235758553) and [frontend CI](https://github.com/isina-nej/shopono/actions/runs/47235758545): success for reviewed source.
 - [A1 local acceptance](a1-b1.md): prior real database read denial and provisioning.
 - [Execution runbook](six-phase-execution.md): safe local acceptance commands.
-- No new runtime logs received for six-phase integration; no main merge, deploy, schema migration or live payment authorization.
+- Local user-reported acceptance at 3b965d2: 58 infrastructure and 4 policy tests, 6 native Frappe tests, 7 A1 acceptance checks and 3 tenant security checks passed. Session probe skipped. No main merge, deploy, active platform schema migration or live payment authorization.
+
+## Local six-phase acceptance evidence — 2026-12-04
+User report at 3b965d2: 58 infrastructure tests + 4 policy tests all OK; context.py --check verified 110 source files, 11 routes, 27 pack entries; native Compose and nginx passed. Seven A1 checks passed, including six native Frappe lifecycle/role/plan/theme/owner tests on fresh isolated scratch project shopono-a1-test-0b02f039; scratch stopped and volumes preserved. Separate tenant-security run: exact app inventory, ping, home and Webshop catalog passed on both existing synthetic merchant Sites; actual database accounts own SELECT and cross SELECT denied; cross INSERT/UPDATE/DELETE zero-row statements denied in both directions. Authenticated session isolation SKIP because distinct non-admin test users not prepared. Full file/cache/session isolation, all SQL privileges, live worker provisioning and existing platform migration remain unverified. Next local step: read-only worker queue inspection; no --apply or --watch until reviewed. Do not rebuild or recreate successful Sites. The 30-task checklist states remain 1 source-verified, 1 CI-passed, 12 partial and 16 pending because the broader acceptance gates remain open.

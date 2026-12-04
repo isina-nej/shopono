@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-04",
-  "scope": "30 requested tasks; first increment, CI verified; runtime acceptance pending",
+  "scope": "30 requested tasks; CI and first isolated native acceptance passed; remaining runtime gates open",
   "gates": [
     {
       "id": "P1-1",
       "phase": "core",
       "task": "Worker and automatic provisioning",
       "state": "implemented-ci-passed",
-      "evidence": "Host queue worker with explicit apply/watch, private journal and bounded provision invocation; local acceptance pending. Backend static/mock CI passed on 3b965d2; worker runtime not verified.",
+      "evidence": "Worker unit/mock tests passed in local 58-test suite; CI passed. No live queue inspection or worker-driven creation evidence.",
       "next_action": "Run read-only queue inspection, then one explicitly approved synthetic job with private credential storage; prove success and no duplicate.",
       "priority": "P0"
     },
@@ -17,7 +17,7 @@
       "phase": "core",
       "task": "Retry timeout reconciliation and recovery",
       "state": "partial",
-      "evidence": "Queue read retries and fail-closed pending journal; no automatic recovery of ambiguous provisioning; lease expiry and explicit reconciliation workflow pending. Integration branch CI passed; new runtime behavior not established.",
+      "evidence": "Local worker mock tests passed for read retry, timeout blocking, duplicate prevention and attempt validation. Real recovery/fencing/reconciliation still pending.",
       "next_action": "Implement worker lease/fencing, explicit reconciliation and crash/timeout tests before automatic mutation retries.",
       "priority": "P0"
     },
@@ -26,7 +26,7 @@
       "phase": "core",
       "task": "Merchant ownership and account delivery",
       "state": "partial",
-      "evidence": "Owner-only audited identity reservation, not merchant account creation or credential handoff. Integration branch CI passed; new runtime behavior not established.",
+      "evidence": "Owner-only audited identity reservation, duplicate identity and denied transfer tested in isolated native Frappe. Real account creation, roles and credential handoff pending.",
       "next_action": "Create least-privilege merchant account, secure invitation and role/access tests; retain audited identity reservation.",
       "priority": "P0"
     },
@@ -44,8 +44,8 @@
       "phase": "core",
       "task": "Tenant security",
       "state": "partial",
-      "evidence": "Prior bidirectional SELECT denial passed; new zero-row INSERT/UPDATE/DELETE and optional session probes unrun; files/cache remain open. Integration branch CI passed; new runtime behavior not established.",
-      "next_action": "Run tenant-security.py against the two existing A1 synthetic stores; add authenticated private-file/cache/role and session tests.",
+      "evidence": "User local tenant-security probe passed: both stores own SELECT, cross SELECT and zero-row INSERT/UPDATE/DELETE denied in both directions. Session probe skipped, private files/cache and broader authorization remain open.",
+      "next_action": "Prepare two distinct least-privilege synthetic merchant users; run session replay, private file/cache and role boundary tests. Do not repeat passing SQL probes unless source/environment changes.",
       "priority": "P0"
     },
     {
@@ -89,7 +89,7 @@
       "phase": "theme",
       "task": "Draft preview publish rollback",
       "state": "partial",
-      "evidence": "Draft theme metadata registration only, no artifact installer or publishing. Integration branch CI passed; new runtime behavior not established.",
+      "evidence": "Native Frappe draft theme metadata and owner authorization test passed on scratch Site; installer, preview, publication and rollback pending.",
       "next_action": "Implement versioned tenant-local theme revisions, draft preview, publish and rollback; test access and failure atomicity.",
       "priority": "P0"
     },
@@ -107,7 +107,7 @@
       "phase": "merchant",
       "task": "Product order customer management",
       "state": "partial",
-      "evidence": "ERPNext native capabilities installed; storefront smoke probe added, authenticated workflows pending. Integration branch CI passed; new runtime behavior not established.",
+      "evidence": "Both existing merchant Sites exact app inventory, ping, home and Webshop catalog returned success. Authenticated catalog/order/customer workflows not tested.",
       "next_action": "Run authenticated product, inventory, order and customer workflows on synthetic data.",
       "priority": "P1"
     },
@@ -116,7 +116,7 @@
       "phase": "merchant",
       "task": "Merchant onboarding",
       "state": "partial",
-      "evidence": "Central owner identity only; account, roles and invitation pending. Integration branch CI passed; new runtime behavior not established.",
+      "evidence": "Native owner identity reservation test passed in scratch platform; merchant account creation, invitations and roles pending.",
       "next_action": "Implement invited merchant user, scoped roles and onboarding flow; verify no platform rights.",
       "priority": "P1"
     },
@@ -161,7 +161,7 @@
       "phase": "commercial",
       "task": "Plans and subscriptions",
       "state": "partial",
-      "evidence": "Native draft plan registry; no entitlements, subscriptions, activation or renewals. Integration branch CI passed; new runtime behavior not established.",
+      "evidence": "Native draft plan test passed in fresh isolated Frappe DB; active plan entitlements, subscription lifecycle and renewal pending.",
       "next_action": "Implement active plans, subscription lifecycle and enforced entitlements; draft registry remains non-commercial.",
       "priority": "P1"
     },
@@ -188,7 +188,7 @@
       "phase": "iran",
       "task": "commerce_iran implementation",
       "state": "partial",
-      "evidence": "Pure Python package foundation and tests, not installed into Sites. Integration branch CI passed; new runtime behavior not established.",
+      "evidence": "Pure Python package tests passed locally; app is not installed into merchant Sites.",
       "next_action": "Integrate commerce_iran as a real Frappe app in dedicated test image and verify install/migrate.",
       "priority": "P1"
     },
@@ -197,7 +197,7 @@
       "phase": "iran",
       "task": "Jalali toman and Persian",
       "state": "partial",
-      "evidence": "Exact integer IRR/toman conversion only. Integration branch CI passed; new runtime behavior not established.",
+      "evidence": "Exact IRR/toman conversion, Persian/Arabic digits, invalid amount and overflow tests passed locally. Jalali and integrated ledger/display pending.",
       "next_action": "Add Jalali/date/RTL and verified ledger/display integrations; preserve exact IRR arithmetic.",
       "priority": "P1"
     },
@@ -233,7 +233,7 @@
       "phase": "release",
       "task": "Integrate development branches",
       "state": "verified-source",
-      "evidence": "A1 and A3 V2 integrated in development/six-phase-integration; both CI workflows passed at 3b965d2. Source integration scope complete; main untouched, PR #8 remains draft and runtime acceptance pending.",
+      "evidence": "A1+A3 V2 source integration and both CI workflows passed; 62 local offline tests, 6 native Frappe tests and tenant storefront/read/write probes passed. Source integration complete; PR #8 remains draft and main untouched.",
       "next_action": "Keep A1+A3 V2 integrated branch CI green; merge to main only after explicit approval and remaining release gates.",
       "priority": "P0"
     },
@@ -292,5 +292,26 @@
     "partial": 12,
     "pending": 16,
     "verified-source": 1
+  },
+  "local_evidence": {
+    "tested_source_commit": "3b965d2942f833b7be7bd96d205d83558fee4509",
+    "reported_on": "2026-12-04",
+    "infrastructure_tests_passed": 58,
+    "policy_tests_passed": 4,
+    "native_frappe_tests_passed": 6,
+    "context_check": "passed (110 source files, 11 routes, 27 pack entries)",
+    "compose": "passed",
+    "nginx": "passed",
+    "scratch_project": "shopono-a1-test-0b02f039",
+    "scratch_stopped_volumes_preserved": true,
+    "merchant_sites": [
+      "a1-dbdaa50fa0-a.localhost",
+      "a1-198a66018f-b.localhost"
+    ],
+    "storefront_smoke": "passed",
+    "bidirectional_select_denial": "passed",
+    "bidirectional_zero_row_insert_update_delete_denial": "passed",
+    "authenticated_session_isolation": "skipped; requires distinct existing non-admin merchant accounts",
+    "worker_live_provisioning": "not tested"
   }
 }
