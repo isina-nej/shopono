@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-04",
-  "scope": "30 requested tasks; CI and first isolated native acceptance passed; remaining runtime gates open",
+  "scope": "30 requested tasks; branch consolidation including V3; production and newest revision acceptance pending",
   "gates": [
     {
       "id": "P1-1",
@@ -233,8 +233,8 @@
       "phase": "release",
       "task": "Integrate development branches",
       "state": "verified-source",
-      "evidence": "A1+A3 V2 source integration and both CI workflows passed; 62 local offline tests, 6 native Frappe tests and tenant storefront/read/write probes passed. Source integration complete; PR #8 remains draft and main untouched.",
-      "next_action": "Keep A1+A3 V2 integrated branch CI green; merge to main only after explicit approval and remaining release gates.",
+      "evidence": "All nine development/docs heads are ancestors of V3 e9ba197; write-access test branch has only three temporary-file history commits and zero net changed files. User explicitly authorized consolidation into main on 2026-12-04. Preserve test history without restoring temporary files. This is source integration only; latest V3 CI and runtime remain pending.",
+      "next_action": "Verify consolidated main ancestry and source inventory, run both CI workflows and local V3 preview; keep all production/security gates open.",
       "priority": "P0"
     },
     {

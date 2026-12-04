@@ -3,7 +3,7 @@
   "project": "Shopono",
   "reviewed_on": "2026-12-04",
   "reviewed_source_commit": "8815d4b72a61ad624bb72478e4efb84eae9a3916",
-  "stage": "a3-v3-cinematic-hero-source-implemented-ci-and-browser-review-pending",
+  "stage": "all-development-branches-consolidated-v3-acceptance-and-production-gates-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [

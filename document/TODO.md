@@ -70,7 +70,7 @@ Canonical machine-readable checklist: [six-phase-gates.json](six-phase-gates.jso
 
 | ID | Task | State | Next action |
 |---|---|---|---|
-| P6-1 | Integrate development branches | Verified (source scope only) | Keep A1+A3 V2 integrated branch CI green; merge to main only after explicit approval and remaining release gates. |
+| P6-1 | Integrate development branches | Verified source ancestry; consolidation authorized | Verify main after merge; run CI and V3 browser acceptance. |
 | P6-2 | Canonical production build | Pending | Build canonical pinned production image and test install/upgrade independently of local derivative. |
 | P6-3 | Domain and TLS | Pending | Implement verified domains and TLS renewal in isolated staging. |
 | P6-4 | Backup and restore | Partial | Run independent encrypted backup/restore drill with synthetic tenant and verify data/file integrity. |
@@ -97,3 +97,6 @@ User report at 765f46c: context.py --check passed (110 files, 11 routes, 28 pack
 
 ## A3 V3 cinematic hero (separate branch, 2026-12-04)
 See [V3 cinematic design and acceptance](frontend/v3-cinematic.md). Original scroll-driven storefront exploded view, using existing Motion + CSS perspective with no new dependencies. Preserves A1/A3 routes and backend; static fallback for mobile/reduced motion/pause. Source implemented, new CI and local browser/visual review pending. This is a separate creative branch; six-phase integration and main are unchanged.
+
+## Authorized consolidation — 2026-12-04
+User explicitly requested merging all branches into main. Consolidation candidate uses V3 e9ba1972f536bb86c06321e50e5e7517b788647c, which already contains the full ancestry of all nine development/docs branches and previous main 23691fe. The historical connector write-test branch 9d865da has zero net changed files (temporary file created, modified and removed); its ancestry is included without adding test artifacts. Existing source tree retained, only documentation updated. This consolidation is not a production release: V3 browser/CI acceptance, worker live creation for queued job 640rgref4d, authenticated isolation, and all outstanding six-phase gates remain open. No manual deployment, migrations, volume changes or branch deletion authorized. Git-connected deployment settings could not be verified (Vercel team access denied). Local full checkout/context.py execution blocked by DNS in the assistant environment; verify actual source fingerprint set against Git tree and run context.py locally/CI. Prior tests are historical evidence, not proof of this revision. The authoritative branch is main once the consolidation commit is merged.
