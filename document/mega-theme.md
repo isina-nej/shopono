@@ -20,3 +20,5 @@ From frontend: npm ci; npm test; npm run dev. Open http://127.0.0.1:3004/theme-l
 3. Add tenant-local persistent configuration and versioned drafts/publish/rollback; prove A -> B -> A preserves edits, component identity and commerce data. No shared mutable tenant state.
 4. Implement safe media uploads, reusable block/section insertion, per-breakpoint layout properties and merchant authorization; real checkout, customer, order and variant integration; server-authoritative totals and idempotent order submission.
 5. Exercise access, cross-tenant session/file/cache negative tests and actual browser/mobile acceptance before release. No deploy or migration authorized.
+
+Asset reference input validates on blur or Enter, so complete safe paths can be typed. This is not a media upload service. Latest source 903713d6597807710e04e8f9e1ba3c0518d4e487.

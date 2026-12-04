@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-04",
-  "reviewed_source_commit": "5881638133ed729502eea33516b0ffe6b60ebad2",
+  "reviewed_source_commit": "903713d6597807710e04e8f9e1ba3c0518d4e487",
   "stage": "mega-reference-theme-fixture-editor-source-added-live-adapter-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
@@ -153,7 +153,7 @@
     },
     {
       "path": "frontend/components/mega-theme.jsx",
-      "blob_sha": "80ffa6ed4eb5a78f571344ebac8ce5d9c233ef18",
+      "blob_sha": "a0edbb9401ab7ae274eeb3de95f3270e84347938",
       "role": "Mega reference theme and fixture-only editor acceptance",
       "state": "implemented-unverified"
     },
