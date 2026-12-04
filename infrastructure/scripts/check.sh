@@ -4,6 +4,7 @@ set -Eeuo pipefail
 cd "$(dirname "$0")/../.."
 root="$PWD"
 python3 -m unittest discover -s infrastructure/tests -v
+python3 -m unittest discover -s infrastructure/apps/commerce_platform/tests -v
 python3 document/tools/context.py --check
 if command -v docker >/dev/null && docker compose version >/dev/null 2>&1; then
   DB_ROOT_PASSWORD=synthetic-validation-only-0123456789 docker compose \

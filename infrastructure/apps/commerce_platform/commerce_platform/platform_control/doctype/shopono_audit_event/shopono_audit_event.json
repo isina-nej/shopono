@@ -1,0 +1,77 @@
+{
+  "doctype": "DocType",
+  "name": "Shopono Audit Event",
+  "module": "Platform Control",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "field_order": [
+    "tenant",
+    "job",
+    "actor",
+    "action",
+    "attempt"
+  ],
+  "fields": [
+    {
+      "fieldname": "tenant",
+      "label": "Tenant",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "options": "Shopono Tenant",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "job",
+      "label": "Job",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "options": "Shopono Provisioning Job",
+      "reqd": 1
+    },
+    {
+      "fieldname": "actor",
+      "label": "Actor",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "action",
+      "label": "Action",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "attempt",
+      "label": "Attempt",
+      "fieldtype": "Int",
+      "read_only": 1,
+      "default": "0"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "Shopono Platform Owner",
+      "read": 1,
+      "report": 1,
+      "select": 1
+    },
+    {
+      "role": "Shopono Platform Operator",
+      "read": 1,
+      "report": 1,
+      "select": 1
+    }
+  ],
+  "track_changes": 0,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "allow_rename": 0,
+  "modified": "2026-12-01 12:00:00.000000",
+  "modified_by": "Administrator",
+  "owner": "Administrator"
+}

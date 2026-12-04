@@ -1,0 +1,107 @@
+{
+  "doctype": "DocType",
+  "name": "Shopono Plan",
+  "module": "Platform Control",
+  "autoname": "field:plan_code",
+  "engine": "InnoDB",
+  "field_order": [
+    "plan_code",
+    "display_name",
+    "currency",
+    "price_irr",
+    "billing_interval",
+    "product_limit",
+    "storage_mib",
+    "status"
+  ],
+  "fields": [
+    {
+      "fieldname": "plan_code",
+      "label": "Plan code",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1,
+      "in_list_view": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "display_name",
+      "label": "Display name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "currency",
+      "fieldtype": "Link",
+      "options": "Currency",
+      "label": "Currency",
+      "default": "IRR",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "price_irr",
+      "label": "Price (IRR)",
+      "fieldtype": "Currency",
+      "reqd": 1,
+      "read_only": 1,
+      "options": "currency",
+      "precision": "0"
+    },
+    {
+      "fieldname": "billing_interval",
+      "label": "Billing interval",
+      "fieldtype": "Select",
+      "options": "Monthly\nYearly",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "product_limit",
+      "label": "Product limit (proposed)",
+      "fieldtype": "Int",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "storage_mib",
+      "label": "Storage limit MiB (proposed)",
+      "fieldtype": "Int",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Draft",
+      "default": "Draft",
+      "reqd": 1,
+      "in_list_view": 1,
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "Shopono Platform Owner",
+      "read": 1,
+      "report": 1,
+      "select": 1
+    },
+    {
+      "role": "Shopono Platform Operator",
+      "read": 1,
+      "report": 1,
+      "select": 1
+    }
+  ],
+  "track_changes": 1,
+  "allow_rename": 0,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "modified": "2026-12-04 00:00:00.000000",
+  "modified_by": "Administrator",
+  "owner": "Administrator"
+}

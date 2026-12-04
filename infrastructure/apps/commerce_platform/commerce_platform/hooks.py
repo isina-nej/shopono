@@ -1,0 +1,10 @@
+app_name = "commerce_platform"
+app_title = "Shopono Platform"
+app_publisher = "Shopono"
+app_description = "Central tenant registry and operator jobs"
+app_email = "contact@shopono.invalid"
+app_license = "Unlicensed"
+required_apps = ["frappe"]
+before_install = "commerce_platform.install.before_install"
+after_install = "commerce_platform.install.after_install"
+after_migrate = "commerce_platform.install.after_install"

@@ -1,0 +1,18 @@
+{
+  "doctype": "Page",
+  "name": "shopono-platform",
+  "page_name": "shopono-platform",
+  "title": "Shopono Super Admin",
+  "module": "Platform Control",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "Shopono Platform Owner"
+    },
+    {
+      "role": "Shopono Platform Operator"
+    }
+  ],
+  "modified": "2026-12-01 12:00:00.000000"
+}

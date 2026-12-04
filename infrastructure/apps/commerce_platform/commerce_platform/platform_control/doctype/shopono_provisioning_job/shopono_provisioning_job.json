@@ -1,0 +1,70 @@
+{
+  "doctype": "DocType",
+  "name": "Shopono Provisioning Job",
+  "module": "Platform Control",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "field_order": [
+    "tenant",
+    "status",
+    "attempt",
+    "result_summary"
+  ],
+  "fields": [
+    {
+      "fieldname": "tenant",
+      "label": "Tenant",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "options": "Shopono Tenant",
+      "reqd": 1,
+      "unique": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "read_only": 1,
+      "options": "Queued\nRunning\nSucceeded\nFailed",
+      "reqd": 1,
+      "in_list_view": 1,
+      "default": "Queued"
+    },
+    {
+      "fieldname": "attempt",
+      "label": "Attempt",
+      "fieldtype": "Int",
+      "read_only": 1,
+      "default": "0",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "result_summary",
+      "label": "Sanitized result",
+      "fieldtype": "Small Text",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "Shopono Platform Owner",
+      "read": 1,
+      "report": 1,
+      "select": 1
+    },
+    {
+      "role": "Shopono Platform Operator",
+      "read": 1,
+      "report": 1,
+      "select": 1
+    }
+  ],
+  "track_changes": 1,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "allow_rename": 0,
+  "modified": "2026-12-01 12:00:00.000000",
+  "modified_by": "Administrator",
+  "owner": "Administrator"
+}

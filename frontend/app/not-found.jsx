@@ -1,0 +1,1 @@
+import {PageIntro,ButtonLink} from "../components/site";export default function NotFound(){return <PageIntro eyebrow="404" title="این صفحه پیدا نشد." description="به صفحه اصلی برگرد و مسیرت را ادامه بده."><ButtonLink href="/">صفحه اصلی</ButtonLink></PageIntro>}

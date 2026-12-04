@@ -19,7 +19,14 @@
     "infrastructure/apps/*/README.md",
     "infrastructure/dependencies.lock.json",
     "infrastructure/scripts/*.py",
-    "infrastructure/tests/*.py"
+    "infrastructure/tests/*.py",
+    "infrastructure/apps/commerce_platform/**",
+    "frontend/README.md",
+    "frontend/app/**",
+    "frontend/components/**",
+    "frontend/lib/**",
+    "frontend/tests/**",
+    "infrastructure/apps/commerce_iran/**"
   ],
   "ignore": {
     "useGitignore": true,

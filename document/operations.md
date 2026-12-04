@@ -31,3 +31,12 @@ Generate .env exclusively with scripts/init-env.sh, build using scripts/build-im
 `bash scripts/backup-site.sh platform.localhost` triggers upstream backup with files inside the Site volume; verify artifacts, encrypt and copy off-host. No automatic backup scheduler or restore is implemented. Before upgrading existing data, capture all Site configs, DB backups and files, preserve original image/tag, restore into isolated test project, run migrations on restored Sites, test application/isolation and rollback plan; only then schedule maintenance. Never run down -v or force new-site on real data.
 
 Production requires trusted TLS ingress, domain allowlist, secrets management, rate limits, monitored backups/restore, migration automation and load tests. Vercel may host a separate landing page, not this stateful Compose stack.
+
+## Platform local dev
+Use [control-plane runbook](control-plane.md); dedicated project shopono-platform-dev at 8092, Frappe-only Site, reuses local Shop lab base image but independent volumes. The host bridge targets existing phase-zero Webshop at 8090, not Shop lab 8091. Never print generated .env. Do not delete partial Sites or retry an ambiguous job without reconciliation.
+
+## A1 local handoff
+Use [A1/B1](a1-b1.md) to verify existing dev stacks, or create a dedicated scratch platform test project. The scratch project uses a different image, Compose name and volumes; success stops it without volume deletion. Failed attempts retain data for diagnosis; never blindly remove volumes or retry ambiguous requests.
+
+## Six-phase integration first increment (2026-12-04)
+See [execution and acceptance](six-phase-execution.md) and [30-task checklist](six-phase-gates.json). A1 local evidence preserved, A3 V2 frontend source integrated, guarded host worker, draft theme/plan registry, merchant identity reservation, tenant security probes and Iran money utilities added. No complete SaaS, production, subscriptions, owner account handoff or payment claims. New source/runtime acceptance remains pending.

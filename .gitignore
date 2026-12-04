@@ -9,3 +9,16 @@ infrastructure/backups/
 *.key
 *.sql
 *.sql.gz
+infrastructure/.shop-lab/
+infrastructure/.shop-lab-prepare-*/
+infrastructure/.platform-dev/
+infrastructure/.platform-dev-prepare-*/
+infrastructure/.a1-test/
+infrastructure/.a1-test-*/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/test-results/
+frontend/playwright-report/
+frontend/.env*
+infrastructure/.worker-state/

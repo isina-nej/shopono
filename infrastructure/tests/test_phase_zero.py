@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
+import os
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -73,6 +74,15 @@ class ProvisionTests(unittest.TestCase):
             p.provision(self.site, self.root, self.admin)
             run.assert_not_called()
 
+    def test_require_new_refuses_existing_ready_site(self):
+        d = self.bench / "sites" / self.site
+        d.mkdir()
+        (d / ".shopono-ready").touch()
+        with patch.dict(os.environ, {"SHOPONO_REQUIRE_NEW": "1"}), patch.object(p.subprocess, "run") as run:
+            with self.assertRaises(ValueError):
+                p.provision(self.site, self.root, self.admin)
+            run.assert_not_called()
+
     def test_failed_install_no_marker(self):
         def fail(*args, **kwargs):
             (self.bench / "sites" / self.site).mkdir()
@@ -104,6 +114,72 @@ class SourceTests(unittest.TestCase):
         with patch.object(b, "resolve_ref", return_value="0" * 40):
             with self.assertRaises(RuntimeError):
                 b.verify(lock)
+
+    def test_wkhtmltopdf_download_retry_patch(self):
+        original = "curl -fsSLO https://github.com/wkhtmltopdf/packaging/releases/download/$WKHTMLTOPDF_VERSION/$downloaded_file"
+        source = "FROM base\n" + original + "\nRUN curl -fsSLO https://example.invalid/other\n"
+        patched = b.harden_download(source)
+        self.assertIn("--retry 4 --retry-all-errors --retry-delay 2", patched)
+        self.assertIn("--connect-timeout 30 --max-time 300", patched)
+        self.assertIn("curl -fsSLO https://example.invalid/other", patched)
+        self.assertNotIn("--insecure", patched)
+        self.assertNotIn(" -k ", patched)
+        self.assertEqual(patched.count("https://github.com/wkhtmltopdf/packaging/releases/download/$WKHTMLTOPDF_VERSION/$downloaded_file"), 1)
+        with self.assertRaises(RuntimeError):
+            b.harden_download("FROM base")
+        with self.assertRaises(RuntimeError):
+            b.harden_download(original + "\n" + original)
+
+    def test_uv_download_settings_and_cache_mount(self):
+        anchor = "RUN --mount=type=secret,id=apps_json,target=/opt/frappe/apps.json,uid=1000,gid=0"
+        marker = '  : "${CACHE_BUST}" && '
+        fixture = anchor + " " + "\\" + "\n" + marker + "\\" + "\n  bench init"
+        clean = b.harden_python_downloads(fixture)
+        cached = b.harden_python_downloads(fixture, True)
+        for patched in (clean, cached):
+            for setting in ("UV_HTTP_CONNECT_TIMEOUT=45", "UV_HTTP_TIMEOUT=120",
+                            "UV_HTTP_RETRIES=8", "UV_CONCURRENT_DOWNLOADS=4",
+                            "UV_CONCURRENT_BUILDS=2"):
+                self.assertIn(setting, patched)
+            self.assertIn(marker, patched)
+            self.assertIn("bench init", patched)
+            self.assertNotIn("UV_INSECURE_HOST", patched)
+            self.assertNotIn("UV_INDEX_URL", patched)
+            self.assertNotIn("UV_NO_VERIFY", patched)
+        self.assertNotIn("--mount=type=cache", clean)
+        self.assertIn("--mount=type=cache,id=shopono-uv-builder-v1", cached)
+        self.assertIn("uid=1000,gid=0,mode=0700,sharing=locked", cached)
+        self.assertIn("UV_CACHE_DIR=/home/frappe/.cache/shopono-uv UV_LINK_MODE=copy", cached)
+        with self.assertRaises(RuntimeError):
+            b.harden_python_downloads("FROM base")
+        with self.assertRaises(RuntimeError):
+            b.harden_python_downloads(fixture + "\n" + fixture)
+
+    def test_lab_derivative_recipe_is_local_and_targeted(self):
+        recipe = b.LAB_DOCKERFILE
+        self.assertTrue(recipe.startswith("FROM shopono/shop-lab:fb328208\n"))
+        self.assertNotIn("# syntax=", recipe)
+        self.assertIn("uv pip install --no-deps", recipe)
+        self.assertIn("yarn run production --apps webshop", recipe)
+        self.assertIn("env/bin/python -m pip uninstall -y shop", recipe)
+        self.assertIn("asset-check.py verify", recipe)
+        compile(b.LAB_ASSET_CHECK, "<asset-check>", "exec")
+
+    def test_lab_lock_matches_recorded_compatible_refs(self):
+        lock = json.loads((ROOT / "dependencies.lock.json").read_text())
+        self.assertEqual({x["url"]:x["commit"] for x in [lock["frappe"], *lock["apps"]]}, b.LAB_COMPATIBLE_LOCK)
+
+    def test_lab_base_requires_recorded_image(self):
+        from types import SimpleNamespace
+        with patch.object(b,"run",return_value=SimpleNamespace(stdout="sha256:"+b.LAB_DIGEST+"\n")):
+            b.verify_lab_base()
+        with patch.object(b,"run",return_value=SimpleNamespace(stdout="sha256:"+"0"*64)):
+            with self.assertRaises(RuntimeError):
+                b.verify_lab_base()
+
+    def test_build_cache_explicit_opt_in(self):
+        self.assertEqual(b.cache_flags(False), ["--no-cache"])
+        self.assertEqual(b.cache_flags(True), [])
 
     def test_shell_syntax(self):
         for path in (ROOT / "scripts").glob("*.sh"):

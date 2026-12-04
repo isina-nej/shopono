@@ -1,0 +1,45 @@
+# A3 V3 — Cinematic storefront (2026-12-04)
+
+## Reference research and choice
+
+User supplied five screenshots of 1367 Studio showing a scroll-linked turn, camera push-in, orange visor close-up and orange section transition. Implementation technology of that website remains unverified. Reference patterns:
+- [Exploded Lens](https://github.com/wonjyou/exploded-lens): scroll-driven exploded product layers (inspiration only; no code/assets reused).
+- [Basalt and Beam](https://github.com/Jeremy-Mironov/basalt-and-beam): sequential construction storytelling (inspiration only).
+- [Motion useScroll](https://motion.dev/docs/react-use-scroll), [useTransform](https://motion.dev/docs/react-use-transform): existing React motion values and scroll offsets.
+- [CSS preserve-3d](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-style): depth and perspective.
+
+Selected original storefront exploded-view rather than a human face, remote video, downloaded commercial model or copied agency page. Existing V2 uses Motion, Lenis and CSS; reuse Motion and local existing store preview artwork. New scene uses CSS 3D perspective, not real WebGL geometry or photorealistic video. No new dependency, CDN, tracking or paid assets. Keep Next.js static export and RTL. Existing Motion license is MIT; do not assume third-party reference assets reusable.
+
+## Behavior
+- Desktop (min 1000px, min 640px height, fine pointer, motion allowed): sticky scene over 300svh; normalized 0–1 scroll progress drives reversible transforms.
+- 0–24%: angled storefront display rotates toward viewer.
+- 24–50%: product catalog and control preview spread out from behind display.
+- 50–74%: assembled visual story, then camera push-in.
+- 74–100%: display grows and accent wash transitions into Ready/Studio/Custom band.
+- Main CTA and design selection remain available. Existing four conceptual store previews, catalog, gallery, service routes and request flow retained. Management/chart art is illustrative, not live ERPNext data.
+- Narrow/touch/short viewport, reduced motion or pause: static scene and normal page flow; no long pinned region. No WebGL required. No forced scroll snapping.
+- Source: frontend/components/v3-hero.jsx, frontend/lib/cinematic.mjs, frontend/app/v3.css. Existing V2 torus no longer mounted in homepage; old component retained for reference. Public hero only, no tenant/provisioner changes.
+
+## Acceptance
+- Unit: exact keyframes, clamping, determinism and reverse sequence, chapter mapping.
+- Playwright: desktop forward/reverse chapter, actual transform and sticky top, accent wash, pause; mobile/reduced-motion fallback, selection and no horizontal overflow. Existing V2 and public route regressions retained.
+- Source inventory refreshed. Run context.py --check, npm ci, npm test, npm run build, npm run test:e2e.
+- Actual visual quality and frame rate on user hardware not verified until local preview. CI runs cannot substitute for creative review. No claims of 60fps/Lighthouse score.
+- Branch development/a3-v3-cinematic is based on six-phase integration at 59a2870; no main merge/deploy. Do not mix with live merchant worktree.
+
+## Local preview
+From existing integration worktree:
+```bash
+git fetch origin
+git worktree add ../shopono-cinematic origin/development/a3-v3-cinematic
+cd ../shopono-cinematic
+python3 document/tools/context.py --check
+cd frontend
+npm ci
+npm test
+npx next dev --hostname 127.0.0.1 --port 3005
+```
+Open http://127.0.0.1:3005/ and scroll down/up. Port 3005 avoids collision with V2's 3004. Test desktop at 1440x900 and mobile at 393px, pause and reduced-motion. No backend migration needed.
+
+## Authorized consolidation — 2026-12-04
+User explicitly requested merging all branches into main. Consolidation candidate uses V3 e9ba1972f536bb86c06321e50e5e7517b788647c, which already contains the full ancestry of all nine development/docs branches and previous main 23691fe. The historical connector write-test branch 9d865da has zero net changed files (temporary file created, modified and removed); its ancestry is included without adding test artifacts. Existing source tree retained, only documentation updated. This consolidation is not a production release: V3 browser/CI acceptance, worker live creation for queued job 640rgref4d, authenticated isolation, and all outstanding six-phase gates remain open. No manual deployment, migrations, volume changes or branch deletion authorized. Git-connected deployment settings could not be verified (Vercel team access denied). Local full checkout/context.py execution blocked by DNS in the assistant environment; verify actual source fingerprint set against Git tree and run context.py locally/CI. Prior tests are historical evidence, not proof of this revision. The authoritative branch is main once the consolidation commit is merged.

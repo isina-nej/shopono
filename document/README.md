@@ -48,3 +48,27 @@ The check compares reviewed Git blob fingerprints against tracked source files a
 ## Truth hierarchy
 
 Source and tests describe actual behavior. Runtime claims need execution evidence. Decisions explain rationale; proposals are not implementation. Status labels: **observed**, **verified runtime**, **proposed**, **unknown**. These docs are a starting map, not authority to skip relevant source inspection.
+
+## Product-specific routes
+- [Shop engine assessment](shop-engine-evaluation.md): evidence, security blockers and acceptance matrix.
+- [Theme engine](theme-engine.md): product requirements and proposed design.
+- [Control plane](control-plane.md): super-admin, data boundaries and authorization design.
+- [Isolated lab runbook](../infrastructure/labs/shop/README.md): experimental one-Site test environment.
+
+## Native platform MVP
+Read [control-plane](control-plane.md) for implemented scope, local install and operator commands. App source: ../infrastructure/apps/commerce_platform/; platform launch: infrastructure/scripts/platform-dev.py. Do not confuse the isolated experimental Shop lab with the separate platform Site or shared merchant baseline.
+
+## A1/B1 execution
+[A1 stabilization and B1 local acceptance](a1-b1.md) is the current handoff and pass/fail matrix. Use the existing worktree paths, not the parent directory which is not a Git repository.
+
+## Six-phase integration first increment (2026-12-04)
+See [execution and acceptance](six-phase-execution.md) and [30-task checklist](six-phase-gates.json). A1 local evidence preserved, A3 V2 frontend source integrated, guarded host worker, draft theme/plan registry, merchant identity reservation, tenant security probes and Iran money utilities added. No complete SaaS, production, subscriptions, owner account handoff or payment claims. New source/runtime acceptance remains pending.
+
+## TODO refresh — 2026-12-04
+Integration commit 3b965d2: backend CI 47235758553 and A3 frontend CI 47235758545 both completed successfully. Backend validator step includes document/tools/context.py --check; frontend workflow succeeded. This does not establish new local runtime behavior. The [TODO](TODO.md) and [machine-readable checklist](six-phase-gates.json) now record 1 source-scoped verified integration, 1 CI-passed implementation awaiting runtime, 12 partial and 16 pending tasks, with next actions. Main remains unchanged; no deployment or migration authorized.
+
+## A3 V3 cinematic hero (separate branch, 2026-12-04)
+See [V3 cinematic design and acceptance](frontend/v3-cinematic.md). Original scroll-driven storefront exploded view, using existing Motion + CSS perspective with no new dependencies. Preserves A1/A3 routes and backend; static fallback for mobile/reduced motion/pause. Source implemented, new CI and local browser/visual review pending. This is a separate creative branch; six-phase integration and main are unchanged.
+
+## Authorized consolidation — 2026-12-04
+User explicitly requested merging all branches into main. Consolidation candidate uses V3 e9ba1972f536bb86c06321e50e5e7517b788647c, which already contains the full ancestry of all nine development/docs branches and previous main 23691fe. The historical connector write-test branch 9d865da has zero net changed files (temporary file created, modified and removed); its ancestry is included without adding test artifacts. Existing source tree retained, only documentation updated. This consolidation is not a production release: V3 browser/CI acceptance, worker live creation for queued job 640rgref4d, authenticated isolation, and all outstanding six-phase gates remain open. No manual deployment, migrations, volume changes or branch deletion authorized. Git-connected deployment settings could not be verified (Vercel team access denied). Local full checkout/context.py execution blocked by DNS in the assistant environment; verify actual source fingerprint set against Git tree and run context.py locally/CI. Prior tests are historical evidence, not proof of this revision. The authoritative branch is main once the consolidation commit is merged.
