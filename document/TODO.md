@@ -12,14 +12,15 @@ Canonical machine-readable checklist: [six-phase-gates.json](six-phase-gates.jso
 - [x] Storefront smoke and bidirectional SELECT/zero-row INSERT/UPDATE/DELETE denial passed on both existing synthetic stores.
 - [ ] Prepare two distinct non-admin merchant accounts and run authenticated session replay and remaining file/cache/role probes.
 - [x] Corrected read-only worker queue inspection: explicit [] at 0e4092a.
-- [ ] Run targeted worker regression suite and approve a dedicated synthetic job before worker --apply.
+- [x] Targeted Worker regression suite: 9/9 passed; dedicated synthetic Job 640rgref4d verified as sole queued request.
+- [ ] One-shot worker --apply for the verified test job; verify result, queue and Site.
 - [ ] Review recovery/fencing, account delivery, real suspension and theme security before public onboarding.
 
 ## Phase 1 — SaaS core
 
 | ID | Task | State | Next action |
 |---|---|---|---|
-| P1-1 | Worker and automatic provisioning | Read-only queue passed; live provisioning and regression tests pending | Run four new regression tests (worker test module) and context check. Then create one dedicated synthetic request, inspect queue and approve one-shot worker --apply only if it is the sole queued job. Verify job, Site, distinct DB/user and empty queue afterward. |
+| P1-1 | Worker and automatic provisioning | 9 tests and read-only queue passed; live provisioning pending | Run one-shot worker --apply only after a fresh queue check confirms the sole expected Job 640rgref4d and no concurrent operator/worker. Verify Succeeded attempt 1, queue empty, Site and distinct DB/user; never repeat request or start --watch yet. |
 | P1-2 | Retry timeout reconciliation and recovery | Partial | Implement worker lease/fencing, explicit reconciliation and crash/timeout tests before automatic mutation retries. |
 | P1-3 | Merchant ownership and account delivery | Partial | Create least-privilege merchant account, secure invitation and role/access tests; retain audited identity reservation. |
 | P1-4 | Real suspend and reactivate | Pending | Implement real routing/access gate; test suspend/reactivate without destroying data. |
@@ -90,3 +91,6 @@ User report at e728812: context.py --check passed (110 source files, 11 routes, 
 
 ## Worker read-only acceptance — 2026-12-04
 User local rerun at 0e4092a passed context.py --check (110 source files, 11 routes, 28 pack entries) and returned [] from the corrected worker. This verifies preflight, local platform query and explicit empty-queue handling. No queued jobs at probe time; no --apply/--watch or provisioning, no database mutation. Earlier JSONDecodeError no longer reproduced. New worker regression suite not yet reported as run; prior 68 tests remain historical. Next: targeted worker regression tests, then a dedicated synthetic queued request, inspect and approve one-shot --apply only with the intended sole job in queue. Do not start --watch yet. Preserve previous Sites and volumes. No main changes or platform migration.
+
+## Worker regression and nonempty queue acceptance — 2026-12-04
+User report at 765f46c: context.py --check passed (110 files, 11 routes, 28 pack entries), all nine targeted worker tests passed including four regressions added by the queue fix. Existing local platform accepted synthetic request worker-test-01.localhost / job 640rgref4d. Subsequent read-only worker query returned exactly that single Queued job at attempt 0. No --apply yet; no third Site creation proof. Next step: one-shot --apply after reconfirming the same sole queued job and ensuring no concurrent operator or worker, followed by queue inspection and job status check. Existing worker selects the first queued job (not a job-specific apply argument); do not change queue concurrently or start --watch. Never share private worker credentials, and do not retry an ambiguous attempt or create a duplicate request. Prior CI applies to earlier source; latest local targeted tests passed. No source changes, deployment or main merge.

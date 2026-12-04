@@ -8,8 +8,8 @@
       "phase": "core",
       "task": "Worker and automatic provisioning",
       "state": "implemented-unverified",
-      "evidence": "Read-only worker queue access and explicit empty result verified by user at 0e4092a. Prior worker mocks passed at 3b965d2; four new regression tests not yet confirmed. Live worker provisioning, nonempty queue and duplicate prevention in runtime still pending.",
-      "next_action": "Run four new regression tests (worker test module) and context check. Then create one dedicated synthetic request, inspect queue and approve one-shot worker --apply only if it is the sole queued job. Verify job, Site, distinct DB/user and empty queue afterward.",
+      "evidence": "All 9 targeted worker tests (including 4 new regressions) passed locally at 765f46c. Empty queue and sole nonempty synthetic request verified by user. Job 640rgref4d for worker-test-01.localhost queued, attempt 0. No live worker creation yet.",
+      "next_action": "Run one-shot worker --apply only after a fresh queue check confirms the sole expected Job 640rgref4d and no concurrent operator/worker. Verify Succeeded attempt 1, queue empty, Site and distinct DB/user; never repeat request or start --watch yet.",
       "priority": "P0"
     },
     {
@@ -314,6 +314,20 @@
     "bidirectional_zero_row_insert_update_delete_denial": "passed",
     "authenticated_session_isolation": "skipped; requires distinct existing non-admin merchant accounts",
     "worker_live_provisioning": "not tested",
-    "worker_readonly_queue": "Passed at 0e4092a: context.py --check 110 source files, 11 routes, 28 pack entries; worker returned explicit [] after preflight and validated local Frappe query. No queued jobs at time of probe. No --apply, --watch or Site mutation."
+    "worker_readonly_queue": "Passed at 0e4092a: context.py --check 110 source files, 11 routes, 28 pack entries; worker returned explicit [] after preflight and validated local Frappe query. No queued jobs at time of probe. No --apply, --watch or Site mutation.",
+    "worker_regression": {
+      "commit": "765f46c65e1a877e0a50759d24dfc9cf17c2ea9d",
+      "passed": 9,
+      "failed": 0,
+      "includes_new_regressions": 4
+    },
+    "worker_nonempty_queue": {
+      "commit": "765f46c65e1a877e0a50759d24dfc9cf17c2ea9d",
+      "job": "640rgref4d",
+      "tenant": "worker-test-01.localhost",
+      "status": "Queued",
+      "attempt": 0,
+      "observed_jobs": 1
+    }
   }
 }
