@@ -60,3 +60,6 @@ Read [control-plane](control-plane.md) for implemented scope, local install and 
 
 ## A1/B1 execution
 [A1 stabilization and B1 local acceptance](a1-b1.md) is the current handoff and pass/fail matrix. Use the existing worktree paths, not the parent directory which is not a Git repository.
+
+## Six-phase integration first increment (2026-12-04)
+See [execution and acceptance](six-phase-execution.md) and [30-task checklist](six-phase-gates.json). A1 local evidence preserved, A3 V2 frontend source integrated, guarded host worker, draft theme/plan registry, merchant identity reservation, tenant security probes and Iran money utilities added. No complete SaaS, production, subscriptions, owner account handoff or payment claims. New source/runtime acceptance remains pending.

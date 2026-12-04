@@ -31,3 +31,6 @@ Status: implemented first MVP, runtime unverified. Separate Frappe-only platform
 
 ## ADR-009 — staged acceptance before automation
 Use one safe local B1 script for read-only inspection, opt-in native tests on a fresh isolated DB, and explicit two-store provisioning against a pre-existing, verified Webshop baseline. No mutation of live Shop lab; no test runner on existing control-plane DB. No secrets in report. Native tests and live DB grant checks are gates, not assumed successful. Do not begin unattended privileged provisioning until lifecycle and crash recovery boundaries are reviewed.
+
+## Six-phase integration first increment (2026-12-04)
+See [execution and acceptance](six-phase-execution.md) and [30-task checklist](six-phase-gates.json). A1 local evidence preserved, A3 V2 frontend source integrated, guarded host worker, draft theme/plan registry, merchant identity reservation, tenant security probes and Iran money utilities added. No complete SaaS, production, subscriptions, owner account handoff or payment claims. New source/runtime acceptance remains pending.

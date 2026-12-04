@@ -2,11 +2,17 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-01",
-  "reviewed_source_commit": "a6d61d3aadb548fe230832bc9274adcc08ebd24e",
-  "stage": "a1-two-merchants-and-bidirectional-db-read-denial-user-verified-full-security-pending",
+  "reviewed_source_commit": "00af3264ec1a5b337ca7bd795a0010e46ddb9128",
+  "stage": "six-phase-integration-first-increment-runtime-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
+    {
+      "path": ".github/workflows/a3-frontend.yml",
+      "blob_sha": "43eafea112652a045c59b34dd65a9299287d34a8",
+      "role": "frontend verification",
+      "state": "observed"
+    },
     {
       "path": ".github/workflows/phase-zero.yml",
       "blob_sha": "a8a692832370083886468e745fff9943f8581382",
@@ -15,14 +21,218 @@
     },
     {
       "path": ".gitignore",
-      "blob_sha": "d4f90e820dcb7053b024c71774d15e45307afcc6",
+      "blob_sha": "779b2901cb969cb54fb31bb6ef7fcbf3ed4af96a",
       "role": "excludes local credentials, backups and generated files",
       "state": "observed"
     },
     {
-      "path": "README.md",
-      "blob_sha": "58d712921a228691de52c6e0321ec36404d5a23a",
-      "role": "project entrypoint",
+      "path": "frontend/app/about/page.jsx",
+      "blob_sha": "2480d95da1dfad0e8f2973d30b2ef685fbcc5291",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/compare/page.jsx",
+      "blob_sha": "4229ebe66b4e86b73be9547a5c07e51b46552358",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/contact/page.jsx",
+      "blob_sha": "c9bc2902cbe065c1f0fc8697c3d9f6bf1a78103e",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/custom/page.jsx",
+      "blob_sha": "a00c230803c0f9e9a8e691fd9aa1f23ed1ac56ad",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/demo/[slug]/page.jsx",
+      "blob_sha": "ace19c2deb9b2676800f87ca1aaf6d843109320d",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/globals.css",
+      "blob_sha": "3ea7d4cd7c3f0a2b53de644aaaa342df1a0818d3",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/layout.jsx",
+      "blob_sha": "744ab6acf4bb09f658a9562daaa6e28023e3b72d",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/not-found.jsx",
+      "blob_sha": "3f9adabbd7b5808bae01e696302250e0546507ec",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/page.jsx",
+      "blob_sha": "4913c470d62f409fdd87f95e8c093e47693c8a0c",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/request/page.jsx",
+      "blob_sha": "e7cfe754420e1f08505e0270675a9252a6dd7940",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/services/page.jsx",
+      "blob_sha": "ab89e590c9f4c1ef78c9d75e30b8457d359a5bb4",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/stores/[slug]/page.jsx",
+      "blob_sha": "4a9f92046d12bc51e96d9659492dd1660ff97f0c",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/stores/page.jsx",
+      "blob_sha": "65340b556af27cdd13ab80af7e730c230248c1fd",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/app/studio/page.jsx",
+      "blob_sha": "4a2e11a923684d6755b6391f5193418ac9050897",
+      "role": "public Next.js route or visual tokens",
+      "state": "observed"
+    },
+    {
+      "role": "V2 UI, dependency lock or acceptance test",
+      "state": "observed",
+      "path": "frontend/app/v2.css",
+      "blob_sha": "ba069b113de61b89ed3603ff78b09d25df70080e"
+    },
+    {
+      "path": "frontend/components/catalog.jsx",
+      "blob_sha": "3129b1bf78d8e85ec84dc19c705b175253a0ec50",
+      "role": "reusable public UI",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/components/demo.jsx",
+      "blob_sha": "6bfbde82c09c4b05e4f77bed9d7098b99a43d95f",
+      "role": "reusable public UI",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/components/finder.jsx",
+      "blob_sha": "0d026bf0c13f3f882c6f8158611e5b3db742a146",
+      "role": "reusable public UI",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/components/site.jsx",
+      "blob_sha": "c4a108ae3b6a9d133a398ff60d0011df2da27a5d",
+      "role": "reusable public UI",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/components/store-preview.jsx",
+      "blob_sha": "3cf271c11b6c84dec56d5d3526a26233c3411cec",
+      "role": "reusable public UI",
+      "state": "observed"
+    },
+    {
+      "role": "V2 UI, dependency lock or acceptance test",
+      "state": "observed",
+      "path": "frontend/components/v2-home.jsx",
+      "blob_sha": "28ad958345410eb6aae9af62d185d0c70eac679a"
+    },
+    {
+      "role": "V2 UI, dependency lock or acceptance test",
+      "state": "observed",
+      "path": "frontend/components/v2-motion.jsx",
+      "blob_sha": "42c5eab6195fc84f05fbc72173f48064a41eda9c"
+    },
+    {
+      "role": "V2 UI, dependency lock or acceptance test",
+      "state": "observed",
+      "path": "frontend/components/v2-scene.jsx",
+      "blob_sha": "3175462c832d947e137354ab5e37121bae04c970"
+    },
+    {
+      "role": "V2 UI, dependency lock or acceptance test",
+      "state": "observed",
+      "path": "frontend/components/v2-service-page.jsx",
+      "blob_sha": "6759d6022148790c98985ee411f01afb1d35f878"
+    },
+    {
+      "path": "frontend/e2e/public.spec.mjs",
+      "blob_sha": "e5a0db199507c1e7f1abd3d1cf736826cc7d66c6",
+      "role": "frontend verification",
+      "state": "observed"
+    },
+    {
+      "role": "V2 UI, dependency lock or acceptance test",
+      "state": "observed",
+      "path": "frontend/e2e/v2.spec.mjs",
+      "blob_sha": "9a497903e6e9b7b01b4201536b329eb3b9b604e4"
+    },
+    {
+      "path": "frontend/lib/catalog.mjs",
+      "blob_sha": "9f2f6c0313d92587b7a92eb59e2327ca2d864ae2",
+      "role": "independent frontend runtime/config/catalog",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/next.config.mjs",
+      "blob_sha": "4caa42f5cedf5cd2c3793dce28246c74a232ded6",
+      "role": "independent frontend runtime/config/catalog",
+      "state": "observed"
+    },
+    {
+      "role": "V2 UI, dependency lock or acceptance test",
+      "state": "observed",
+      "path": "frontend/package-lock.json",
+      "blob_sha": "2fd808a656214775dce2270b600fdd920a37a4d0"
+    },
+    {
+      "path": "frontend/package.json",
+      "blob_sha": "b5a803b676f623f3d52c09c81227087cddffa1a5",
+      "role": "independent frontend runtime/config/catalog",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/playwright.config.mjs",
+      "blob_sha": "525f80ed922746fc72ad751dafec14d72aebe737",
+      "role": "independent frontend runtime/config/catalog",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/public/robots.txt",
+      "blob_sha": "1f53798bb4fe33c86020be7f10c44f29486fd190",
+      "role": "independent frontend runtime/config/catalog",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/README.md",
+      "blob_sha": "0a64805dfc608ff98e6ee2ec3d7781dc4c69b395",
+      "role": "independent frontend runtime/config/catalog",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/scripts/serve.mjs",
+      "blob_sha": "17b1e36efa32ddcaf7377c89641462beb61ad788",
+      "role": "independent frontend runtime/config/catalog",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/tests/catalog.test.mjs",
+      "blob_sha": "e154d90c3a98dace2bab75dfc7752003ec378808",
+      "role": "frontend verification",
       "state": "observed"
     },
     {
@@ -32,34 +242,34 @@
       "state": "observed"
     },
     {
-      "path": "infrastructure/README.md",
-      "blob_sha": "e8139e7301cfdb3ef5276f783482a7bf0ce1d2e1",
-      "role": "clean bootstrap and migration warnings",
-      "state": "observed"
-    },
-    {
       "path": "infrastructure/apps.json",
       "blob_sha": "758139f7de2f78e4c4ec3e7e9129d01dd4c082f8",
       "role": "canonical upstream applications manifest",
       "state": "observed"
     },
     {
+      "path": "infrastructure/apps/commerce_iran/commerce_iran/__init__.py",
+      "role": "Iran localization foundation",
+      "state": "implemented-unverified",
+      "blob_sha": "3dc1f76bc69e3f559bee6253b24fc93acee9e1f9"
+    },
+    {
+      "path": "infrastructure/apps/commerce_iran/commerce_iran/money.py",
+      "role": "Iran localization foundation",
+      "state": "implemented-unverified",
+      "blob_sha": "c0a0e257e168cd5013d24000c1b1ee53e988720e"
+    },
+    {
+      "path": "infrastructure/apps/commerce_iran/pyproject.toml",
+      "role": "Iran localization foundation",
+      "state": "implemented-unverified",
+      "blob_sha": "4c816bcae4e7456ea915db2d955596f036e601e2"
+    },
+    {
       "path": "infrastructure/apps/commerce_iran/README.md",
-      "blob_sha": "d608a74bfa7f37b2c2f5431f7614ead4ef323080",
+      "blob_sha": "deaaa74f871a010c1f9a350277beeede8241673c",
       "role": "planned localization app; placeholder",
       "state": "placeholder"
-    },
-    {
-      "path": "infrastructure/apps/commerce_platform/Dockerfile",
-      "blob_sha": "c4efdaa95c85add8c22e337c51e174865be65d55",
-      "role": "native control-plane application source or fixture",
-      "state": "observed"
-    },
-    {
-      "path": "infrastructure/apps/commerce_platform/README.md",
-      "blob_sha": "c7db07079ae0e14c58f8c9827d6edd6d8d3bb067",
-      "role": "native app entrypoint",
-      "state": "observed"
     },
     {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/__init__.py",
@@ -69,7 +279,7 @@
     },
     {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/api.py",
-      "blob_sha": "0fd8121964a613ae03c5186c96d73d8bac0140ca",
+      "blob_sha": "1771568dd209ec190689e81e0962061700d3a869",
       "role": "native control-plane application source or fixture",
       "state": "observed"
     },
@@ -134,6 +344,24 @@
       "state": "observed"
     },
     {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_plan/__init__.py",
+      "role": "six-phase implementation",
+      "state": "implemented-unverified",
+      "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_plan/shopono_plan.json",
+      "role": "six-phase implementation",
+      "state": "implemented-unverified",
+      "blob_sha": "53e0fa5ec2aac443546b14805ee5869458e9649b"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_plan/shopono_plan.py",
+      "role": "six-phase implementation",
+      "state": "implemented-unverified",
+      "blob_sha": "aa7c5a0bba64665681b3ef26b1296bc3eefa454d"
+    },
+    {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_provisioning_job/__init__.py",
       "blob_sha": "48ca5d5d7c15d35b84c2f38eb1c25656e8c275e2",
       "role": "native control-plane application source or fixture",
@@ -159,7 +387,7 @@
     },
     {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_tenant/shopono_tenant.json",
-      "blob_sha": "6717cc355ff4ded5fe73007530d57dcf2d5f4dc7",
+      "blob_sha": "acd4380c3489523432f5008c7ed741d3b97c970a",
       "role": "native control-plane application source or fixture",
       "state": "observed"
     },
@@ -171,9 +399,27 @@
     },
     {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_tenant/test_shopono_tenant.py",
-      "blob_sha": "4040efe62e7559319903717fc908b3470dff87f6",
+      "blob_sha": "609f80be4f810806d8393e056b3b39a128bfa3e6",
       "role": "native control-plane application source or fixture",
       "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_theme_package/__init__.py",
+      "role": "six-phase implementation",
+      "state": "implemented-unverified",
+      "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_theme_package/shopono_theme_package.json",
+      "role": "six-phase implementation",
+      "state": "implemented-unverified",
+      "blob_sha": "6755a1a6cd4df9bcebce908a91d3b37dc7f4790c"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_theme_package/shopono_theme_package.py",
+      "role": "six-phase implementation",
+      "state": "implemented-unverified",
+      "blob_sha": "bdf9a10b45e096c866204b87a537ea9f1edfd89f"
     },
     {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/page/__init__.py",
@@ -189,7 +435,7 @@
     },
     {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/page/shopono_platform/shopono_platform.js",
-      "blob_sha": "97ce31d2ce715561167e6bd6ab22a8eb74dc22db",
+      "blob_sha": "1f0fcc91235d6d2d58d3c37011edb43efd830714",
       "role": "native control-plane application source or fixture",
       "state": "observed"
     },
@@ -201,7 +447,7 @@
     },
     {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/policy.py",
-      "blob_sha": "b4892c9d86eeb992fba8b9f62cc82a8fcc464bd4",
+      "blob_sha": "9108fdfbac7ec305191a5f6990eaa2cc54c64b37",
       "role": "native control-plane application source or fixture",
       "state": "observed"
     },
@@ -213,7 +459,13 @@
     },
     {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/service.py",
-      "blob_sha": "c5977870317bd093fb551dc6957e155031dc7cce",
+      "blob_sha": "ff0393a80a652d115b94d03f29249df5e632f168",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/Dockerfile",
+      "blob_sha": "c4efdaa95c85add8c22e337c51e174865be65d55",
       "role": "native control-plane application source or fixture",
       "state": "observed"
     },
@@ -221,6 +473,12 @@
       "path": "infrastructure/apps/commerce_platform/pyproject.toml",
       "blob_sha": "2b97a8f5c63c6953afc83076b59337ed8d5e5caf",
       "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/README.md",
+      "blob_sha": "c7db07079ae0e14c58f8c9827d6edd6d8d3bb067",
+      "role": "native app entrypoint",
       "state": "observed"
     },
     {
@@ -251,6 +509,12 @@
       "path": "infrastructure/nginx.conf",
       "blob_sha": "68337ea706bfb53710ff033b6391174860364c1e",
       "role": "local site routing, static assets and sanitized proxy headers",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/README.md",
+      "blob_sha": "e8139e7301cfdb3ef5276f783482a7bf0ce1d2e1",
+      "role": "clean bootstrap and migration warnings",
       "state": "observed"
     },
     {
@@ -303,9 +567,15 @@
     },
     {
       "path": "infrastructure/scripts/platform-dev.py",
-      "blob_sha": "aca8363a2876d197a0187dec4e3454b538b16fd0",
+      "blob_sha": "146791fecec1da634cb477e86d87825a89106e30",
       "role": "isolated platform launcher and host provisioning bridge",
       "state": "observed"
+    },
+    {
+      "path": "infrastructure/scripts/provision-worker.py",
+      "role": "six-phase implementation",
+      "state": "implemented-unverified",
+      "blob_sha": "b7c65c3ff6c5b1c31e8da598439a718ab2861560"
     },
     {
       "path": "infrastructure/scripts/provision.py",
@@ -326,10 +596,34 @@
       "state": "observed"
     },
     {
+      "path": "infrastructure/scripts/tenant-security.py",
+      "role": "six-phase implementation",
+      "state": "implemented-unverified",
+      "blob_sha": "a71a897526658ae2a749f2b1d567735c49d7b7ec"
+    },
+    {
       "path": "infrastructure/tests/test_a1_acceptance.py",
       "blob_sha": "3bbbdd71252b9c265ded3cb7d2a22e801b660b0b",
       "role": "A1 acceptance offline tests",
       "state": "observed"
+    },
+    {
+      "path": "infrastructure/tests/test_catalog_policy.py",
+      "role": "automated checks",
+      "state": "implemented-unverified",
+      "blob_sha": "655b4739ed6b3b480dce2f305c15c324b46ec395"
+    },
+    {
+      "path": "infrastructure/tests/test_draft_plan.py",
+      "role": "automated checks",
+      "state": "implemented-unverified",
+      "blob_sha": "6fb9bb2d1916dc7bdd1d2ebacf056e8b285adbac"
+    },
+    {
+      "path": "infrastructure/tests/test_iran_money.py",
+      "role": "automated checks",
+      "state": "implemented-unverified",
+      "blob_sha": "cce277b87666ef814ec6d75f3983b9e594a671ed"
     },
     {
       "path": "infrastructure/tests/test_nginx_edge.py",
@@ -350,9 +644,27 @@
       "state": "observed"
     },
     {
+      "path": "infrastructure/tests/test_provision_worker.py",
+      "role": "automated checks",
+      "state": "implemented-unverified",
+      "blob_sha": "43eaa19ee55ab067476a1d7879410931d6332e69"
+    },
+    {
       "path": "infrastructure/tests/test_shop_lab.py",
       "blob_sha": "21353289e5183929479beb363fd45bf9cf94aaca",
       "role": "offline lab isolation and failure tests",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/tests/test_tenant_security.py",
+      "role": "automated checks",
+      "state": "implemented-unverified",
+      "blob_sha": "9212e7457524351b9a56a3665e5abb0e0be61af9"
+    },
+    {
+      "path": "README.md",
+      "blob_sha": "58d712921a228691de52c6e0321ec36404d5a23a",
+      "role": "project entrypoint",
       "state": "observed"
     }
   ],
@@ -443,6 +755,35 @@
       "document/status.md",
       "infrastructure/scripts/a1-acceptance.py",
       "infrastructure/tests/test_a1_acceptance.py"
+    ],
+    "frontend": [
+      "document/frontend/research.md",
+      "document/frontend/product-requirements.md",
+      "document/frontend/architecture.md",
+      "document/frontend/design-system.md",
+      "document/frontend/sitemap.md",
+      "document/frontend/roadmap.md",
+      "frontend/README.md",
+      "frontend/package.json",
+      "frontend/app/page.jsx",
+      "frontend/app/globals.css",
+      "frontend/lib/catalog.mjs",
+      "frontend/tests/catalog.test.mjs",
+      "frontend/e2e/public.spec.mjs",
+      "document/frontend/v2-design.md",
+      "frontend/components/v2-home.jsx",
+      "frontend/components/v2-scene.jsx",
+      "frontend/components/v2-motion.jsx",
+      "frontend/app/v2.css",
+      "frontend/e2e/v2.spec.mjs"
+    ],
+    "execution": [
+      "document/six-phase-execution.md",
+      "document/six-phase-gates.json",
+      "document/a1-b1.md",
+      "infrastructure/scripts/provision-worker.py",
+      "infrastructure/scripts/tenant-security.py",
+      "infrastructure/apps/commerce_platform/commerce_platform/api.py"
     ]
   },
   "context_pack": [
@@ -465,7 +806,14 @@
     "document/shop-engine-evaluation.md",
     "document/theme-engine.md",
     "document/control-plane.md",
-    "document/a1-b1.md"
+    "document/a1-b1.md",
+    "document/frontend/product-requirements.md",
+    "document/frontend/architecture.md",
+    "document/frontend/sitemap.md",
+    "document/frontend/roadmap.md",
+    "document/frontend/v2-design.md",
+    "document/six-phase-execution.md",
+    "document/six-phase-gates.json"
   ],
   "planned_modules": [
     {

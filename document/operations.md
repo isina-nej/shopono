@@ -37,3 +37,6 @@ Use [control-plane runbook](control-plane.md); dedicated project shopono-platfor
 
 ## A1 local handoff
 Use [A1/B1](a1-b1.md) to verify existing dev stacks, or create a dedicated scratch platform test project. The scratch project uses a different image, Compose name and volumes; success stops it without volume deletion. Failed attempts retain data for diagnosis; never blindly remove volumes or retry ambiguous requests.
+
+## Six-phase integration first increment (2026-12-04)
+See [execution and acceptance](six-phase-execution.md) and [30-task checklist](six-phase-gates.json). A1 local evidence preserved, A3 V2 frontend source integrated, guarded host worker, draft theme/plan registry, merchant identity reservation, tenant security probes and Iran money utilities added. No complete SaaS, production, subscriptions, owner account handoff or payment claims. New source/runtime acceptance remains pending.

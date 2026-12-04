@@ -1,0 +1,38 @@
+# Six-phase execution — coordinated workstreams (2026-12-04)
+
+This is the first implementation increment, not a declaration that all six phases are complete. One coding session performs separate architecture, core, commerce/theme, merchant, commercial frontend, localization and QA workstreams; no independent autonomous agents were launched. Use [six-phase-gates.json](six-phase-gates.json) as the exact 30-task checklist. Existing A1 runtime evidence remains valid for the prior commit only.
+
+## Integration and safety
+- Base A1 ee6f475, merge parent A3 V2 220b140. Curated integration retains A1 operational evidence and adds frontend sources, lockfile, tests and frontend docs. Main and existing branches are not modified.
+- New branch development/six-phase-integration. No deployment, no secret injection, no public API expansion for provisioning, no Docker socket in web containers.
+- Workstreams use the native Frappe APIs and DocTypes, avoid recreating ERPNext commerce, and use only free/open-source implementation dependencies. No commercial price, payment credentials, or real account data assumed.
+
+## First implementation increment
+1. Core: explicit host worker polls queued jobs through fixed local Administrator CLI, preflight checks actual Compose workdirs and scripts-disabled sites; single local lock, private credential and started/done journal outside checkout, read retries and bounded provisioner CLI timeout. Timeout leaves Running for human reconciliation: Docker may still be executing. Interrupted/failed journals block the worker, no automatic adoption or deletion. A new job creates Administrator credential only; owner invitation still pending. Never send credential files or raw logs.
+2. Theme: native Shopono Theme Package draft metadata (engine/version/checksum), owner-only creation, no uploaded code or activation. No final engine selection, draft rendering, switch retention or publish/rollback proof.
+3. Merchant: owner-only identity reservation on verified provisioned Site, locked and audited, repeat same identity idempotent, transfer refused. Does not grant login or roles. New synthetic storefront/DB-write/session acceptance script. The session test requires two distinct existing non-admin test users, not Administrator.
+4. Commercial: native Shopono Plan draft registry, explicit integer IRR price and limits, no active offers or payment/subscription entitlement. A3 V2 integrated without fake backend connection. No real signup, checkout, payment or billing.
+5. Iran: pure exact IRR/toman functions and Persian/Arabic digits, no float rounding; package not installed into merchant Sites.
+6. Release: preserve separate CI gates, integrate source inventory and update documentation; no release or production approval.
+
+## Local acceptance sequence
+Do not use the running A1 merchant or platform stack for schema mutation before fresh isolated integration tests pass. From repository root:
+```bash
+git fetch origin
+git worktree add ../shopono-six-phase origin/development/six-phase-integration
+cd ../shopono-six-phase
+bash infrastructure/scripts/check.sh
+python3 infrastructure/scripts/a1-acceptance.py --native-tests --native-retry
+```
+Existing test runner uses sibling platform/shop lab workspaces; creates new scratch DB and local image only. New native tests include draft plans, themes and identity assignment. CI is not evidence of this runtime.
+For read-only and zero-row SQL probes against the existing A1 synthetic stores:
+```bash
+python3 infrastructure/scripts/tenant-security.py --merchant-dir ../shopono-a1/infrastructure --sites a1-dbdaa50fa0-a.localhost a1-198a66018f-b.localhost
+```
+Use --sessions only after separate synthetic non-admin merchant accounts are prepared. Zero-row SQL denies cross-DB writes but does not prove all grants, cache or file authorization. Do not copy secret files.
+Worker read-only queue inspection (no Site creation):
+```bash
+python3 infrastructure/scripts/provision-worker.py --platform-dir ../shopono-platform-dev/infrastructure/.platform-dev --merchant-dir ../shopono-a1/infrastructure
+```
+Apply/watch are deliberately NOT in the acceptance sequence. Review queued jobs, approve a dedicated synthetic request and credential directory, then run explicit --apply with the same paths; --watch only after one-shot success. No auto-retry of mutating/ambiguous attempts; unfinished journals require reconciliation before restart. Credentials are plain local files with mode 0600, not a production secret manager. The provisioning CLI timeout is not a guarantee of container termination.
+Do not migrate the existing platform, enable live payment, or publish externally until approved. Local A3 V2 frontend from frontend/ uses npm ci, npm test, npm run dev; choose a different port or stop the old frontend first. Existing A1 two-tenant proof does not cover this branch's new features.

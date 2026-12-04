@@ -12,3 +12,6 @@ select -> install draft -> customize -> preview -> validate routes/data bindings
 Home, collection/listing, product, cart, checkout, account/order pages and header/footer. Responsive layout and RTL, accessibility and SEO metadata. Changing theme never deletes business data. Preview access scoped to authorized merchant; published revision remains serving during edits. Merchant edits safe structured blocks/tokens; executable data-binding functions authored by trusted app. Do not grant arbitrary Python/JS/HTML execution without security review.
 
 Upstream Shop's apply_theme directly unpublishes/publishes tracked pages, while refresh_theme can overwrite edits. Treat these as source evidence, not an atomic draft/rollback implementation. Evaluate with [engine assessment](shop-engine-evaluation.md).
+
+## Six-phase integration first increment (2026-12-04)
+See [execution and acceptance](six-phase-execution.md) and [30-task checklist](six-phase-gates.json). A1 local evidence preserved, A3 V2 frontend source integrated, guarded host worker, draft theme/plan registry, merchant identity reservation, tenant security probes and Iran money utilities added. No complete SaaS, production, subscriptions, owner account handoff or payment claims. New source/runtime acceptance remains pending.

@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-04",
+  "scope": "30 requested tasks, first increment only",
+  "gates": [
+    {
+      "id": "P1-1",
+      "phase": "core",
+      "task": "Worker and automatic provisioning",
+      "state": "implemented-unverified",
+      "evidence": "Host queue worker with explicit apply/watch, private journal and bounded provision invocation; local acceptance pending."
+    },
+    {
+      "id": "P1-2",
+      "phase": "core",
+      "task": "Retry timeout reconciliation and recovery",
+      "state": "partial",
+      "evidence": "Queue read retries and fail-closed pending journal; no automatic recovery of ambiguous provisioning; lease expiry and explicit reconciliation workflow pending."
+    },
+    {
+      "id": "P1-3",
+      "phase": "core",
+      "task": "Merchant ownership and account delivery",
+      "state": "partial",
+      "evidence": "Owner-only audited identity reservation, not merchant account creation or credential handoff."
+    },
+    {
+      "id": "P1-4",
+      "phase": "core",
+      "task": "Real suspend and reactivate",
+      "state": "pending",
+      "evidence": "No routing gate or enforcement implemented."
+    },
+    {
+      "id": "P1-5",
+      "phase": "core",
+      "task": "Tenant security",
+      "state": "partial",
+      "evidence": "Prior bidirectional SELECT denial passed; new zero-row INSERT/UPDATE/DELETE and optional session probes unrun; files/cache remain open."
+    },
+    {
+      "id": "P2-1",
+      "phase": "theme",
+      "task": "Final Shop vs Webshop choice",
+      "state": "pending",
+      "evidence": "Webshop baseline, isolated Shop experiment; decision gated on checkout, theme preservation and safe editor."
+    },
+    {
+      "id": "P2-2",
+      "phase": "theme",
+      "task": "Product and completed order",
+      "state": "pending",
+      "evidence": "No end-to-end order evidence."
+    },
+    {
+      "id": "P2-3",
+      "phase": "theme",
+      "task": "Safe merchant Builder",
+      "state": "pending",
+      "evidence": "No privilege grants; server scripts remain disabled on shared Bench."
+    },
+    {
+      "id": "P2-4",
+      "phase": "theme",
+      "task": "Preserve edits on switch",
+      "state": "partial",
+      "evidence": "Prior switch/return verified, edits not tested."
+    },
+    {
+      "id": "P2-5",
+      "phase": "theme",
+      "task": "Draft preview publish rollback",
+      "state": "partial",
+      "evidence": "Draft theme metadata registration only, no artifact installer or publishing."
+    },
+    {
+      "id": "P3-1",
+      "phase": "merchant",
+      "task": "Merchant dashboard",
+      "state": "pending",
+      "evidence": "Existing native Desk and experimental Shop UI not a verified simplified merchant portal."
+    },
+    {
+      "id": "P3-2",
+      "phase": "merchant",
+      "task": "Product order customer management",
+      "state": "partial",
+      "evidence": "ERPNext native capabilities installed; storefront smoke probe added, authenticated workflows pending."
+    },
+    {
+      "id": "P3-3",
+      "phase": "merchant",
+      "task": "Merchant onboarding",
+      "state": "partial",
+      "evidence": "Central owner identity only; account, roles and invitation pending."
+    },
+    {
+      "id": "P3-4",
+      "phase": "merchant",
+      "task": "Theme select and customize",
+      "state": "pending",
+      "evidence": "No merchant-safe editor implementation."
+    },
+    {
+      "id": "P3-5",
+      "phase": "merchant",
+      "task": "Brand and domain",
+      "state": "pending",
+      "evidence": "Local hostname routing only."
+    },
+    {
+      "id": "P4-1",
+      "phase": "commercial",
+      "task": "Connect A3 to backend",
+      "state": "partial",
+      "evidence": "A3 V2 source integrated alongside A1; no API/auth integration."
+    },
+    {
+      "id": "P4-2",
+      "phase": "commercial",
+      "task": "Customer signup and account",
+      "state": "pending",
+      "evidence": "No public signup."
+    },
+    {
+      "id": "P4-3",
+      "phase": "commercial",
+      "task": "Plans and subscriptions",
+      "state": "partial",
+      "evidence": "Native draft plan registry; no entitlements, subscriptions, activation or renewals."
+    },
+    {
+      "id": "P4-4",
+      "phase": "commercial",
+      "task": "Payment and invoice",
+      "state": "pending",
+      "evidence": "No verified provider or invoice integration."
+    },
+    {
+      "id": "P4-5",
+      "phase": "commercial",
+      "task": "Purchase and automatic provisioning",
+      "state": "pending",
+      "evidence": "No public checkout or verified payment-to-job flow."
+    },
+    {
+      "id": "P5-1",
+      "phase": "iran",
+      "task": "commerce_iran implementation",
+      "state": "partial",
+      "evidence": "Pure Python package foundation and tests, not installed into Sites."
+    },
+    {
+      "id": "P5-2",
+      "phase": "iran",
+      "task": "Jalali toman and Persian",
+      "state": "partial",
+      "evidence": "Exact integer IRR/toman conversion only."
+    },
+    {
+      "id": "P5-3",
+      "phase": "iran",
+      "task": "Iran payment gateway",
+      "state": "pending",
+      "evidence": "No provider adapter or credentials."
+    },
+    {
+      "id": "P5-4",
+      "phase": "iran",
+      "task": "SMS and shipping",
+      "state": "pending",
+      "evidence": "No adapters."
+    },
+    {
+      "id": "P5-5",
+      "phase": "iran",
+      "task": "Persian storefront templates",
+      "state": "pending",
+      "evidence": "Marketing frontend RTL only."
+    },
+    {
+      "id": "P6-1",
+      "phase": "release",
+      "task": "Integrate development branches",
+      "state": "implemented-unverified",
+      "evidence": "Curated merge of A1 and A3 V2, no main modifications."
+    },
+    {
+      "id": "P6-2",
+      "phase": "release",
+      "task": "Canonical production build",
+      "state": "pending",
+      "evidence": "Existing derivative development build only."
+    },
+    {
+      "id": "P6-3",
+      "phase": "release",
+      "task": "Domain and TLS",
+      "state": "pending",
+      "evidence": "No public ingress."
+    },
+    {
+      "id": "P6-4",
+      "phase": "release",
+      "task": "Backup and restore",
+      "state": "partial",
+      "evidence": "Existing manual backup wrapper; restore drill pending."
+    },
+    {
+      "id": "P6-5",
+      "phase": "release",
+      "task": "Monitoring load and security audit",
+      "state": "pending",
+      "evidence": "CI and health checks only; production audits pending."
+    }
+  ]
+}
