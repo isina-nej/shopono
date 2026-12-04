@@ -46,27 +46,68 @@ def preflight(platform,merchant):
         ensure(out=="0")
     ensure('os.environ.get("SHOPONO_REQUIRE_NEW") == "1"' in (merchant/"scripts/provision.py").read_text())
 
+# Frappe v16 bench execute suppresses falsey return values (including []).
+# Use a fixed local Python query with an explicit JSON envelope. Never interpret
+# empty stdout as an empty queue, and never fall back to another Site.
+QUEUE_QUERY = r"""
+import json
+import os
+import frappe
+os.chdir("/home/frappe/frappe-bench/sites")
+frappe.init("platform-dev.localhost")
+try:
+    frappe.connect()
+    from commerce_platform.security import require_local
+    require_local()
+    if set(frappe.get_installed_apps()) != {"frappe", "commerce_platform"}:
+        raise RuntimeError("Unexpected platform app inventory")
+    rows = frappe.get_all("Shopono Provisioning Job", filters={"status": "Queued"},
+        fields=["name", "tenant", "status", "attempt"],
+        order_by="creation asc, name asc", limit_page_length=20)
+    # No commit: this is a read-only query.
+    frappe.db.rollback()
+    print(json.dumps({"jobs": rows}))
+finally:
+    frappe.destroy()
+"""
+
+class WorkerStageError(RuntimeError):
+    """Fixed stage and exception class only; no captured output."""
+
+def stage(name, fn):
+    try:
+        return fn()
+    except Exception as exc:
+        raise WorkerStageError(name + ": " + type(exc).__name__) from None
+
+def decode_queue(stdout):
+    payload=json.loads(stdout)
+    ensure(isinstance(payload,dict) and set(payload)=={"jobs"})
+    rows=payload["jobs"]
+    ensure(isinstance(rows,list) and len(rows)<=20)
+    seen=set()
+    for row in rows:
+        ensure(isinstance(row,dict) and set(row)=={"name","tenant","status","attempt"}
+               and row["status"]=="Queued"
+               and isinstance(row["name"],str) and JOB.fullmatch(row["name"])
+               and isinstance(row["tenant"],str) and SITE.fullmatch(row["tenant"])
+               and type(row["attempt"]) is int and row["attempt"]>=0
+               and row["name"] not in seen)
+        seen.add(row["name"])
+    return rows
+
 def queue(platform):
-    # Existing Frappe local Administrator CLI, fixed read-only query.
-    # No extra public endpoint or platform rebuild is needed for this query.
-    args={"doctype":"Shopono Provisioning Job","filters":{"status":"Queued"},
-          "fields":["name","tenant","status","attempt"],"order_by":"creation asc","limit_page_length":20}
     for i in range(3):
         try:
-            result=p.compose("exec","-T","backend","bench","--site",p.SITE,"execute",
-                "frappe.get_all","--kwargs",repr(args),cwd=platform,capture=True,timeout=30)
-            rows=json.loads(result.stdout)
-            ensure(isinstance(rows,list) and len(rows)<=20)
-            for row in rows:
-                ensure(set(row)=={"name","tenant","status","attempt"} and row["status"]=="Queued"
-                       and JOB.fullmatch(row["name"]) and SITE.fullmatch(row["tenant"])
-                       and type(row["attempt"]) is int and row["attempt"]>=0)
-            return rows
+            result=p.compose("exec","-T","backend","env/bin/python","-c",QUEUE_QUERY,
+                             cwd=platform,capture=True,timeout=30)
+            return decode_queue(result.stdout)
         except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
             if i==2:
                 raise
             time.sleep(2**i)
     raise RuntimeError("Queue read failed")
+
 
 def private_dir(path):
     ensure(not path.is_symlink())
@@ -120,9 +161,9 @@ def main():
     ensure(60<=args.timeout<=3600 and 5<=args.poll<=300)
     platform=args.platform_dir.resolve()
     merchant=args.merchant_dir.resolve()
-    preflight(platform,merchant)
+    stage("preflight",lambda:preflight(platform,merchant))
     if not args.apply:
-        print(json.dumps(queue(platform),indent=2))
+        print(json.dumps(stage("queue read",lambda:queue(platform)),indent=2))
         return
     ensure(not args.state_dir.is_symlink())
     state=args.state_dir.resolve()
@@ -139,8 +180,8 @@ def main():
             exclusive_json(binding,expected)
         while True:
             ensure(not pending_journals(state))
-            preflight(platform,merchant)
-            rows=queue(platform)
+            stage("preflight",lambda:preflight(platform,merchant))
+            rows=stage("queue read",lambda:queue(platform))
             if rows:
                 process_one(platform,merchant,state,rows[0],args.timeout)
             elif not args.watch:
@@ -159,5 +200,6 @@ if __name__=="__main__":
         sys.exit(130)
     except Exception as exc:
         # Never output raw commands, captured stdout or secrets.
-        print("Worker stopped:",type(exc).__name__,"; inspect local job/journal before retrying.",file=sys.stderr)
+        print("Worker stopped:",str(exc) if isinstance(exc,WorkerStageError) else type(exc).__name__,
+              "; inspect local job/journal before retrying.",file=sys.stderr)
         sys.exit(1)
