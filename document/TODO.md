@@ -4,21 +4,21 @@ Current review: 2026-12-04; source `3b965d2942f833b7be7bd96d205d83558fee4509`.
 
 Canonical machine-readable checklist: [six-phase-gates.json](six-phase-gates.json). This human-readable view is a snapshot, not an independent source of truth. Completed source integration does not mean release readiness.
 
-**Progress:** 1 source-scoped verified, 1 implemented/CI passed awaiting runtime, 12 partial, 16 pending. Both integration CI workflows passed. Prior A1 two-tenant SELECT denial remains verified on the earlier runtime only.
+**Progress:** 1 source-scoped verified, 1 implemented awaiting corrected revision CI/runtime, 12 partial, 16 pending. Both integration CI workflows passed. Prior A1 two-tenant SELECT denial remains verified on the earlier runtime only.
 
 ## Next acceptance gates (P0)
 
 - [x] Fresh native Frappe scratch acceptance: 6 tests passed, including plan/theme/owner tests.
 - [x] Storefront smoke and bidirectional SELECT/zero-row INSERT/UPDATE/DELETE denial passed on both existing synthetic stores.
 - [ ] Prepare two distinct non-admin merchant accounts and run authenticated session replay and remaining file/cache/role probes.
-- [ ] Read-only worker queue inspection; explicit approval and dedicated synthetic job before worker --apply.
+- [ ] Retry corrected read-only worker queue inspection (previous JSONDecodeError); explicit approval and dedicated synthetic job before worker --apply.
 - [ ] Review recovery/fencing, account delivery, real suspension and theme security before public onboarding.
 
 ## Phase 1 — SaaS core
 
 | ID | Task | State | Next action |
 |---|---|---|---|
-| P1-1 | Worker and automatic provisioning | CI passed; runtime pending | Run read-only queue inspection, then one explicitly approved synthetic job with private credential storage; prove success and no duplicate. |
+| P1-1 | Worker and automatic provisioning | Implemented; corrected revision CI/runtime pending | Retry read-only worker queue; expect [] only on explicit validated empty result. If successful, review one dedicated synthetic job before any --apply. |
 | P1-2 | Retry timeout reconciliation and recovery | Partial | Implement worker lease/fencing, explicit reconciliation and crash/timeout tests before automatic mutation retries. |
 | P1-3 | Merchant ownership and account delivery | Partial | Create least-privilege merchant account, secure invitation and role/access tests; retain audited identity reservation. |
 | P1-4 | Real suspend and reactivate | Pending | Implement real routing/access gate; test suspend/reactivate without destroying data. |
@@ -82,4 +82,7 @@ Canonical machine-readable checklist: [six-phase-gates.json](six-phase-gates.jso
 - Local user-reported acceptance at 3b965d2: 58 infrastructure and 4 policy tests, 6 native Frappe tests, 7 A1 acceptance checks and 3 tenant security checks passed. Session probe skipped. No main merge, deploy, active platform schema migration or live payment authorization.
 
 ## Local six-phase acceptance evidence — 2026-12-04
-User report at 3b965d2: 58 infrastructure tests + 4 policy tests all OK; context.py --check verified 110 source files, 11 routes, 27 pack entries; native Compose and nginx passed. Seven A1 checks passed, including six native Frappe lifecycle/role/plan/theme/owner tests on fresh isolated scratch project shopono-a1-test-0b02f039; scratch stopped and volumes preserved. Separate tenant-security run: exact app inventory, ping, home and Webshop catalog passed on both existing synthetic merchant Sites; actual database accounts own SELECT and cross SELECT denied; cross INSERT/UPDATE/DELETE zero-row statements denied in both directions. Authenticated session isolation SKIP because distinct non-admin test users not prepared. Full file/cache/session isolation, all SQL privileges, live worker provisioning and existing platform migration remain unverified. Next local step: read-only worker queue inspection; no --apply or --watch until reviewed. Do not rebuild or recreate successful Sites. The 30-task checklist states remain 1 source-verified, 1 CI-passed, 12 partial and 16 pending because the broader acceptance gates remain open.
+User report at 3b965d2: 58 infrastructure tests + 4 policy tests all OK; context.py --check verified 110 source files, 11 routes, 27 pack entries; native Compose and nginx passed. Seven A1 checks passed, including six native Frappe lifecycle/role/plan/theme/owner tests on fresh isolated scratch project shopono-a1-test-0b02f039; scratch stopped and volumes preserved. Separate tenant-security run: exact app inventory, ping, home and Webshop catalog passed on both existing synthetic merchant Sites; actual database accounts own SELECT and cross SELECT denied; cross INSERT/UPDATE/DELETE zero-row statements denied in both directions. Authenticated session isolation SKIP because distinct non-admin test users not prepared. Full file/cache/session isolation, all SQL privileges, live worker provisioning and existing platform migration remain unverified. Next local step: read-only worker queue inspection; no --apply or --watch until reviewed. Do not rebuild or recreate successful Sites. The 30-task checklist states remain 1 source-verified, 1 implemented awaiting corrected revision CI/runtime, 12 partial and 16 pending because the broader acceptance gates remain open.
+
+## Worker queue decoding fix — 2026-12-04
+User report at e728812: context.py --check passed (110 source files, 11 routes, 28 pack entries); read-only worker stopped with JSONDecodeError. No --apply/--watch used; no provision attempt. Actual failing stage was not logged, and queue emptiness is not yet verified. Pinned [Frappe v16.61.0 execute implementation](https://github.com/frappe/frappe/blob/v16.61.0/frappe/commands/utils.py) prints results only when truthy, so an empty list yields no JSON. Replaced only worker queue read with a fixed env/bin/python query in existing platform backend; explicitly initializes platform-dev.localhost, calls existing require_local, requires exact installed apps, reads bounded queued jobs, rolls back, emits {"jobs":[]} even for empty queue, destroys connection. Strict decoder rejects blank/malformed or invalid payloads and duplicate IDs, never assumes blank means empty. Safe stage labels distinguish preflight/queue failures; four regression tests added. No image rebuild or platform migration required. Retry read-only worker from updated worktree. Prior local 68 tests remain historical; new CI and local retry pending. No main changes.

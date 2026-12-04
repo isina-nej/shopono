@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "project": "Shopono",
-  "reviewed_on": "2026-12-01",
-  "reviewed_source_commit": "00af3264ec1a5b337ca7bd795a0010e46ddb9128",
-  "stage": "six-phase-integration-ci-native-and-tenant-read-write-user-verified-remaining-security-pending",
+  "reviewed_on": "2026-12-04",
+  "reviewed_source_commit": "0f932009bbe6238d49e0361626d83ac372d1d461",
+  "stage": "six-phase-native-and-tenant-read-write-verified-worker-empty-queue-fix-pending-local-retest",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -575,7 +575,7 @@
       "path": "infrastructure/scripts/provision-worker.py",
       "role": "six-phase implementation",
       "state": "implemented-unverified",
-      "blob_sha": "b7c65c3ff6c5b1c31e8da598439a718ab2861560"
+      "blob_sha": "31bbabccc91437444137447cb8d13abef9e8dc93"
     },
     {
       "path": "infrastructure/scripts/provision.py",
@@ -647,7 +647,7 @@
       "path": "infrastructure/tests/test_provision_worker.py",
       "role": "automated checks",
       "state": "implemented-unverified",
-      "blob_sha": "43eaa19ee55ab067476a1d7879410931d6332e69"
+      "blob_sha": "5e27eece60b92fc671430fbe4e256e6a20d82620"
     },
     {
       "path": "infrastructure/tests/test_shop_lab.py",
