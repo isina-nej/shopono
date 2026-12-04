@@ -1,0 +1,13 @@
+[build-system]
+requires = ["flit_core>=3.9,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "commerce_iran"
+version = "0.1.0"
+description = "Shopono Iran localization foundation"
+requires-python = ">=3.14"
+dependencies = []
+
+[tool.flit.module]
+name = "commerce_iran"
