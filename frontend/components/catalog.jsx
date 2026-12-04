@@ -1,0 +1,5 @@
+"use client";
+import {useState} from "react";
+import {categories,filterStores} from "../lib/catalog.mjs";
+import {StoreCard} from "./store-preview";
+export default function Catalog(){const [category,setCategory]=useState("all");const [query,setQuery]=useState("");const results=filterStores(category,query);return <><div className="catalog-controls"><div role="group" aria-label="دسته‌بندی فروشگاه‌ها" className="filter-list">{categories.map(c=><button type="button" key={c.id} aria-pressed={category===c.id} onClick={()=>setCategory(c.id)}>{c.name}</button>)}</div><label className="search-label">جستجوی طرح<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="مثلاً پوشاک"/></label></div><p role="status" className="tiny">{results.length.toLocaleString("fa-IR")} طرح مفهومی</p>{results.length?<div className="store-grid">{results.map(s=><StoreCard key={s.slug} store={s}/>)}</div>:<div className="empty"><h2>طرحی پیدا نشد</h2><button className="button button-secondary" onClick={()=>{setCategory("all");setQuery("")}}>پاک کردن فیلترها</button></div>}</>}
