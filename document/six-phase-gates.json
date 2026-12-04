@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-04",
-  "scope": "30 requested tasks; branch consolidation including V3; production and newest revision acceptance pending",
+  "scope": "30 requested tasks; source consolidation and one-shot worker provisioning verified; remaining runtime/security/release gates open",
   "gates": [
     {
       "id": "P1-1",
       "phase": "core",
       "task": "Worker and automatic provisioning",
-      "state": "implemented-unverified",
-      "evidence": "All 9 targeted worker tests (including 4 new regressions) passed locally at 765f46c. Empty queue and sole nonempty synthetic request verified by user. Job 640rgref4d for worker-test-01.localhost queued, attempt 0. No live worker creation yet.",
-      "next_action": "Run one-shot worker --apply only after a fresh queue check confirms the sole expected Job 640rgref4d and no concurrent operator/worker. Verify Succeeded attempt 1, queue empty, Site and distinct DB/user; never repeat request or start --watch yet.",
+      "state": "verified-runtime",
+      "evidence": "User local one-shot Worker run at 59a2870 verified job 640rgref4d, worker-test-01.localhost, Succeeded attempt 1 and empty queue afterward. Nine targeted tests and both queue shapes previously passed. Scope: one-shot automated provisioning; crash recovery, watch, concurrent fencing and repeated apply acceptance remain separate gates.",
+      "next_action": "Perform read-only third Site audit and repeat empty-queue inspection; test explicit job fencing, reconciliation and duplicate prevention before enabling watch.",
       "priority": "P0"
     },
     {
@@ -233,8 +233,8 @@
       "phase": "release",
       "task": "Integrate development branches",
       "state": "verified-source",
-      "evidence": "All nine development/docs heads are ancestors of V3 e9ba197; write-access test branch has only three temporary-file history commits and zero net changed files. User explicitly authorized consolidation into main on 2026-12-04. Preserve test history without restoring temporary files. This is source integration only; latest V3 CI and runtime remain pending.",
-      "next_action": "Verify consolidated main ancestry and source inventory, run both CI workflows and local V3 preview; keep all production/security gates open.",
+      "evidence": "All branches merged in main ee04459; local synchronization and context check passed; subsequent local integrated suite passed 62 infrastructure + 4 policy + 6 frontend unit + 16 Chromium cases, 2 intentional skips, static export generated 19/19 pages.",
+      "next_action": "Keep verified main baseline; retain automated checks and review remaining backend production image, authenticated tenant security, recovery and release gates. Visual review on actual devices remains separate.",
       "priority": "P0"
     },
     {
@@ -242,7 +242,7 @@
       "phase": "release",
       "task": "Canonical production build",
       "state": "pending",
-      "evidence": "Existing derivative development build only.",
+      "evidence": "Public frontend production static export succeeded locally (19 pages); merchant backend still uses derivative development image; canonical pinned backend build and upgrade verification pending.",
       "next_action": "Build canonical pinned production image and test install/upgrade independently of local derivative.",
       "priority": "P1"
     },
@@ -289,7 +289,7 @@
     "current_source_status": "pending; previously recorded CI runs apply to prior tested revision"
   },
   "summary": {
-    "implemented-unverified": 1,
+    "verified-runtime": 1,
     "partial": 12,
     "pending": 16,
     "verified-source": 1
@@ -313,7 +313,15 @@
     "bidirectional_select_denial": "passed",
     "bidirectional_zero_row_insert_update_delete_denial": "passed",
     "authenticated_session_isolation": "skipped; requires distinct existing non-admin merchant accounts",
-    "worker_live_provisioning": "not tested",
+    "worker_live_provisioning": {
+      "tested_commit": "59a287059241bab61311d1f751ce446bcd8aa83b",
+      "job": "640rgref4d",
+      "tenant": "worker-test-01.localhost",
+      "status": "Succeeded",
+      "attempt": 1,
+      "queue_after": [],
+      "evidence": "User-reported one-shot --apply; both provisioner and worker verification messages; worker implementation requires succeeded status and incremented attempt before printing success. Distinct DB/user configuration verified by existing bridge; third-tenant cross SQL grants not independently probed. No watch or crash recovery test."
+    },
     "worker_readonly_queue": "Passed at 0e4092a: context.py --check 110 source files, 11 routes, 28 pack entries; worker returned explicit [] after preflight and validated local Frappe query. No queued jobs at time of probe. No --apply, --watch or Site mutation.",
     "worker_regression": {
       "commit": "765f46c65e1a877e0a50759d24dfc9cf17c2ea9d",
@@ -328,6 +336,46 @@
       "status": "Queued",
       "attempt": 0,
       "observed_jobs": 1
+    },
+    "v3_preview": {
+      "tested_commit": "e9ba1972f536bb86c06321e50e5e7517b788647c",
+      "context_check": "115 source files, 11 routes, 29 pack entries",
+      "npm_ci": "48 packages installed; audit reported zero vulnerabilities",
+      "unit_passed": 6,
+      "unit_failed": 0,
+      "dev_ready_ms": 336,
+      "root_http_status": 200,
+      "root_request_ms": 382,
+      "dev_stopped": true,
+      "browser_e2e": "Subsequent consolidated main local run: 16 Chromium cases passed, 2 environment-specific intentional skips; V3 forward/reverse, sticky transform, accent wash, pause, reduced motion and mobile fallback verified by browser assertions.",
+      "visual_performance": "not established"
+    },
+    "consolidated_main": {
+      "commit": "ee04459363aad4f321e2003410d0715eb4e14475",
+      "fast_forward": "passed",
+      "context_check": "passed (115 source files, 11 routes, 29 pack entries)",
+      "tracked_changes_reported": false,
+      "untracked_local_files_present": true,
+      "prior_local_changes_preserved": "scoped stash for .gitignore and AGENTS.md",
+      "runtime": "User-reported local offline, static export and Chromium acceptance on synchronized main workspace; 88 passed, 2 intentionally skipped. Native Frappe and live tenant suites not rerun.",
+      "acceptance": {
+        "infrastructure_tests_passed": 62,
+        "policy_tests_passed": 4,
+        "frontend_unit_passed": 6,
+        "chromium_desktop_passed": 8,
+        "chromium_mobile_passed": 8,
+        "chromium_skipped": 2,
+        "failed": 0,
+        "total_passed": 88,
+        "context_check": "115 source files, 11 routes, 29 pack entries",
+        "compose_model": "passed",
+        "nginx_syntax": "passed",
+        "npm_audit_reported_vulnerabilities": 0,
+        "static_pages_generated": 19,
+        "static_export": "passed",
+        "playwright_seconds": 6.2,
+        "limitations": "User log does not print git SHA in this invocation; previous local log confirmed ee04459. No native Frappe or live tenant tests in this run. Chromium only; no real mobile hardware, visual quality, load or production backend image verification."
+      }
     }
   }
 }
