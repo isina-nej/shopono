@@ -233,8 +233,8 @@
       "phase": "release",
       "task": "Integrate development branches",
       "state": "verified-source",
-      "evidence": "All nine development/docs heads are ancestors of V3 e9ba197; write-access test branch has only three temporary-file history commits and zero net changed files. User explicitly authorized consolidation into main on 2026-12-04. Preserve test history without restoring temporary files. This is source integration only; latest V3 CI and runtime remain pending.",
-      "next_action": "Verify consolidated main ancestry and source inventory, run both CI workflows and local V3 preview; keep all production/security gates open.",
+      "evidence": "All branch ancestry consolidated in main ee04459 via PR #10; user local fast-forward to same commit and context.py --check passed (115 source files, 11 routes, 29 pack entries).",
+      "next_action": "Keep main baseline; run production build and browser E2E and remaining release/security gates. Preserve untracked local files and do not stage secrets.",
       "priority": "P0"
     },
     {
@@ -349,6 +349,15 @@
       "dev_stopped": true,
       "browser_e2e": "not reported",
       "visual_performance": "not established"
+    },
+    "consolidated_main": {
+      "commit": "ee04459363aad4f321e2003410d0715eb4e14475",
+      "fast_forward": "passed",
+      "context_check": "passed (115 source files, 11 routes, 29 pack entries)",
+      "tracked_changes_reported": false,
+      "untracked_local_files_present": true,
+      "prior_local_changes_preserved": "scoped stash for .gitignore and AGENTS.md",
+      "runtime": "no full suite rerun in this report"
     }
   }
 }

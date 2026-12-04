@@ -3,7 +3,7 @@
   "project": "Shopono",
   "reviewed_on": "2026-12-04",
   "reviewed_source_commit": "8815d4b72a61ad624bb72478e4efb84eae9a3916",
-  "stage": "main-consolidated-worker-one-shot-and-v3-local-dev-user-verified-remaining-acceptance-pending",
+  "stage": "main-consolidated-local-context-worker-one-shot-v3-dev-verified-production-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
