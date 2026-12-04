@@ -82,13 +82,13 @@ def validate(work=WORK):
     if not re.fullmatch(r"[a-f0-9]{64}", values["DB_ROOT_PASSWORD"]):
         raise RuntimeError("Unexpected platform database credential")
 
-def run(args, cwd=WORK, env=None, capture=False, check=True):
+def run(args, cwd=WORK, env=None, capture=False, check=True, timeout=None):
     return subprocess.run(args, cwd=cwd, env=clean_env() if env is None else env,
-                          check=check, text=True, capture_output=capture)
+                          check=check, text=True, capture_output=capture, timeout=timeout)
 
-def compose(*args, env=None, capture=False, cwd=WORK, project=PROJECT, check=True):
+def compose(*args, env=None, capture=False, cwd=WORK, project=PROJECT, check=True, timeout=None):
     return run(["docker", "compose", "-p", project, "--env-file", ".env", "-f", "compose.yaml", *args],
-               cwd=cwd, env=env, capture=capture, check=check)
+               cwd=cwd, env=env, capture=capture, check=check, timeout=timeout)
 
 def model(cwd, project):
     return json.loads(compose("--profile", "ops", "config", "--format", "json",
@@ -165,7 +165,7 @@ print(json.dumps({"site_ready": (path/".shopono-ready").is_file(),
                   "distinct_database_user": bool(user) and user!="root" and all(user!=u for d,u in others)}))
 """
 
-def provision_job(job, merchant, platform_work=WORK, admin_password=None):
+def provision_job(job, merchant, platform_work=WORK, admin_password=None, timeout=None):
     if not re.fullmatch(r"[a-zA-Z0-9_-]{1,140}", job):
         raise ValueError("Invalid job identifier")
     merchant = merchant.resolve()
@@ -202,7 +202,7 @@ def provision_job(job, merchant, platform_work=WORK, admin_password=None):
     try:
         # REQUIRE_NEW is checked inside the existing provisioner filesystem lock.
         compose("run","--rm","--no-deps","-T","-e","ADMIN_PASSWORD","-e","SHOPONO_REQUIRE_NEW=1",
-                "provisioner",site,cwd=merchant,project=project,env=dict(clean_env(),ADMIN_PASSWORD=admin),capture=True)
+                "provisioner",site,cwd=merchant,project=project,env=dict(clean_env(),ADMIN_PASSWORD=admin),capture=True,timeout=timeout)
         evidence = json.loads(compose("exec","-T","backend","python3","-c",VERIFY,site,
                                       cwd=merchant,project=project,capture=True).stdout)
         apps = json.loads(compose("exec","-T","backend","bench","--site",site,"list-apps","--format","json",
@@ -219,6 +219,10 @@ def provision_job(job, merchant, platform_work=WORK, admin_password=None):
             raise RuntimeError("Merchant readiness verification failed")
         call_operator("finish",{"job":job,"attempt":attempt,"evidence":evidence},work=platform_work)
         print("Provisioned and verified:",site)
+    except subprocess.TimeoutExpired:
+        # The Docker CLI may exit while its container is still running. Leave the
+        # claimed attempt Running for explicit reconciliation; never retry blindly.
+        raise
     except Exception:
         # A failed/ambiguous attempt may leave an actual Site. No force or auto-adoption.
         try:
