@@ -41,3 +41,17 @@ def validate_evidence(evidence):
     if not isinstance(evidence, dict) or set(evidence) != expected or any(v is not True for v in evidence.values()):
         raise ValueError("All five runtime verification checks must pass.")
     return "Site ready; distinct DB/user; required apps; HTTP ping passed."
+
+
+def draft_plan(code, display_name, price_irr, interval, product_limit, storage_mib):
+    """Draft commercial offer only; no entitlement or payment state is implied."""
+    if not isinstance(code,str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,39}",code):
+        raise ValueError("Invalid plan code.")
+    if interval not in ("Monthly","Yearly"):
+        raise ValueError("Invalid billing interval.")
+    bounds=((price_irr,0,1_000_000_000_000),(product_limit,1,1_000_000),(storage_mib,1,1_048_576))
+    if any(type(value) is not int or not low<=value<=high for value,low,high in bounds):
+        raise ValueError("Invalid plan price or limits.")
+    return {"plan_code":code,"display_name":label(display_name),"price_irr":price_irr,
+            "billing_interval":interval,"product_limit":product_limit,"storage_mib":storage_mib,
+            "status":"Draft"}

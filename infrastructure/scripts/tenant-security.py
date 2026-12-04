@@ -90,7 +90,9 @@ def logged_user(site,sid):
     if code in (401,403):
         return None
     require(code==200)
-    return json.loads(body).get("message")
+    user=json.loads(body).get("message")
+    require(isinstance(user,str) and bool(user))
+    return user
 
 def login(site,user,password):
     require(user.lower() not in ("administrator","guest") and "@" in user)

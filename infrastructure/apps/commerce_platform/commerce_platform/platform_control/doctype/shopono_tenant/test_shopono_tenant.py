@@ -83,3 +83,18 @@ class TestShoponoTenant(IntegrationTestCase):
         self.assertFalse(frappe.has_permission(service.TENANT, "read", doc=request["tenant"]))
         frappe.set_user(owner)
         self.assertEqual(api.retry(job)["status"], "Queued")
+
+
+    def test_draft_plan_owner_only(self):
+        owner=self.make_user(policy.OWNER)
+        operator_user=self.make_user(policy.OPERATOR)
+        args=("plan-"+uuid.uuid4().hex[:12],"Synthetic plan",100000,"Monthly",100,500)
+        frappe.set_user(operator_user)
+        with self.assertRaises(frappe.PermissionError):
+            api.create_draft_plan(*args)
+        frappe.set_user(owner)
+        result=api.create_draft_plan(*args)
+        self.assertEqual(result["status"],"Draft")
+        self.assertEqual(frappe.db.get_value("Shopono Plan",result["plan"],"price_irr"),100000)
+        with self.assertRaises(frappe.ValidationError):
+            api.create_draft_plan(*args)

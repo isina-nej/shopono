@@ -28,3 +28,19 @@ def retry(job: str) -> dict:
         return service.change(job, "retry")
     except ValueError as exc:
         frappe.throw(str(exc))
+
+
+@frappe.whitelist(methods=["POST"])
+def create_draft_plan(code: str, display_name: str, price_irr: int, interval: str,
+                      product_limit: int, storage_mib: int) -> dict:
+    """Owner-only creation; a draft never grants access or initiates payment."""
+    require_operator(owner_only=True)
+    from commerce_platform import policy
+    try:
+        values=policy.draft_plan(code,display_name,price_irr,interval,product_limit,storage_mib)
+    except ValueError as exc:
+        frappe.throw(str(exc))
+    if frappe.db.exists("Shopono Plan",code):
+        frappe.throw("Plan code already reserved.")
+    doc=frappe.get_doc({"doctype":"Shopono Plan",**values}).insert(ignore_permissions=True)
+    return {"plan":doc.name,"status":doc.status}
