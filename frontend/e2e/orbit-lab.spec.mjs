@@ -244,3 +244,53 @@ test("gallery holds each world in frame while its own object animates",async({pa
     await expect.poll(()=>get(2)).toBeGreaterThan(0);
   }
 });
+
+test("local photographs decode and gallery navigation centers each selected world",async({page,request},testInfo)=>{
+  for(const name of ["form","noir","terra"]){
+    const response=await request.get("/lab/assets/"+name+".webp");
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("image/webp");
+    expect((await response.body()).subarray(8,12).toString()).toBe("WEBP");
+  }
+  for(const name of ["layout","palette","device","orbit","database","store","scroll"]){
+    const response=await request.get("/lab/assets/icon-"+name+".svg");
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("image/svg+xml");
+  }
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  if(testInfo.project.name==="desktop")await page.setViewportSize({width:960,height:580});
+  await page.goto("/lab/index.html#showcase");
+  const gallery=page.locator(".lab-gallery");
+  const tabs=page.locator(".gallery-tab");
+  const worlds=page.locator(".world");
+  const centered=async i=>worlds.nth(i).evaluate(el=>{
+    const a=el.getBoundingClientRect(),b=document.querySelector(".gallery-window").getBoundingClientRect();
+    return Math.abs(a.left+a.width/2-b.left-b.width/2);
+  });
+  const imageLoaded=async i=>worlds.nth(i).locator(".world-photo").evaluate(img=>img.complete&&img.naturalWidth===1440&&img.naturalHeight===810);
+  if(testInfo.project.name==="desktop"){
+    await expect(page.locator(".gallery-sticky")).toHaveCSS("position","sticky");
+  }else{
+    await expect(page.locator(".gallery-sticky")).not.toHaveCSS("position","sticky");
+    expect(await page.locator(".gallery-window").evaluate(el=>el.scrollWidth>el.clientWidth*2)).toBeTruthy();
+    await expect(page.locator(".gallery-window")).toHaveCSS("scroll-snap-type","x mandatory");
+  }
+  for(const i of [1,2,0]){
+    await tabs.nth(i).click();
+    await expect(gallery).toHaveAttribute("data-active-world",String(i));
+    await expect(tabs.nth(i)).toHaveAttribute("aria-pressed","true");
+    await expect.poll(()=>centered(i)).toBeLessThan(3);
+    await expect.poll(()=>imageLoaded(i)).toBeTruthy();
+  }
+  await page.locator('button[data-theme="noir"]').click();
+  await expect(page.locator("#store-photo")).toHaveAttribute("src","./assets/noir.webp");
+  await page.locator("#store-photo").scrollIntoViewIfNeeded();
+  await expect.poll(()=>page.locator("#store-photo").evaluate(img=>img.complete&&img.naturalWidth===1440)).toBeTruthy();
+  await page.locator('button[data-theme="terra"]').click();
+  await expect(page.locator("#store-photo")).toHaveAttribute("src","./assets/terra.webp");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+  await page.locator("#pause").click();
+  await expect(page.locator(".gallery-sticky")).not.toHaveCSS("position","sticky");
+  await expect(page.locator(".gallery-strip")).toHaveCSS("transform","none");
+  await expect(page.locator(".gallery-tabs")).toBeHidden();
+});

@@ -80,3 +80,5 @@ html.paused .gallery-strip{transform:none}
  .world .world-object,.world .world-photo,.world-copy .world-icon{transform:none!important;rotate:none!important;scale:none!important}
  .world-overlay{opacity:1!important}
 }
+
+html.paused .gallery-tabs{display:none}

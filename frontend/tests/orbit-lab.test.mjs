@@ -116,3 +116,25 @@ test("each centered gallery world gets its own visible animation window",async()
   assert.deepEqual(galleryPose(-1),galleryPose(0));
   assert.deepEqual(galleryPose(2),galleryPose(1));
 });
+
+test("gallery ships three original compressed images and seven local SVG icons",()=>{
+  let total=0;
+  for(const name of ["form","noir","terra"]){
+    const data=readFileSync(new URL("assets/"+name+".webp",root));
+    assert.equal(data.subarray(0,4).toString(),"RIFF");
+    assert.equal(data.subarray(8,12).toString(),"WEBP");
+    assert.ok(data.length>10000&&data.length<150000,name);
+    total+=data.length;
+    assert.ok(html.includes('src="./assets/'+name+'.webp"'),name);
+  }
+  assert.ok(total<300000);
+  for(const name of ["layout","palette","device","orbit","database","store","scroll"]){
+    const path="assets/icon-"+name+".svg";
+    const source=readFileSync(new URL(path,root),"utf8");
+    assert.match(source,/<svg[^>]*viewBox="0 0 64 64"/);
+    assert.doesNotMatch(source,/<script|<foreignObject|\bhref=|\bonload=/i);
+    assert.ok(html.includes('src="./'+path+'"'),name);
+  }
+  assert.equal((html.match(/data-gallery-world="/g)||[]).length,3);
+  assert.match(html,/id="store-photo"/);
+});
