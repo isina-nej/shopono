@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-04",
-  "reviewed_source_commit": "99d4f5c940e1b4bc8745c697b8dea847f9de4bdf",
+  "reviewed_source_commit": "b95717778f2e11790eb3363a58895e2674e5982f",
   "stage": "orbit-fifth-public-landing-source-added-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
@@ -279,7 +279,7 @@
     },
     {
       "path": "frontend/lib/orbit.mjs",
-      "blob_sha": "d109dcb12765bfb3398f0610b80e8d2229de925d",
+      "blob_sha": "4aeccc0f943f1d5daf91d61880efa68e175b42da",
       "role": "Orbit WebGL public landing and acceptance",
       "state": "implemented-unverified"
     },
@@ -345,7 +345,7 @@
     },
     {
       "path": "frontend/tests/orbit.test.mjs",
-      "blob_sha": "5766ac7794d10e495aa5fa131a9ea280ae79e551",
+      "blob_sha": "37c3e75655551bd4234ba0659a2464c140757008",
       "role": "Orbit WebGL public landing and acceptance",
       "state": "implemented-unverified"
     },

@@ -101,3 +101,6 @@ Source 6fc74c86217695cf8232e19fa553f70c9abf0d15 adds three alternative public ho
 
 ## Orbit cinematic landing — 2026-12-05
 Source 2b2dc4ab2dfc860fba8858d5f8553cbb3eb03531 adds the fifth official homepage option, Orbit, with procedural React Three Fiber/WebGL layers, four scroll chapters, pointer tilt, accessible static fallback, existing conversion routes and tests. See [Orbit creative direction](frontend/orbit.md). Prior four designs and canonical V3 retained. No backend, tenant, dependencies or deployment changes; actual GPU/visual/performance acceptance remains pending.
+
+## Orbit CI correction — 2026-12-05
+GitHub frontend run 47558432689 on 52e615a failed 1 of 9 unit tests: floating-point interpolation at the final pose produced a spread outside the exact bound. Build and browser steps skipped. Backend workflow 47558432684 passed (includes context.py check). Source b95717778f2e11790eb3363a58895e2674e5982f returns exact endpoint copies and clamps interpolation to segment bounds; regression test scans 10,001 progress values. New CI pending. No test removed or relaxed. User requested adding Orbit to the landing collection; preserve V3 as canonical and keep main/deployment separate.

@@ -34,3 +34,6 @@ Desktop >=900px wide, >=760px high and fine pointer with supported WebGL2 can en
 Run preview at http://127.0.0.1:3008/landings/orbit/ using npx next dev --hostname 127.0.0.1 --port 3008.
 
 Follow-up source 99d4f5c940e1b4bc8745c697b8dea847f9de4bdf: frontend CI push trigger now includes the two landing branches; short desktop viewports use static mode to avoid clipping pinned controls. No registration claim is made for the brand.
+
+## Orbit CI correction — 2026-12-05
+GitHub frontend run 47558432689 on 52e615a failed 1 of 9 unit tests: floating-point interpolation at the final pose produced a spread outside the exact bound. Build and browser steps skipped. Backend workflow 47558432684 passed (includes context.py check). Source b95717778f2e11790eb3363a58895e2674e5982f returns exact endpoint copies and clamps interpolation to segment bounds; regression test scans 10,001 progress values. New CI pending. No test removed or relaxed. User requested adding Orbit to the landing collection; preserve V3 as canonical and keep main/deployment separate.
