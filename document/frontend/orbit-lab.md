@@ -31,3 +31,17 @@ Remaining: full integrated CI, actual WebGL GPU visual review, reduced-motion an
 
 
 CI checkpoint: Phase-zero workflow 47564964351 on 25e707f completed successfully. Add this topic branch to the existing frontend push workflow; full frontend CI on the resulting commit remains pending. No source asset or prior landing changed.
+
+## Cinematic motion upgrade (2026-12-06)
+
+### References and direction
+- [Codrops: Cinematic 3D Scroll Experiences](https://tympanus.net/codrops/2025/11/19/how-to-build-cinematic-3d-scroll-experiences-with-gsap/) — reversible camera choreography, scroll-linked depth and lighting.
+- [Codrops: The Spark](https://tympanus.net/codrops/2026/01/09/the-spark-engineering-an-immersive-story-first-web-experience/) — single story-first timeline coordinating DOM and rendering.
+- [Codrops: Podium](https://tympanus.net/codrops/2026/06/23/podium-building-a-website-where-running-becomes-storytelling/) — continuous pacing and choreography.
+- [MDN preserve-3d](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-style), [scroll-driven timelines](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines) — CSS perspective and reversible progress. References for techniques only; no third-party art or source copied.
+
+### Implementation
+New `src/cinematic.js` owns the frame loop and pure `poseAt` storyboard: IGNITION (0), SEPARATE (.28), ORCHESTRATE (.58), YOUR WORLD (1). Desktop sticky sequence (205svh on eligible viewport) and regular mobile flow. The common turn/tilt/spread/zoom channels drive a five-layer CSS perspective sculpture with six solid cube faces or procedural WebGL mesh with layer twist, specular/rim lighting and camera zoom. Fallback moves even if WebGL creation fails or context is lost; static DOM remains readable without JS. Native scroll, mouse tilt, scroll progress, heading entrances, on-view reveal, scan line, pointer ring, storefront perspective/transition and animated isolation signals. Pause resets to a static pose and cancels preview animations; reduced-motion honored by default; page visibility and intersection gate rendering. No autoplay audio, no external assets, no new dependencies. Existing gallery, homepage, backend and tenant routes unchanged except a small shared MotionShell reduced-motion hydration fix: useSyncExternalStore stable SSR snapshot and live browser preference, with Lenis guarded by the preference. This is a hypothesis-based fix for React #418 on gallery, not a proven resolution until CI.
+
+### Acceptance
+Historical CI 47565156461: install, unit tests and static export passed; browser 26 passed, 3 skipped, 3 failed (Orbit Lab desktop/mobile recorded gallery React #418 and existing V3 desktop 35px overflow after pause). Phase-zero 47565156481 passed. New tests keep all existing assertions, verify storyboard clamping, forward/reverse determinism, phase boundaries, motion and pointer channels, and force WebGL unavailable to check actual changing CSS transform matrix, scroll chapters, pause/resume and overflow. Run the existing full frontend suite plus `npx playwright test e2e/orbit-lab.spec.mjs` after export. Local full checkout blocked by DNS; no claim of new runtime success until CI. GPU appearance, real device FPS and Lighthouse remain unverified. No merge/deploy. Explicit local dev URL remains /lab/index.html.

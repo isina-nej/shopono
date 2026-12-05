@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project": "Shopono",
-  "reviewed_on": "2026-12-05",
-  "reviewed_source_commit": "ebe216aff8dc2e22c04739f0cfb5bfa2da713a36",
+  "reviewed_on": "2026-12-06",
+  "reviewed_source_commit": "3a2afbd24ee02381f2126cde92d548533f29d3ac",
   "stage": "all-branches-source-consolidated-combined-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
@@ -237,9 +237,9 @@
     },
     {
       "role": "V2 UI, dependency lock or acceptance test",
-      "state": "observed",
+      "state": "implemented-unverified",
       "path": "frontend/components/v2-motion.jsx",
-      "blob_sha": "42c5eab6195fc84f05fbc72173f48064a41eda9c"
+      "blob_sha": "a7cb0f667bfbb9afc28f39cc88087eddc4085d40"
     },
     {
       "role": "V2 UI, dependency lock or acceptance test",
@@ -279,7 +279,7 @@
     },
     {
       "path": "frontend/e2e/orbit-lab.spec.mjs",
-      "blob_sha": "1f377ad355b0354f64797a5015392c0deaf9b0fc",
+      "blob_sha": "df2a0fc455f939637f57557da3c8cb4551f584cf",
       "role": "Orbit Lab static-export browser acceptance; execution pending",
       "state": "implemented-unverified"
     },
@@ -363,19 +363,31 @@
     },
     {
       "path": "frontend/public/lab/index.html",
-      "blob_sha": "d9f9ae92dec25b7cf974108c7d3787e5be7623ed",
+      "blob_sha": "a59c5a6b89bbe676dd3da6e2648204c16bbe27d2",
       "role": "standalone Orbit Lab HTML",
       "state": "implemented-unverified"
     },
     {
+      "path": "frontend/public/lab/src/cinematic.css",
+      "blob_sha": "b3914c8e4fbe51e75068b9d01b5ec967fa98be4c",
+      "role": "Orbit Lab cinematic motion engine or styles",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/src/cinematic.js",
+      "blob_sha": "be70cbf5d22d7d13feee73917dc5993f2fc549b9",
+      "role": "Orbit Lab cinematic motion engine or styles",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "frontend/public/lab/src/main.js",
-      "blob_sha": "146abf837132a208cf6920348b7777fd572865c9",
+      "blob_sha": "c2f84696b5c0ae02d3125897d053393e42a125dd",
       "role": "Orbit Lab bilingual storefront studio and motion controls",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/lab/src/orbit.js",
-      "blob_sha": "38c6a584aa557dcf3b4c019db2f5aac94e799cd0",
+      "blob_sha": "8c61075f890cd61e8f1a07cbe32c3ffd95cab39f",
       "role": "Orbit Lab procedural WebGL mesh and shaders",
       "state": "implemented-unverified"
     },
@@ -513,7 +525,7 @@
     },
     {
       "path": "frontend/tests/orbit-lab.test.mjs",
-      "blob_sha": "073b45da2b2d1cf6dc3ed1037c45a1c313d9b3a4",
+      "blob_sha": "8de0013812f6d0085e6f5f262be048e18ee081ed",
       "role": "Orbit Lab asset and syntax tests; passed locally",
       "state": "implemented-unverified"
     },
@@ -1140,7 +1152,9 @@
       "frontend/public/lab/src/main.js",
       "frontend/public/lab/src/orbit.js",
       "frontend/tests/orbit-lab.test.mjs",
-      "frontend/e2e/orbit-lab.spec.mjs"
+      "frontend/e2e/orbit-lab.spec.mjs",
+      "frontend/public/lab/src/cinematic.js",
+      "frontend/public/lab/src/cinematic.css"
     ],
     "execution": [
       "document/six-phase-execution.md",

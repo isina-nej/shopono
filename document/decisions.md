@@ -65,3 +65,6 @@ User explicitly authorized merging all Shopono branches into main. Integrated la
 
 ## ADR — isolate Orbit Lab as a static design experiment (2026-12-05)
 Use a separate public document and native WebGL instead of adding dependencies or changing the canonical marketing shell. Link from the existing gallery only; keep the five shared landing variants and production paths intact. Directory-index alias is supported by the existing local static preview server; explicit /lab/index.html is the portable entrypoint. No privileged interfaces, tenant data, storage, deployment or business behavior. See [Orbit Lab](frontend/orbit-lab.md) for evidence and pending gates.
+
+## ADR — Dual-renderer Orbit Lab choreography (2026-12-06)
+Use one reversible native animation controller for WebGL and CSS perspective rather than a GPU-only experience or a second animation framework. Keep semantic HTML and reduced-motion behavior; render CSS 3D when WebGL cannot initialize or is lost. No dependencies or tenant boundary changes. Shared motion preference uses consistent server/client initial snapshot; hydration fix requires CI confirmation. See [Orbit Lab](frontend/orbit-lab.md).
