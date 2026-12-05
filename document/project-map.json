@@ -3,7 +3,7 @@
   "project": "Shopono",
   "reviewed_on": "2026-12-06",
   "reviewed_source_commit": "f81bb579d437ec1055666c3a3b297602c8b746d6",
-  "stage": "orbit-lab-and-night-walk-source-integration-acceptance-pending",
+  "stage": "independent-resonance-archives-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -296,6 +296,18 @@
       "state": "observed"
     },
     {
+      "path": "frontend/e2e/resonance-original.spec.mjs",
+      "blob_sha": "17003c0a015abdb5c4ee8b847c0e17e049e0e0e1",
+      "role": "Independent archive regression coverage",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/e2e/resonance-sensory.spec.mjs",
+      "blob_sha": "b865b3c15565f026188f068641c909ba6a969a0f",
+      "role": "Independent archive regression coverage",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "frontend/e2e/restored-landings.spec.mjs",
       "role": "nine-design landing archive or acceptance",
       "state": "implemented-unverified",
@@ -498,6 +510,198 @@
       "role": "nine-design landing archive or acceptance",
       "state": "implemented-unverified",
       "blob_sha": "751d4fd85e29f7aa0e0bdd65dc70e292d545f842"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/art-0.svg",
+      "blob_sha": "92b0a80493f5e1cf6dbbd22d2fea843e4a82dde0",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/art-1.svg",
+      "blob_sha": "5a4418ba4ff167eb58f17c10f4975a98763cdf33",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/art-2.svg",
+      "blob_sha": "d7fb6b13840ac9f341eb9ded6d9f266b0dfa1e41",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/art-3.svg",
+      "blob_sha": "8026f82f51fdf6eb4c16eb53b233560220981a09",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/art-4.svg",
+      "blob_sha": "2333e618e54a9dcb54a8a115efd325db2c357b43",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/art-5.svg",
+      "blob_sha": "af435e4a6de974d2a6e709b3c203f54e623b05bc",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/audio.js",
+      "blob_sha": "e2421a249141931a7629eda5878764b74ce704e4",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/effects.js",
+      "blob_sha": "24d02ac65632030ad82af0f8fe96482f5cc91039",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/index.html",
+      "blob_sha": "d22ac79353fd7a6562f7e327728adaf8326c081f",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/landing.css",
+      "blob_sha": "32690c0c763d83c33d4d8fe28b8e86b9ae492b86",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/landing.js",
+      "blob_sha": "31071bc9c7915dfd6c64dc5cc64a224eadfaa19e",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/mark.svg",
+      "blob_sha": "663672b9741cd40d594b41df5204ff3207f681c0",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/projects.js",
+      "blob_sha": "0ee551d2fb6af757f691ff95d1dc8c0e772bafc8",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/world.js",
+      "blob_sha": "b1a982c38e2c76def8a62cb0051361cd3d2d479b",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/about.html",
+      "blob_sha": "6133da55e57ba627f528b649c99d6e7385bc1f6f",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/architecture.html",
+      "blob_sha": "59307d7ef6cfb868aa60727cacd75afebf74690a",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/art-0.svg",
+      "blob_sha": "92b0a80493f5e1cf6dbbd22d2fea843e4a82dde0",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/art-1.svg",
+      "blob_sha": "5a4418ba4ff167eb58f17c10f4975a98763cdf33",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/art-2.svg",
+      "blob_sha": "d7fb6b13840ac9f341eb9ded6d9f266b0dfa1e41",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/art-3.svg",
+      "blob_sha": "8026f82f51fdf6eb4c16eb53b233560220981a09",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/art-4.svg",
+      "blob_sha": "2333e618e54a9dcb54a8a115efd325db2c357b43",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/art-5.svg",
+      "blob_sha": "af435e4a6de974d2a6e709b3c203f54e623b05bc",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/audio.js",
+      "blob_sha": "234813052159573a05f61ff4dbb076eb9b47b28b",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/effects.js",
+      "blob_sha": "41ee3033deb1379bc45885956c8c668fcf460b94",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/index.html",
+      "blob_sha": "aafc80677fb87d95438f624daa4106e6755c772a",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/landing.css",
+      "blob_sha": "52410483811e6b525f2a34d10a5ab191e337564e",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/landing.js",
+      "blob_sha": "b9474d317a8a1815e572e68b4c2c032b8dce7a07",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/mark.svg",
+      "blob_sha": "957e2eeaea35f7e9f2f96ba3c05fdc6fb802b733",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/projects.js",
+      "blob_sha": "0ee551d2fb6af757f691ff95d1dc8c0e772bafc8",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/start.html",
+      "blob_sha": "3e9b78ca8f4f138fc9295b85a8a0a9af512c6465",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/templates.html",
+      "blob_sha": "36f2c04c626e50cb8a78916ff90b5f854854de73",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/world.js",
+      "blob_sha": "eb28bdd5b4113047827f629c99cb5585798270cc",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/landing/about.html",
@@ -719,6 +923,18 @@
       "path": "frontend/tests/resonance-audio.test.mjs",
       "blob_sha": "f036e724ee720207b629207da1c3f65737c2a712",
       "role": "Resonance sound profile tests",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/tests/resonance-original.test.mjs",
+      "blob_sha": "08a72d6a074099d2e22a7d0bc731872c84a126c6",
+      "role": "Independent archive regression coverage",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/tests/resonance-sensory.test.mjs",
+      "blob_sha": "20a881a28a666e20b568917e2b6acf4372565d25",
+      "role": "Independent archive regression coverage",
       "state": "implemented-unverified"
     },
     {
@@ -1379,7 +1595,43 @@
       "frontend/public/lab/assets/icon-database.svg",
       "frontend/public/lab/assets/icon-store.svg",
       "frontend/public/lab/assets/icon-scroll.svg",
-      "frontend/public/lab/src/gallery.css"
+      "frontend/public/lab/src/gallery.css",
+      "frontend/public/landing-resonance-original/art-0.svg",
+      "frontend/public/landing-resonance-original/art-1.svg",
+      "frontend/public/landing-resonance-original/art-2.svg",
+      "frontend/public/landing-resonance-original/art-3.svg",
+      "frontend/public/landing-resonance-original/art-4.svg",
+      "frontend/public/landing-resonance-original/art-5.svg",
+      "frontend/public/landing-resonance-original/audio.js",
+      "frontend/public/landing-resonance-original/effects.js",
+      "frontend/public/landing-resonance-original/index.html",
+      "frontend/public/landing-resonance-original/landing.css",
+      "frontend/public/landing-resonance-original/landing.js",
+      "frontend/public/landing-resonance-original/mark.svg",
+      "frontend/public/landing-resonance-original/projects.js",
+      "frontend/public/landing-resonance-original/world.js",
+      "frontend/public/landing-sensory/about.html",
+      "frontend/public/landing-sensory/architecture.html",
+      "frontend/public/landing-sensory/art-0.svg",
+      "frontend/public/landing-sensory/art-1.svg",
+      "frontend/public/landing-sensory/art-2.svg",
+      "frontend/public/landing-sensory/art-3.svg",
+      "frontend/public/landing-sensory/art-4.svg",
+      "frontend/public/landing-sensory/art-5.svg",
+      "frontend/public/landing-sensory/audio.js",
+      "frontend/public/landing-sensory/effects.js",
+      "frontend/public/landing-sensory/index.html",
+      "frontend/public/landing-sensory/landing.css",
+      "frontend/public/landing-sensory/landing.js",
+      "frontend/public/landing-sensory/mark.svg",
+      "frontend/public/landing-sensory/projects.js",
+      "frontend/public/landing-sensory/start.html",
+      "frontend/public/landing-sensory/templates.html",
+      "frontend/public/landing-sensory/world.js",
+      "frontend/tests/resonance-original.test.mjs",
+      "frontend/e2e/resonance-original.spec.mjs",
+      "frontend/tests/resonance-sensory.test.mjs",
+      "frontend/e2e/resonance-sensory.spec.mjs"
     ],
     "execution": [
       "document/six-phase-execution.md",
