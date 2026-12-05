@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-05",
-  "reviewed_source_commit": "db3300aad9ed0ac83128581e9dd1c2a5742c398e",
-  "stage": "all-branches-source-consolidated-combined-acceptance-pending",
+  "reviewed_source_commit": "8d463e4b2c91ebfcf95fef694989aecc4c5e7be1",
+  "stage": "nine-landing-archive-source-restored-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -63,13 +63,13 @@
     },
     {
       "path": "frontend/app/landings/[slug]/page.jsx",
-      "blob_sha": "9caad6305b6faa781729292b5656419697823fd1",
+      "blob_sha": "f20924619ad50ff2b7ef07b65b07360b779020fb",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/app/landings/page.jsx",
-      "blob_sha": "90d267a24c7a569c95a5d715d10b7e51a1a2e30c",
+      "blob_sha": "fbbbdcc24d04ad7f89422843dd69919743a616e2",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
@@ -135,9 +135,9 @@
     },
     {
       "role": "V2 UI, dependency lock or acceptance test",
-      "state": "observed",
+      "state": "implemented-unverified",
       "path": "frontend/app/v2.css",
-      "blob_sha": "e3ba1ed624394afb71ba3e0d435ceee2caeaa9d9"
+      "blob_sha": "9eaccb074fa37768ebae26f18580fa458710442b"
     },
     {
       "path": "frontend/app/v3.css",
@@ -150,6 +150,18 @@
       "blob_sha": "3129b1bf78d8e85ec84dc19c705b175253a0ec50",
       "role": "reusable public UI",
       "state": "observed"
+    },
+    {
+      "path": "frontend/components/classic-home.jsx",
+      "role": "nine-design landing archive or acceptance",
+      "state": "implemented-unverified",
+      "blob_sha": "9ad406f158abdc8ca4564843fd702a7b6033db17"
+    },
+    {
+      "path": "frontend/components/creative-home.jsx",
+      "role": "nine-design landing archive or acceptance",
+      "state": "implemented-unverified",
+      "blob_sha": "28ad958345410eb6aae9af62d185d0c70eac679a"
     },
     {
       "path": "frontend/components/demo.jsx",
@@ -171,13 +183,13 @@
     },
     {
       "path": "frontend/components/landing-collection.css",
-      "blob_sha": "5c0424743a85e6924a97e02feedd50f8a5416fed",
+      "blob_sha": "928493b5e009f19420cca988ce9397ededd1d7c4",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/components/landing-collection.jsx",
-      "blob_sha": "4fb53a63a515106db091056e88c34f57ff75c7b2",
+      "blob_sha": "0eb902767e93d081bb9bf0f667cd9e2b83fe4d10",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
@@ -225,9 +237,9 @@
     },
     {
       "role": "V2 UI, dependency lock or acceptance test",
-      "state": "observed",
+      "state": "implemented-unverified",
       "path": "frontend/components/v2-motion.jsx",
-      "blob_sha": "42c5eab6195fc84f05fbc72173f48064a41eda9c"
+      "blob_sha": "f3f2f65a3fc77b222977f7eb1a7b2cf48b8ed3b8"
     },
     {
       "role": "V2 UI, dependency lock or acceptance test",
@@ -255,7 +267,7 @@
     },
     {
       "path": "frontend/e2e/landings.spec.mjs",
-      "blob_sha": "241d02368707ec620ef3bacae249f3e0b610f8e1",
+      "blob_sha": "44031c78f67c18117480d674dc589e4b52376bc8",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
@@ -276,6 +288,12 @@
       "blob_sha": "e5a0db199507c1e7f1abd3d1cf736826cc7d66c6",
       "role": "frontend verification",
       "state": "observed"
+    },
+    {
+      "path": "frontend/e2e/restored-landings.spec.mjs",
+      "role": "nine-design landing archive or acceptance",
+      "state": "implemented-unverified",
+      "blob_sha": "308c6abe9d5df8189f61ef0e9e04af657a88915e"
     },
     {
       "role": "V2 UI, dependency lock or acceptance test",
@@ -303,7 +321,7 @@
     },
     {
       "path": "frontend/lib/landings.mjs",
-      "blob_sha": "ac903b37dfada64ea35975611ef6b68b59becd91",
+      "blob_sha": "81882cf43b45f65b6d36689986457b15acbc24f4",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
@@ -336,6 +354,24 @@
       "blob_sha": "525f80ed922746fc72ad751dafec14d72aebe737",
       "role": "independent frontend runtime/config/catalog",
       "state": "observed"
+    },
+    {
+      "path": "frontend/public/landing-green/index.html",
+      "role": "nine-design landing archive or acceptance",
+      "state": "implemented-unverified",
+      "blob_sha": "cd5849eb459033b880b3bbe9ea24663d070c379f"
+    },
+    {
+      "path": "frontend/public/landing-green/landing.css",
+      "role": "nine-design landing archive or acceptance",
+      "state": "implemented-unverified",
+      "blob_sha": "7ccd18a495debd8c21259ed142fc393e0db1b2d1"
+    },
+    {
+      "path": "frontend/public/landing-green/landing.js",
+      "role": "nine-design landing archive or acceptance",
+      "state": "implemented-unverified",
+      "blob_sha": "751d4fd85e29f7aa0e0bdd65dc70e292d545f842"
     },
     {
       "path": "frontend/public/landing/art-0.svg",
@@ -387,7 +423,7 @@
     },
     {
       "path": "frontend/public/landing/index.html",
-      "blob_sha": "8786a222e0beefa8fdab75a8e5b0bc6064682a16",
+      "blob_sha": "d22ac79353fd7a6562f7e327728adaf8326c081f",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
@@ -459,7 +495,7 @@
     },
     {
       "path": "frontend/tests/landings.test.mjs",
-      "blob_sha": "3549e05abc63f09b67ad9222995d37813ec3d789",
+      "blob_sha": "14eb888f86af89b795f446bb9b9b068c2675bf1b",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
@@ -1090,7 +1126,13 @@
       "frontend/public/landing/effects.js",
       "frontend/public/landing/mark.svg",
       "frontend/public/landing/projects.js",
-      "frontend/public/landing/world.js"
+      "frontend/public/landing/world.js",
+      "frontend/components/classic-home.jsx",
+      "frontend/components/creative-home.jsx",
+      "frontend/public/landing-green/index.html",
+      "frontend/public/landing-green/landing.css",
+      "frontend/public/landing-green/landing.js",
+      "frontend/e2e/restored-landings.spec.mjs"
     ],
     "execution": [
       "document/six-phase-execution.md",
