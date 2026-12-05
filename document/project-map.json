@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-05",
-  "reviewed_source_commit": "cf16ec52573fa12138ee3dcfef9d48c0de2cd383",
-  "stage": "resonance-footsteps-portrait-acceptance-pending",
+  "reviewed_source_commit": "47b3af0d02c72291c4eb3fc6821009ad90524cf5",
+  "stage": "resonance-adaptive-navigation-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -261,7 +261,7 @@
     },
     {
       "path": "frontend/e2e/landing-resonance.spec.mjs",
-      "blob_sha": "a2f876068222b292ab9186e507373be58bf52688",
+      "blob_sha": "a41aad2f2b0337200af61fb1ba1f73901c014370",
       "role": "Resonance landing acceptance checks",
       "state": "implemented-unverified"
     },
@@ -459,7 +459,7 @@
     },
     {
       "path": "frontend/public/landing/index.html",
-      "blob_sha": "2792964f1560cb7eeaccc59c923744e6967ffe29",
+      "blob_sha": "aa3ba0a6955620370162e6f7b5d32d206b593c24",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
@@ -525,7 +525,7 @@
     },
     {
       "path": "frontend/tests/landing.test.mjs",
-      "blob_sha": "00f2e5b1cffc03048f491a5d3111262ba03f8f55",
+      "blob_sha": "10e09ab2b21ab7be63a90dd9df18f568a0ab35e7",
       "role": "Resonance landing acceptance checks",
       "state": "implemented-unverified"
     },
@@ -1044,6 +1044,54 @@
       "blob_sha": "1f695a24449df5384ede93bb92c485086203968c",
       "role": "Resonance Night Walk scroll story",
       "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/templates.html",
+      "blob_sha": "73e10e50e02ed806b73c91a2e9229a1bbb2f4f9c",
+      "role": "Resonance standalone navigation and pages",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/features.html",
+      "blob_sha": "80de9a2194d9c0375ebe4183b716be404e9f95cd",
+      "role": "Resonance standalone navigation and pages",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/about.html",
+      "blob_sha": "24ee1440f30f48779912bbe9a556278194eb4e7d",
+      "role": "Resonance standalone navigation and pages",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/start.html",
+      "blob_sha": "f9cc6c52a2e475b3dcb08293ac50acc6538615e0",
+      "role": "Resonance standalone navigation and pages",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/navigation.css",
+      "blob_sha": "32c35e819b1a5943d7256c84447dcafac8fec175",
+      "role": "Resonance standalone navigation and pages",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/navigation.js",
+      "blob_sha": "b0344f6f67802bd5a201b78bd4a86e7f2c31b25f",
+      "role": "Resonance standalone navigation and pages",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/pages.css",
+      "blob_sha": "50d67487f73dd90747b5259856cbe150d5504c04",
+      "role": "Resonance standalone navigation and pages",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/pages.js",
+      "blob_sha": "6208213675170325341016fd1b2ed28b26a94f2e",
+      "role": "Resonance standalone navigation and pages",
+      "state": "implemented-unverified"
     }
   ],
   "services": [
@@ -1211,7 +1259,15 @@
       "frontend/public/landing/scroll-motion.js",
       "frontend/tests/resonance-audio.test.mjs",
       "frontend/public/landing/hero-story.js",
-      "frontend/tests/hero-story.test.mjs"
+      "frontend/tests/hero-story.test.mjs",
+      "frontend/public/landing/templates.html",
+      "frontend/public/landing/features.html",
+      "frontend/public/landing/about.html",
+      "frontend/public/landing/start.html",
+      "frontend/public/landing/navigation.css",
+      "frontend/public/landing/navigation.js",
+      "frontend/public/landing/pages.css",
+      "frontend/public/landing/pages.js"
     ],
     "execution": [
       "document/six-phase-execution.md",

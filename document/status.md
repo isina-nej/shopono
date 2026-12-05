@@ -157,3 +157,6 @@ Added a native sticky, scroll-scrubbed night street illustration, hunched walkin
 
 ## Night Walk foot contacts and portrait scene
 Shared gait math aligns alternating foot contacts with finite synthesized wet footstep samples. Only visible crossed contacts on scroll frames trigger audio; skipped frames collapse to latest visible contact and rapid bursts are limited. Dedicated portrait alley artwork, closer walker, 12 contacts and shorter 200svh pin on narrow phones; desktop has 24 contact boundaries. Unit and browser tests authored; listening and visual acceptance pending.
+
+## Resonance adaptive navigation and independent pages
+Added morphing wide-to-floating header with 64px entry / 24px exit hysteresis, accessible mobile disclosure, active page links and four standalone RTL pages for templates, features, about and start. Gallery filters and local brief/download are client-side by design; no authentication, tenant creation or real submission added. Existing Night Walk/audio untouched. Tests authored; browser and full CI acceptance pending.

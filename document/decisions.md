@@ -101,3 +101,6 @@ Use native sticky layout and original procedural Canvas 2D for a layered 2.5D ni
 
 ## Night Walk contact synchronization
 Use the same normalized step phase for foot geometry and contact events, rather than a timer or scroll-speed pulse. Suppress stale bursts on skipped frames; keep user mute and reduced-motion behavior. Render a separate mobile portrait scene with native scrolling.
+
+## Resonance independent navigation
+Keep the experimental standalone landing architecture. Share one scoped navigation stylesheet/module across five static documents, preserve existing conversion routes /request/ and /contact/, and use a local-only brief rather than inventing auth or submission endpoints. Native scrolling, reduced-motion and manual pause retained. No dependency or backend change.
