@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Shopono",
-  "reviewed_on": "2026-12-04",
+  "reviewed_on": "2026-12-05",
   "reviewed_source_commit": "8815d4b72a61ad624bb72478e4efb84eae9a3916",
   "stage": "all-development-branches-consolidated-v3-acceptance-and-production-gates-pending",
   "runtime_verified": false,
@@ -696,6 +696,30 @@
       "blob_sha": "58d712921a228691de52c6e0321ec36404d5a23a",
       "role": "project entrypoint",
       "state": "observed"
+    },
+    {
+      "path": "frontend/public/landing/index.html",
+      "blob_sha": "18e38abfe28c0a00b53e0b50f8e1cf5880a992da",
+      "role": "V4 standalone RTL interactive marketing prototype",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/landing.css",
+      "blob_sha": "7ccd18a495debd8c21259ed142fc393e0db1b2d1",
+      "role": "V4 standalone RTL interactive marketing prototype",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/landing.js",
+      "blob_sha": "751d4fd85e29f7aa0e0bdd65dc70e292d545f842",
+      "role": "V4 standalone RTL interactive marketing prototype",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/tests/landing.test.mjs",
+      "blob_sha": "4bb6e660715e26a87f9af75b49a455057872b1dc",
+      "role": "standalone landing source checks",
+      "state": "implemented-unverified"
     }
   ],
   "services": [
