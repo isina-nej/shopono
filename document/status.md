@@ -121,3 +121,6 @@ User explicitly authorized merging all Shopono branches into main. Integrated la
 
 ## Orbit Lab independent landing — 2026-12-05
 Source ebe216aff8dc2e22c04739f0cfb5bfa2da713a36: add a sixth independent design experiment, linked from /landings/ at /lab/index.html (also /lab/ on the static preview server). Canonical homepage, five existing gallery designs, React Orbit, Resonance, Mega theme and backend remain unchanged. No new dependencies, tenant access, user data or real checkout. Standalone build and two local Node tests passed; Chromium DOM-injected source checks passed at 1440x900, 820x1180 and 393x852 for themes, colors, viewport, language/direction, overflow, motion pause and fallback; WebGL unavailable in this sandbox. This does not verify actual URL/static export routing, real GPU rendering, full Next build, integrated CI or performance. The previous V3 pause overflow remains an open historical regression. See [Orbit Lab design and acceptance](frontend/orbit-lab.md). New topic branch only; no manual deployment or merge.
+
+
+CI checkpoint: Phase-zero workflow 47564964351 on 25e707f completed successfully. Add this topic branch to the existing frontend push workflow; full frontend CI on the resulting commit remains pending. No source asset or prior landing changed.

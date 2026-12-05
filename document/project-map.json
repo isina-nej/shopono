@@ -9,7 +9,7 @@
   "source_files": [
     {
       "path": ".github/workflows/a3-frontend.yml",
-      "blob_sha": "a0a64380f90629778405c101070b59a8c3ed466c",
+      "blob_sha": "caa7dce4f3c5c53d75666f664a4f57077fbadebc",
       "role": "frontend verification",
       "state": "observed"
     },

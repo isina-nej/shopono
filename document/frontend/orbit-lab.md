@@ -28,3 +28,6 @@ npm run preview
 Open http://127.0.0.1:3004/lab/ or http://127.0.0.1:3004/lab/index.html. Existing / and /landings/ remain available. Stop preview before running `npx playwright install chromium` and `npm run test:e2e` (the Playwright config starts its own preview server).
 
 Remaining: full integrated CI, actual WebGL GPU visual review, reduced-motion and keyboard audit, representative performance measurements, and previous V3 overflow regression. Keep main and deployment separate until approval. No backend migration, database or credentials involved.
+
+
+CI checkpoint: Phase-zero workflow 47564964351 on 25e707f completed successfully. Add this topic branch to the existing frontend push workflow; full frontend CI on the resulting commit remains pending. No source asset or prior landing changed.
