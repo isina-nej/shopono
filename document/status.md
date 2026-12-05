@@ -142,3 +142,6 @@ Source adds reversible viewport-relative motion, chapter navigation, hero orbit/
 
 ## Resonance differentiated audio
 Source implements separate hover profiles for cards/navigation/buttons, continuous filtered scroll noise driven by signed velocity, idle fade, distinct click and chapter cues, compression and per-event rate limits. Unit tests authored; actual listening/browser and full context acceptance pending.
+
+## Resonance jet audio correction
+User reported inaudible audio. Corrected pending-autoplay button behavior and retry on trusted activation, added amplified filtered wind plus variable-pitch turbine with bounded gain and idle decay. Actual user browser and listening acceptance remain open; exact cause of reported silence not verified.

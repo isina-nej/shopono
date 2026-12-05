@@ -86,3 +86,6 @@ Use native scroll, frame-batched CSS variables and bounded transforms rather tha
 
 ## Resonance interaction sound design
 Use original Web Audio synthesis with separate hover and scroll signal paths, bounded levels and idle fade instead of repetitive scroll clicks or external sound assets. Keep explicit mute and hidden-tab silence.
+
+## Jet sound correction
+Use filtered procedural wind plus a variable-pitch turbine and explicit activation retry rather than relying on autoplay. Preserve mute and bounded gain.

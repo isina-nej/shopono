@@ -10,3 +10,6 @@ New local scroll-motion module batches geometry reads and CSS writes in requestA
 
 ## Differentiated interaction sound
 Procedural two-tone crystal hover profiles, filtered noise scroll sweep with velocity-dependent gain and direction-dependent filter, idle fade, separate click and chapter cues, master compressor and bounded event rates. Original synthesis, no downloads or dependency. Default audio intent, mute and browser gesture constraints unchanged. Listening acceptance pending.
+
+## Jet scroll audio
+Signed scroll velocity drives a bounded wind envelope and turbine pitch (85–505 Hz). Idle fades both layers. Pending activation button explicitly starts audio instead of muting; trusted gestures retry resume even if earlier autoplay is pending. No autoplay bypass. User-reported silence not independently reproduced. Listening and browser acceptance pending.
