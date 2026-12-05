@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-05",
-  "reviewed_source_commit": "8d0014c30d508385b26e8d3f213038b042c340fc",
-  "stage": "resonance-jet-audio-acceptance-pending",
+  "reviewed_source_commit": "7f8fa99f6dd39e3526a3be7fb107394c9770b503",
+  "stage": "resonance-rain-audio-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -447,7 +447,7 @@
     },
     {
       "path": "frontend/public/landing/audio.js",
-      "blob_sha": "c9bb279aad3dab7e3d34a6183933483e81962beb",
+      "blob_sha": "5e48d360c3b0f6d53e7c4d57d4937a5945d01992",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
@@ -471,7 +471,7 @@
     },
     {
       "path": "frontend/public/landing/landing.js",
-      "blob_sha": "2487e400b91996826cdec176220c6832897838ba",
+      "blob_sha": "e7b5c8528e6f06848854036d4873cbba599a84c2",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
@@ -1029,7 +1029,7 @@
     },
     {
       "path": "frontend/tests/resonance-audio.test.mjs",
-      "blob_sha": "83db4a528e4beec5ea8a8e13d73a99ff46db59da",
+      "blob_sha": "e94ee3569879ffb9ffcf3ed2c2a06d5079fa9653",
       "role": "Resonance sound profile tests",
       "state": "implemented-unverified"
     }

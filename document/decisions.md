@@ -89,3 +89,6 @@ Use original Web Audio synthesis with separate hover and scroll signal paths, bo
 
 ## Jet sound correction
 Use filtered procedural wind plus a variable-pitch turbine and explicit activation retry rather than relying on autoplay. Preserve mute and bounded gain.
+
+## Rain interaction sound
+Replace harsh turbine synthesis with filtered stereo rain and distant low-frequency thunder, using a scroll velocity dead zone and cooldown. Keep activation and mute safeguards.

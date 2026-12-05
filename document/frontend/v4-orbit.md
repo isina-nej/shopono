@@ -13,3 +13,6 @@ Procedural two-tone crystal hover profiles, filtered noise scroll sweep with vel
 
 ## Jet scroll audio
 Signed scroll velocity drives a bounded wind envelope and turbine pitch (85–505 Hz). Idle fades both layers. Pending activation button explicitly starts audio instead of muting; trusted gestures retry resume even if earlier autoplay is pending. No autoplay bypass. User-reported silence not independently reproduced. Listening and browser acceptance pending.
+
+## Rain and distant thunder
+Replaces jet profile with soft filtered stereo procedural rain. Dead zone through 450 px/s, bounded intensity above it, randomized thunder cooldown (first 8–15 seconds, subsequent 14–26 seconds) and high-speed gate. Slow or idle scroll fades rain and cancels thunder; section cue gated by speed. No external audio, dependencies or changes to animation. Listening acceptance pending.

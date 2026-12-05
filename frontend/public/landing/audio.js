@@ -1,10 +1,11 @@
 // Original procedural UI sound design; no external audio or network requests.
-export const scrollMix=speed=>Math.max(0,Math.min(1,Math.abs(speed)/1800));
-export function jetProfile(speed){
- const m=scrollMix(speed);return {wind:m===0?0:.09+.32*Math.pow(m,.7),cutoff:420+3100*m,pitch:85+420*m,turbine:m===0?0:.018+.065*m};
+export const scrollMix=speed=>Math.max(0,Math.min(1,(Math.abs(speed)-450)/1950));
+export function rainProfile(speed){
+ const m=scrollMix(speed);return {gain:.25*Math.pow(m,.85),cutoff:1000+1600*m,thunder:m>=.72};
 }
+export function thunderEligible(speed,now,next){return rainProfile(speed).thunder&&now>=next;}
 export class AmbientAudio {
- constructor(){this.ctx=null;this.active=false;this.last={};}
+ constructor(){this.ctx=null;this.active=false;this.last={};this.nextThunder=Infinity;}
  async toggle(){if(this.active){this.stop();return false;}return this.start();}
  async start(){
   if(this.active&&this.ctx?.state==='running')return true;
@@ -16,26 +17,33 @@ export class AmbientAudio {
    this.master.connect(limiter).connect(c.destination);
    this.filter=c.createBiquadFilter();this.filter.type='lowpass';this.filter.frequency.value=240;this.filter.connect(this.master);
    for(const [freq,amp] of [[55,.12],[82.4,.045],[110,.035],[164.8,.017]]){const o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;g.gain.value=amp;o.connect(g).connect(this.filter);o.start();}
-   const buffer=c.createBuffer(1,c.sampleRate*2,c.sampleRate),data=buffer.getChannelData(0);let last=0;
-   for(let i=0;i<data.length;i++){last=.82*last+.18*(Math.random()*2-1);data[i]=Math.max(-1,Math.min(1,last*2.7));}
+   const buffer=c.createBuffer(2,c.sampleRate*8,c.sampleRate);
+   for(let channel=0;channel<2;channel++){const data=buffer.getChannelData(channel);let rain=0,drop=0;for(let i=0;i<data.length;i++){const noise=Math.random()*2-1;rain=.6*rain+.4*noise;if(Math.random()<.002)drop=.25+Math.random()*.45;drop*=.96;data[i]=rain*(.5+drop);}}
    const source=c.createBufferSource();source.buffer=buffer;source.loop=true;
-   this.scrollFilter=c.createBiquadFilter();this.scrollFilter.type='bandpass';this.scrollFilter.frequency.value=380;this.scrollFilter.Q.value=.7;
+   this.scrollFilter=c.createBiquadFilter();this.scrollFilter.type='lowpass';this.scrollFilter.frequency.value=1000;this.scrollFilter.Q.value=.3;
    this.scrollGain=c.createGain();this.scrollGain.gain.value=0;source.connect(this.scrollFilter).connect(this.scrollGain).connect(this.master);source.start();
-   this.jet=c.createOscillator();this.jet.type='triangle';this.jet.frequency.value=85;this.jetGain=c.createGain();this.jetGain.gain.value=0;this.jet.connect(this.jetGain).connect(this.master);this.jet.start();
+   this.thunderBuffer=c.createBuffer(1,c.sampleRate*4,c.sampleRate);const rumble=this.thunderBuffer.getChannelData(0);let low=0;for(let i=0;i<rumble.length;i++){low=.985*low+.015*(Math.random()*2-1);rumble[i]=low*3;}
   }
   if(this.ctx.state!=='running'){await Promise.race([this.ctx.resume(),new Promise(resolve=>setTimeout(resolve,350))]);if(this.ctx.state!=='running')return false;}
-  this.master.gain.setTargetAtTime(.68,this.ctx.currentTime,.25);this.active=true;return true;
+  this.master.gain.setTargetAtTime(.68,this.ctx.currentTime,.25);this.active=true;this.nextThunder=this.ctx.currentTime+8+Math.random()*7;return true;
  }
- stop(){if(!this.ctx)return;this.master.gain.setTargetAtTime(0,this.ctx.currentTime,.06);this.scrollGain.gain.setTargetAtTime(0,this.ctx.currentTime,.03);this.jetGain.gain.setTargetAtTime(0,this.ctx.currentTime,.03);this.active=false;clearTimeout(this.scrollTimer);}
+ stop(){if(!this.ctx)return;this.master.gain.setTargetAtTime(0,this.ctx.currentTime,.06);this.scrollGain.gain.setTargetAtTime(0,this.ctx.currentTime,.03);this.cancelThunder();this.active=false;clearTimeout(this.scrollTimer);}
  update(p){if(this.active)this.filter.frequency.setTargetAtTime(180+p*540,this.ctx.currentTime,.1);}
  scroll(speed){
   if(!this.active)return;
-  const t=this.ctx.currentTime,p=jetProfile(speed);
-  this.scrollFilter.frequency.setTargetAtTime(p.cutoff,t,.055);
-  this.scrollGain.gain.setTargetAtTime(p.wind,t,.035);
-  this.jet.frequency.setTargetAtTime(p.pitch,t,.07);
-  this.jetGain.gain.setTargetAtTime(p.turbine,t,.05);
-  clearTimeout(this.scrollTimer);this.scrollTimer=setTimeout(()=>{if(this.active){const now=this.ctx.currentTime;this.scrollGain.gain.setTargetAtTime(0,now,.14);this.jetGain.gain.setTargetAtTime(0,now,.14);this.jet.frequency.setTargetAtTime(85,now,.2);}},140);
+  const t=this.ctx.currentTime,p=rainProfile(speed);
+  this.scrollFilter.frequency.setTargetAtTime(p.cutoff,t,.18);
+  this.scrollGain.gain.setTargetAtTime(p.gain,t,p.gain===0?.12:.16);
+  if(p.gain===0)this.cancelThunder();
+  if(thunderEligible(speed,t,this.nextThunder)){this.nextThunder=t+14+Math.random()*12;this.thunder();}
+  clearTimeout(this.scrollTimer);this.scrollTimer=setTimeout(()=>{if(this.active){this.scrollGain.gain.setTargetAtTime(0,this.ctx.currentTime,.2);this.cancelThunder();}},180);
+ }
+ cancelThunder(){if(this.thunderVoice){const {source,gain}=this.thunderVoice;const t=this.ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setTargetAtTime(0,t,.12);try{source.stop(t+.6);}catch{}this.thunderVoice=null;}}
+ thunder(){
+  this.cancelThunder();const c=this.ctx,t=c.currentTime,source=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain();
+  source.buffer=this.thunderBuffer;filter.type='lowpass';filter.frequency.value=180;filter.Q.value=.2;
+  gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.14,t+.35);gain.gain.linearRampToValueAtTime(.065,t+1.1);gain.gain.linearRampToValueAtTime(.09,t+1.6);gain.gain.linearRampToValueAtTime(0,t+3.8);
+  source.connect(filter).connect(gain).connect(this.master);this.thunderVoice={source,gain};source.onended=()=>{source.disconnect();filter.disconnect();gain.disconnect();if(this.thunderVoice?.source===source)this.thunderVoice=null;};source.start(t);source.stop(t+4);
  }
  tone(f,to,amp,duration,delay=0,type='sine'){
   const c=this.ctx,t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();

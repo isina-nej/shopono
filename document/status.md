@@ -145,3 +145,6 @@ Source implements separate hover profiles for cards/navigation/buttons, continuo
 
 ## Resonance jet audio correction
 User reported inaudible audio. Corrected pending-autoplay button behavior and retry on trusted activation, added amplified filtered wind plus variable-pitch turbine with bounded gain and idle decay. Actual user browser and listening acceptance remain open; exact cause of reported silence not verified.
+
+## Resonance rain audio
+User rejected harsh jet audio. Removed turbine; procedural stereo rain starts above 450 px/s, increases to 2400 px/s, with occasional low rumble only at high velocity and randomized cooldown. Slow/idle scroll fades effects; hover/click retained. Listening and browser acceptance pending.
