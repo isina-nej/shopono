@@ -19,7 +19,8 @@ test("V3 cinematic hero follows scroll in both directions",async({page},info)=>{
   await expect(hero).toHaveAttribute("data-chapter","assemble");
   await page.getByRole("button",{name:"توقف حرکت"}).click();
   await expect(hero).toHaveAttribute("data-cinematic","static");
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+  await expect(page.locator(".v2-story-preview").first()).toHaveCSS("transform","none");
 });
 test("V3 static hero preserves content and controls",async({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"});

@@ -62,3 +62,11 @@
 
 /* Honor focus and static pause without reserving cinematic scroll distance. */
 .v3-hero[data-cinematic="static"] .v3-camera,.v3-hero[data-cinematic="static"] .v3-rig,.v3-hero[data-cinematic="static"] .v3-wing{will-change:auto}
+/* Static mode must not retain an inline Motion transform from the active scene. Scope clipping to decorative art, not interactive content. */
+.v3-hero[data-cinematic="static"] .v3-stage{overflow:clip}
+.v3-hero[data-cinematic="static"] .v3-camera{transform:none!important}
+.v3-hero[data-cinematic="static"] .v3-rig{transform:rotateY(-25deg) rotateX(10deg)!important}
+.v3-hero[data-cinematic="static"] .v3-wing-left{transform:translate3d(-46px,-18px,-35px) rotateY(-12deg)!important;opacity:1!important}
+.v3-hero[data-cinematic="static"] .v3-wing-right{transform:translate3d(46px,20px,-35px) rotateY(12deg)!important;opacity:1!important}
+.v3-hero[data-cinematic="static"] .v3-stage-caption{opacity:1!important}
+@media(max-width:640px){.v3-hero[data-cinematic="static"] .v3-rig{transform:rotateY(-14deg) rotateX(6deg)!important}}
