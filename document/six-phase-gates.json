@@ -377,5 +377,11 @@
         "limitations": "User log does not print git SHA in this invocation; previous local log confirmed ee04459. No native Frappe or live tenant tests in this run. Chromium only; no real mobile hardware, visual quality, load or production backend image verification."
       }
     }
+  },
+  "mega_reference": {
+    "source": "5881638133ed729502eea33516b0ffe6b60ebad2",
+    "state": "implemented-unverified",
+    "scope": "fixture-only theme SDK and editor; no live adapter, installer, persistence or secure merchant editing",
+    "tests": "new unit and browser tests authored, execution pending"
   }
 }

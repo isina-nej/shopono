@@ -1,0 +1,160 @@
+[
+  {
+    "id": "brand",
+    "type": "text",
+    "label": "نام برند",
+    "default": "مگا"
+  },
+  {
+    "id": "primary",
+    "type": "color",
+    "label": "رنگ اصلی",
+    "default": "#d92742"
+  },
+  {
+    "id": "background",
+    "type": "color",
+    "label": "پس‌زمینه",
+    "default": "#f6f7fa"
+  },
+  {
+    "id": "surface",
+    "type": "color",
+    "label": "رنگ کارت",
+    "default": "#ffffff"
+  },
+  {
+    "id": "text",
+    "type": "color",
+    "label": "رنگ متن",
+    "default": "#202637"
+  },
+  {
+    "id": "fontSize",
+    "type": "range",
+    "label": "اندازه متن",
+    "default": 14,
+    "min": 12,
+    "max": 20
+  },
+  {
+    "id": "radius",
+    "type": "range",
+    "label": "گردی گوشه",
+    "default": 14,
+    "min": 0,
+    "max": 32
+  },
+  {
+    "id": "gap",
+    "type": "range",
+    "label": "فاصله اجزا",
+    "default": 16,
+    "min": 4,
+    "max": 32
+  },
+  {
+    "id": "columns",
+    "type": "range",
+    "label": "ستون دسکتاپ",
+    "default": 4,
+    "min": 2,
+    "max": 6
+  },
+  {
+    "id": "mobileColumns",
+    "type": "range",
+    "label": "ستون موبایل",
+    "default": 2,
+    "min": 1,
+    "max": 2
+  },
+  {
+    "id": "heroTitle",
+    "type": "text",
+    "label": "عنوان بنر",
+    "default": "خرید هوشمند، زندگی بهتر"
+  },
+  {
+    "id": "heroText",
+    "type": "text",
+    "label": "متن بنر",
+    "default": "منتخب‌های تازه برای هر سلیقه"
+  },
+  {
+    "id": "heroColor",
+    "type": "color",
+    "label": "رنگ بنر",
+    "default": "#fce7eb"
+  },
+  {
+    "id": "announcement",
+    "type": "text",
+    "label": "پیام بالای سایت",
+    "default": "ارسال ویژه برای خریدهای منتخب"
+  },
+  {
+    "id": "motion",
+    "type": "select",
+    "label": "حرکت",
+    "default": "fade",
+    "options": [
+      "none",
+      "fade",
+      "slide"
+    ]
+  },
+  {
+    "id": "showAnnouncement",
+    "type": "boolean",
+    "label": "نمایش پیام",
+    "default": true
+  },
+  {
+    "id": "showBrands",
+    "type": "boolean",
+    "label": "نمایش برندها",
+    "default": true
+  },
+  {
+    "id": "logo",
+    "type": "image",
+    "label": "لوگو",
+    "default": ""
+  },
+  {
+    "id": "heroImage",
+    "type": "image",
+    "label": "تصویر بنر",
+    "default": ""
+  },
+  {
+    "id": "font",
+    "type": "select",
+    "label": "فونت",
+    "default": "vazirmatn",
+    "options": [
+      "vazirmatn",
+      "system"
+    ]
+  },
+  {
+    "id": "alignment",
+    "type": "select",
+    "label": "تراز بنر",
+    "default": "start",
+    "options": [
+      "start",
+      "center",
+      "end"
+    ]
+  },
+  {
+    "id": "heroHeight",
+    "type": "range",
+    "label": "ارتفاع بنر",
+    "default": 260,
+    "min": 180,
+    "max": 420
+  }
+]

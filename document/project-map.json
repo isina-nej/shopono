@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "project": "Shopono",
-  "reviewed_on": "2026-12-04",
+  "reviewed_on": "2026-12-05",
   "reviewed_source_commit": "4850a508ca6553b641427ec168b4f0e3b1556c74",
-  "stage": "orbit-fifth-public-landing-source-added-acceptance-pending",
+  "stage": "landing-and-mega-preview-consolidation-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -80,6 +80,12 @@
       "state": "observed"
     },
     {
+      "path": "frontend/app/mega.css",
+      "blob_sha": "a06beae0155b22b116c732f866b0c1028082d291",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "frontend/app/not-found.jsx",
       "blob_sha": "3f9adabbd7b5808bae01e696302250e0546507ec",
       "role": "public Next.js route or visual tokens",
@@ -120,6 +126,12 @@
       "blob_sha": "4a2e11a923684d6755b6391f5193418ac9050897",
       "role": "public Next.js route or visual tokens",
       "state": "observed"
+    },
+    {
+      "path": "frontend/app/theme-lab/mega/page.jsx",
+      "blob_sha": "34952a604b5af11bc43898c9c39c9209b9704050",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
     },
     {
       "role": "V2 UI, dependency lock or acceptance test",
@@ -167,6 +179,12 @@
       "path": "frontend/components/landing-collection.jsx",
       "blob_sha": "4fb53a63a515106db091056e88c34f57ff75c7b2",
       "role": "public landing design collection",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/components/mega-theme.jsx",
+      "blob_sha": "a0edbb9401ab7ae274eeb3de95f3270e84347938",
+      "role": "Mega reference theme and fixture-only editor acceptance",
       "state": "implemented-unverified"
     },
     {
@@ -233,6 +251,12 @@
       "path": "frontend/e2e/landings.spec.mjs",
       "blob_sha": "241d02368707ec620ef3bacae249f3e0b610f8e1",
       "role": "public landing design collection",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/e2e/mega.spec.mjs",
+      "blob_sha": "ca16c7e0581ff130d5ef4309becb84a399f7192a",
+      "role": "Mega reference theme and fixture-only editor acceptance",
       "state": "implemented-unverified"
     },
     {
@@ -344,9 +368,51 @@
       "state": "implemented-unverified"
     },
     {
+      "path": "frontend/tests/mega-theme.test.mjs",
+      "blob_sha": "fff62de5dd4f7da2113b9f14750e18abe9969c80",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "frontend/tests/orbit.test.mjs",
       "blob_sha": "37c3e75655551bd4234ba0659a2464c140757008",
       "role": "Orbit WebGL public landing and acceptance",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/themes/mega/bindings.json",
+      "blob_sha": "003c85cd3aaad058dfe3ced83a6ce285d402ae25",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/themes/mega/fixture.mjs",
+      "blob_sha": "154de6332adde4acb20667de27312b5beaeb4894",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/themes/mega/sdk.mjs",
+      "blob_sha": "e4fe43524b76aa13f7b81950a665a2d1e8349023",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/themes/mega/settings.defaults.json",
+      "blob_sha": "afd34a3e1c4970dfce1ee98efc4535bf6528bd01",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/themes/mega/settings.schema.json",
+      "blob_sha": "7808f6b1e64efa4df8a858f70ec12a66e319fbac",
+      "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/themes/mega/theme.json",
+      "blob_sha": "1cb0157b2f8ae5f6cd3a389eb53ead7f3ffd3dcb",
+      "role": "Mega reference theme and fixture-only editor acceptance",
       "state": "implemented-unverified"
     },
     {
@@ -921,6 +987,19 @@
       "infrastructure/scripts/tenant-security.py",
       "infrastructure/apps/commerce_platform/commerce_platform/api.py",
       "document/TODO.md"
+    ],
+    "theme-sdk": [
+      "document/theme-engine.md",
+      "document/mega-theme.md",
+      "document/security.md",
+      "frontend/themes/mega/theme.json",
+      "frontend/themes/mega/settings.schema.json",
+      "frontend/themes/mega/bindings.json",
+      "frontend/themes/mega/sdk.mjs",
+      "frontend/themes/mega/fixture.mjs",
+      "frontend/components/mega-theme.jsx",
+      "frontend/tests/mega-theme.test.mjs",
+      "frontend/e2e/mega.spec.mjs"
     ]
   },
   "context_pack": [
@@ -954,7 +1033,8 @@
     "document/TODO.md",
     "document/frontend/v3-cinematic.md",
     "document/frontend/landing-collection.md",
-    "document/frontend/orbit.md"
+    "document/frontend/orbit.md",
+    "document/mega-theme.md"
   ],
   "planned_modules": [
     {

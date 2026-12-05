@@ -116,3 +116,6 @@ GitHub frontend run 47558432689 on 52e615a failed 1 of 9 unit tests: floating-po
 
 ## Integrated landing regression — 2026-12-05
 CI at 4449a3a: backend passed (47562030355); frontend 47562030448 passed unit tests and static export, Chromium 20 passed, 3 skipped, 1 failed. Failure was V3 desktop document horizontal overflow after pause, not an Orbit chapter failure. Source 4850a508ca6553b641427ec168b4f0e3b1556c74 adds explicit static transforms and scoped decorative stage clipping; clears story preview transforms when paused, and asserts settled document overflow plus transform reset without dropping the original assertion. Cause is suspected stale animation/layout state, not independently isolated by a trace. New CI pending. No claim of full browser acceptance until a passing result.
+
+## Mega reference theme first increment — 2026-12-04
+Source 5881638133ed729502eea33516b0ffe6b60ebad2 adds a Persian RTL retail reference theme, 22 typed settings, 13 logical views, eight read and eight action identifiers, fixture-only catalog/cart, visual controls and in-memory draft/published snapshots. See [Mega theme](mega-theme.md). No native Builder export/import, tenant persistence, real commerce adapter, merchant authorization or actual checkout. No dependency, Docker, existing Site or main changes. New tests authored; CI/local execution pending.

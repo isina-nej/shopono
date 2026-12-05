@@ -49,3 +49,6 @@ Source 6fc74c86217695cf8232e19fa553f70c9abf0d15 adds three alternative public ho
 
 ## Orbit cinematic landing — 2026-12-05
 Source 2b2dc4ab2dfc860fba8858d5f8553cbb3eb03531 adds the fifth official homepage option, Orbit, with procedural React Three Fiber/WebGL layers, four scroll chapters, pointer tilt, accessible static fallback, existing conversion routes and tests. See [Orbit creative direction](frontend/orbit.md). Prior four designs and canonical V3 retained. No backend, tenant, dependencies or deployment changes; actual GPU/visual/performance acceptance remains pending.
+
+## ADR — Mega reference schema and fixture-only editor
+Status: implemented first increment on topic branch; native adapter proposed, not selected for production. Decision: separate declarative theme metadata/settings/bindings from renderer and synthetic commerce adapter; build lab inside existing static Next.js app without dependency or deployment changes. Use safe typed values, no arbitrary executable input. Considered direct Builder export and headless per-tenant frontend; neither is accepted until secure compatibility verified. Tenant database isolation and shared source remain unchanged. See [Mega theme](mega-theme.md) for gates.
