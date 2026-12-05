@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-05",
-  "reviewed_source_commit": "4850a508ca6553b641427ec168b4f0e3b1556c74",
-  "stage": "all-landing-and-theme-branches-consolidated-acceptance-pending",
+  "reviewed_source_commit": "db3300aad9ed0ac83128581e9dd1c2a5742c398e",
+  "stage": "all-branches-source-consolidated-combined-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
