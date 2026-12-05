@@ -78,3 +78,41 @@ test("six scroll chapters are distinct and normalized progress is reversible",as
   const samples=Array.from({length:101},(_,i)=>sceneProgress(74-1154*i/100,1800,720,74,646));
   assert.ok(samples.every((p,i)=>i===0||p>=samples[i-1]));
 });
+
+test("entry progress is zero before the actual target arrives, then reversible inside the usable viewport",async()=>{
+  const {entranceProgress,staggerProgress}=await import("../public/lab/src/cinematic.js");
+  const vh=800,nav=80,h=200;
+  assert.equal(entranceProgress(1000,vh,nav,h),0);
+  assert.equal(entranceProgress(790,vh,nav,h),0);
+  assert.equal(entranceProgress(80+720*.76,vh,nav,h),0);
+  const mid=entranceProgress(80+720*.505,vh,nav,h);
+  assert.ok(Math.abs(mid-.5)<1e-8);
+  assert.equal(entranceProgress(80+720*.25,vh,nav,h),1);
+  assert.equal(entranceProgress(-220,vh,nav,h),1);
+  // A deep child stays untouched even when its parent is already past its entrance.
+  assert.equal(entranceProgress(130,vh,nav,h),1);
+  assert.equal(entranceProgress(1150,vh,nav,h),0);
+  const forward=Array.from({length:101},(_,i)=>entranceProgress(900-i*9,vh,nav,h));
+  const reverse=Array.from({length:101},(_,i)=>entranceProgress(900-(100-i)*9,vh,nav,h)).reverse();
+  assert.deepEqual(forward,reverse);
+  assert.ok(staggerProgress(.4,0)>staggerProgress(.4,1));
+  assert.ok(staggerProgress(.4,1)>staggerProgress(.4,2));
+  assert.equal(staggerProgress(1,2),1);
+  assert.equal(entranceProgress(400,vh,nav,h,0),1);
+});
+
+test("each centered gallery world gets its own visible animation window",async()=>{
+  const {galleryPose}=await import("../public/lab/src/cinematic.js");
+  for(const [a,b,index] of [[0,.24,0],[.38,.62,1],[.76,1,2]]){
+    const first=galleryPose(a),mid=galleryPose((a+b)/2),last=galleryPose(b);
+    assert.equal(first.slide,index);assert.equal(mid.slide,index);assert.equal(last.slide,index);
+    assert.ok(Math.abs(first.worlds[index])<1e-8);
+    assert.ok(Math.abs(mid.worlds[index]-.5)<1e-8);
+    assert.ok(Math.abs(last.worlds[index]-1)<1e-8);
+    for(let i=index+1;i<3;i++)assert.equal(mid.worlds[i],0);
+  }
+  assert.ok(galleryPose(.31).slide>0&&galleryPose(.31).slide<1);
+  assert.ok(galleryPose(.69).slide>1&&galleryPose(.69).slide<2);
+  assert.deepEqual(galleryPose(-1),galleryPose(0));
+  assert.deepEqual(galleryPose(2),galleryPose(1));
+});

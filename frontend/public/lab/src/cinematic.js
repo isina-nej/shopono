@@ -84,6 +84,7 @@ export function mountExperience({isPaused}){
     [".closing h2","--title-p"],[".closing p","--copy-p"]
   ].map(([selector,prop])=>({el:$(selector),prop,selector}));
   const loops=[$(".visual"),$(".rail"),$(".connectors")];
+  const intro=[...document.querySelectorAll(".hero-copy h1>span,.hero-copy p,.hero-copy .actions")];
   let lastScroll=NaN,lastLang="",lastPause=null;
   function updateStory(paused){
     const vh=innerHeight,navH=nav.offsetHeight;
@@ -97,9 +98,9 @@ export function mountExperience({isPaused}){
       return {section,p:paused?1:sceneProgress(r.top,r.height,vh,navH,section===gallery&&pin?sticky.offsetHeight:0),entry:progressFor(section)};
     });
     const targetValues=targets.map(t=>({...t,p:progressFor(t.el)}));
-    const stepValues=steps.map((el,i)=>({el,p:desktopSteps?staggerProgress(progressFor(el),i):progressFor(el),art:progressFor(el.querySelector(".step-art"))}));
+    const stepValues=steps.map((el,i)=>({el,p:desktopSteps?staggerProgress(progressFor(el),i):progressFor(el),art:desktopSteps?staggerProgress(progressFor(el.querySelector(".step-art")),i):progressFor(el.querySelector(".step-art"))}));
     const worldValues=worlds.map(el=>({el,p:progressFor(el.querySelector(".world-art"))}));
-    const loopValues=loops.map(el=>({el,visible:!paused&&visibleFraction(el.getBoundingClientRect(),vh,navH)>=.2}));
+    const loopValues=[...loops,...intro].map(el=>({el,visible:!paused&&visibleFraction(el.getBoundingClientRect(),vh,navH)>=(intro.includes(el)?.5:.2)}));
     for(const {section,p,entry} of sectionValues){
       set(section,"--scene-p",p.toFixed(5));set(section,"--entry",entry.toFixed(5));section.dataset.sceneProgress=p.toFixed(4);
       if(section===gallery){

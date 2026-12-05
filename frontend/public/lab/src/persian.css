@@ -77,7 +77,7 @@ html[dir=rtl] .rail div{animation-direction:reverse;letter-spacing:0}
 .motion-ready:not(.paused) .closing::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at center,#f4ffd3 0%,transparent 55%);transform:scale(calc(.4 + var(--scene-p)*1.6));opacity:calc(.15 + var(--scene-p)*.45)}
 .motion-ready:not(.paused) .closing h2{transform:translateY(calc((1 - var(--entry))*40px)) scale(calc(.94 + var(--entry)*.06))}
 @media(min-width:1000px) and (min-height:690px) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .motion-ready:not(.paused) .lab-gallery{height:250svh;padding-block:0;overflow:clip}
+ .motion-ready:not(.paused) .lab-gallery{height:320svh;padding-block:0;overflow:clip}
  .motion-ready:not(.paused) .gallery-sticky{position:sticky;top:74px;height:calc(100svh - 74px);display:flex;flex-direction:column;justify-content:center;padding-block:18px}
  .motion-ready:not(.paused) .gallery-strip{display:flex;width:300%;gap:0;transform:translateX(var(--gallery-x));will-change:transform}
  .motion-ready:not(.paused) .world{flex:0 0 33.333333%;min-height:0;height:clamp(300px,54svh,480px);grid-template-columns:1.1fr .9fr;grid-template-rows:1fr}
@@ -98,7 +98,8 @@ html[dir=rtl] .rail div{animation-direction:reverse;letter-spacing:0}
    Every target uses its untransformed document position; moving the element cannot move its trigger. */
 .motion-ready:not(.paused) .hero-copy h1>span,
 .motion-ready:not(.paused) .hero-copy p,
-.motion-ready:not(.paused) .hero-copy .actions{animation:none}
+.motion-ready:not(.paused) .hero-copy .actions{animation-play-state:paused}
+.motion-ready:not(.paused):not(.lab-hidden) .hero-copy [data-in-view=true]{animation-play-state:running}
 .lab-reveal.revealed{animation:none}
 .motion-ready:not(.paused) :is(.manifesto-grid h2,.journey-head h2,.studio-head h2,.arch-intro h2){
   --title-p:1;

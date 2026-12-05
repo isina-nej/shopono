@@ -80,6 +80,7 @@ test("CSS 3D fallback visibly animates, follows scroll and respects pause",async
   await expect(page.locator(".lab-engine")).toBeVisible();
   await expect(page.locator(".lab-engine .lab-ring")).toHaveCount(5);
   await expect(page.locator(".lab-cube i")).toHaveCount(6);
+  if(testInfo.project.name==="mobile")await page.locator(".visual").scrollIntoViewIfNeeded();
   const transform=()=>page.locator(".lab-engine").evaluate(el=>getComputedStyle(el).transform);
   const initial=await transform();
   await expect.poll(transform).not.toBe(initial);
@@ -158,4 +159,88 @@ test("distinct scroll chapters and RTL horizontal gallery follow scroll and paus
   await expect(page.locator(".gallery-sticky")).not.toHaveCSS("position","sticky");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
   expect(errors).toEqual([]);
+});
+
+test("offscreen content waits and visible transforms track slow scroll in both directions",async({page},testInfo)=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/lab/index.html");
+  await expect(page.locator("html")).toHaveClass(/motion-ready/);
+  const target=page.locator(".architecture .core");
+  const progress=()=>target.evaluate(el=>Number(el.dataset.motionProgress));
+  const matrix=()=>target.evaluate(el=>getComputedStyle(el).transform);
+  const signals=page.locator(".connectors i").first();
+  const loopState=()=>signals.evaluate(el=>getComputedStyle(el,"::after").animationPlayState);
+  const scrollTarget=async(selector,fraction)=>page.evaluate(({selector,fraction})=>{
+    const el=document.querySelector(selector);let y=0;
+    for(let n=el;n;n=n.offsetParent)y+=n.offsetTop;
+    const nav=document.querySelector(".nav").offsetHeight;
+    window.scrollTo({top:Math.max(0,y-nav-(innerHeight-nav)*fraction),behavior:"instant"});
+  },{selector,fraction});
+  await expect.poll(progress).toBe(0);
+  await expect.poll(loopState).toBe("paused");
+  // Wait longer than the old .9 second entrance. Nothing below the fold may advance.
+  const before=await matrix();
+  await page.waitForTimeout(1200);
+  expect(await progress()).toBe(0);
+  expect(await matrix()).toBe(before);
+  await scrollTarget(".architecture .core",.83);
+  await expect.poll(progress).toBe(0);
+  await scrollTarget(".architecture .core",.55);
+  await expect.poll(progress).toBeGreaterThan(.25);
+  await expect.poll(progress).toBeLessThan(.65);
+  const during=await matrix();
+  expect(during).not.toBe(before);
+  await page.waitForTimeout(1100);
+  expect(await matrix()).toBe(during);
+  await scrollTarget(".architecture .core",.18);
+  await expect.poll(progress).toBe(1);
+  expect(await matrix()).not.toBe(during);
+  await scrollTarget(".architecture .core",.55);
+  await expect.poll(progress).toBeGreaterThan(.25);
+  await expect.poll(progress).toBeLessThan(.65);
+  expect(await matrix()).toBe(during);
+  await scrollTarget(".architecture .connectors",.5);
+  await expect.poll(loopState).toBe("running");
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+  await expect.poll(progress).toBe(0);
+  await expect.poll(loopState).toBe("paused");
+  await page.locator("#pause").click();
+  await expect(page.locator("html")).toHaveClass(/paused/);
+  await expect.poll(progress).toBe(1);
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+});
+
+test("gallery holds each world in frame while its own object animates",async({page},testInfo)=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/lab/index.html");
+  const gallery=page.locator(".lab-gallery");
+  const world=page.locator(".world");
+  const get=async i=>world.nth(i).evaluate(el=>Number(el.dataset.motionProgress));
+  if(testInfo.project.name==="desktop"){
+    const move=async p=>page.evaluate(p=>{
+      const g=document.querySelector(".lab-gallery"),s=g.querySelector(".gallery-sticky");
+      const start=g.getBoundingClientRect().top+scrollY-document.querySelector(".nav").offsetHeight;
+      window.scrollTo({top:start+(g.offsetHeight-s.offsetHeight)*p,behavior:"instant"});
+    },p);
+    const strip=()=>page.locator(".gallery-strip").evaluate(el=>getComputedStyle(el).transform);
+    const rotation=()=>world.nth(1).locator(".world-object").evaluate(el=>getComputedStyle(el).rotate);
+    await move(.40);await expect(gallery).toHaveAttribute("data-active-world","1");
+    await expect.poll(()=>get(1)).toBeGreaterThan(0);
+    await expect.poll(()=>get(1)).toBeLessThan(.2);
+    const fixed=await strip(),initial=await rotation();
+    expect(await get(2)).toBe(0);
+    await move(.55);await expect.poll(()=>get(1)).toBeGreaterThan(.6);
+    expect(await strip()).toBe(fixed);
+    expect(await rotation()).not.toBe(initial);
+    expect(await get(2)).toBe(0);
+    await move(.81);await expect(gallery).toHaveAttribute("data-active-world","2");
+    await expect.poll(()=>get(2)).toBeGreaterThan(0);
+    await expect.poll(()=>get(2)).toBeLessThan(.4);
+    await move(.08);await expect(gallery).toHaveAttribute("data-active-world","0");
+    await expect.poll(()=>get(2)).toBe(0);
+  }else{
+    await expect.poll(()=>get(2)).toBe(0);
+    await world.nth(2).locator(".world-art").scrollIntoViewIfNeeded();
+    await expect.poll(()=>get(2)).toBeGreaterThan(0);
+  }
 });
