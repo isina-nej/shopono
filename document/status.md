@@ -148,3 +148,6 @@ User reported inaudible audio. Corrected pending-autoplay button behavior and re
 
 ## Resonance rain audio
 User rejected harsh jet audio. Removed turbine; procedural stereo rain starts above 450 px/s, increases to 2400 px/s, with occasional low rumble only at high velocity and randomized cooldown. Slow/idle scroll fades effects; hover/click retained. Listening and browser acceptance pending.
+
+## Resonance idle silence correction
+Confirmed four continuously running ambient oscillators (55, 82.4, 110, 164.8 Hz) in previous source. Removed them and their filter, made rain source demand-driven with hard stop after fade, removed section entry tones. Added mock regression for idle and slow scroll not starting any oscillator or buffer source. Listening and full repository validation pending.

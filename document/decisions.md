@@ -92,3 +92,6 @@ Use filtered procedural wind plus a variable-pitch turbine and explicit activati
 
 ## Rain interaction sound
 Replace harsh turbine synthesis with filtered stereo rain and distant low-frequency thunder, using a scroll velocity dead zone and cooldown. Keep activation and mute safeguards.
+
+## Idle audio silence
+No permanent background oscillators or always-playing rain source. Start rain only on demand and stop after idle fade; remove scroll-triggered section tones. Preserve explicit hover/click and mute.

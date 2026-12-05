@@ -16,3 +16,6 @@ Signed scroll velocity drives a bounded wind envelope and turbine pitch (85–50
 
 ## Rain and distant thunder
 Replaces jet profile with soft filtered stereo procedural rain. Dead zone through 450 px/s, bounded intensity above it, randomized thunder cooldown (first 8–15 seconds, subsequent 14–26 seconds) and high-speed gate. Slow or idle scroll fades rain and cancels thunder; section cue gated by speed. No external audio, dependencies or changes to animation. Listening acceptance pending.
+
+## Idle silence
+Removed continuously running ambient drone and associated scroll filter updates. Rain starts only above the existing 450 px/s threshold; below threshold or after 180 ms idle it fades and the source stops after a further 260 ms. Hover/click retained; section entry sound removed. Audio enabled does not imply continuous background playback. Regression authored; actual listening pending.
