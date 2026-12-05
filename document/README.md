@@ -85,3 +85,6 @@ Source 5881638133ed729502eea33516b0ffe6b60ebad2 adds a Persian RTL retail refere
 
 ## V4 Orbit independent landing (2026-12-05)
 See [V4 design and review](frontend/v4-orbit.md). Separate static preview at /landing/index.html, without changes to the existing homepage, infrastructure, product endpoints or dependencies. Source implemented; CI and browser review pending. No production release authorized.
+
+
+V4 follow-up: user chose faithful Resonance visual reuse over Orbit; same preview route now contains the adapted cinematic source, original Shopono visuals and motion/audio/cursor controls. See [V4 design](frontend/v4-orbit.md). No merge/deploy.
