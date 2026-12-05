@@ -16,7 +16,7 @@
 /* Override old flat fallback with a real perspective scene and a six-faced solid core. */
 .orbit-fallback{display:grid;perspective:none;pointer-events:none}
 .orbit-fallback>.lab-perspective{position:relative;width:min(78%,390px);aspect-ratio:1;border:0;border-radius:0;box-shadow:none;transform:none;display:grid;place-items:center;perspective:850px}
-.lab-engine{--depth:clamp(47px,7vw,94px);position:relative;width:70%;aspect-ratio:1;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--scene-scale));will-change:transform}
+.lab-engine{--depth:clamp(40px,4.6vw,65px);position:relative;width:70%;aspect-ratio:1;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--scene-scale));will-change:transform}
 .lab-ring{position:absolute;inset:0;border:clamp(10px,2vw,22px) solid #d6f879;border-radius:18%;transform-style:preserve-3d;box-shadow:inset 0 0 18px #131c0c,0 0 24px #c5ff5530;background:linear-gradient(135deg,#d9ff4312,transparent 65%)}
 .lab-ring::after{content:"";position:absolute;inset:-8px;border:6px solid #435f24;border-radius:inherit;transform:translateZ(-11px)}
 .lab-ring::before{content:"";position:absolute;inset:8%;border:1px dashed #eaffbb99;border-radius:16%}
@@ -61,6 +61,6 @@ html.paused .swatches button:hover{scale:1}
  .motion-ready .hero-inner{position:sticky;top:74px;min-height:calc(100svh - 74px);height:calc(100svh - 74px);padding-block:26px 65px}
  .motion-ready .visual{height:min(68vh,650px);min-height:0}
 }
-@media(max-width:900px){.hero-inner{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(58px,13vw,120px)}.visual{margin:0}.lab-engine{--depth:clamp(39px,8vw,85px)}}
-@media(max-width:600px){.visual{height:365px}.orbit-fallback>.lab-perspective{width:min(72%,260px)}.lab-engine{--depth:37px}.lab-cube{--half:30px}.lab-mode{font-size:8px}.nav-right .return-main{font-size:.64rem}}
-@media(prefers-reduced-motion:reduce){.lab-cursor{display:none}.lab-scan,.connectors i::after,.lab-reveal,.hero-copy h1>span,.hero-copy p,.hero-copy .actions{animation:none!important}}
+@media(max-width:900px){.hero-inner{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(58px,13vw,120px)}.visual{margin:0}.lab-engine{--depth:clamp(32px,6vw,56px)}}
+@media(max-width:600px){.visual{height:365px}.orbit-fallback>.lab-perspective{width:min(72%,260px)}.lab-engine{--depth:31px}.lab-cube{--half:30px}.lab-mode{font-size:8px}.nav-right .return-main{font-size:.64rem}}
+@media(prefers-reduced-motion:reduce){html:not(.motion-ready) .lab-engine{animation:none}.lab-cursor{display:none}.lab-scan,.connectors i::after,.lab-reveal,.hero-copy h1>span,.hero-copy p,.hero-copy .actions{animation:none!important}}

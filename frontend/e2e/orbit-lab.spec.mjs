@@ -58,3 +58,42 @@ test("Orbit Lab directory route and forced no-WebGL fallback",async({page,reques
   await page.locator('button[data-theme="terra"]').click();
   await expect(page.locator("#store-name")).toHaveText("TERRA.");
 });
+
+test("CSS 3D fallback visibly animates, follows scroll and respects pause",async({page},testInfo)=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.addInitScript(()=>{
+    const getContext=HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext=function(type,...args){
+      return type==="webgl"||type==="experimental-webgl"?null:getContext.call(this,type,...args);
+    };
+  });
+  const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  await page.goto("/lab/index.html");
+  await expect(page.locator(".visual")).toHaveAttribute("data-engine","css3d");
+  await expect(page.locator(".lab-engine")).toBeVisible();
+  await expect(page.locator(".lab-engine .lab-ring")).toHaveCount(5);
+  await expect(page.locator(".lab-cube i")).toHaveCount(6);
+  const transform=()=>page.locator(".lab-engine").evaluate(el=>getComputedStyle(el).transform);
+  const initial=await transform();
+  await expect.poll(transform).not.toBe(initial);
+  if(testInfo.project.name==="desktop"){
+    await page.evaluate(()=>{
+      const hero=document.querySelector(".hero");
+      const y=hero.offsetTop+(hero.offsetHeight-hero.firstElementChild.offsetHeight)*.66;
+      window.scrollTo({top:y,behavior:"instant"});
+    });
+    await expect(page.locator(".hero")).toHaveAttribute("data-chapter","03");
+    await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+    await expect(page.locator(".hero")).toHaveAttribute("data-chapter","01");
+  }
+  await page.locator("#pause").click();
+  await expect(page.locator("#pause")).toHaveAttribute("aria-pressed","true");
+  await expect.poll(()=>page.locator(".visual").evaluate(el=>el.style.getPropertyValue("--ry"))).toBe("25.000deg");
+  const frozen=await transform();
+  await page.waitForTimeout(240);
+  expect(await transform()).toBe(frozen);
+  await page.locator("#pause").click();
+  await expect.poll(transform).not.toBe(frozen);
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+  expect(errors).toEqual([]);
+});
