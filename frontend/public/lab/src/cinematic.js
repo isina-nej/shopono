@@ -69,7 +69,8 @@ export function mountExperience({isPaused}){
   const scenes=[...document.querySelectorAll("[data-scroll-scene]")];
   const steps=[...document.querySelectorAll(".journey-card")];
   const worlds=[...document.querySelectorAll(".world")];
-  const gallery=$(".lab-gallery"),sticky=$(".gallery-sticky"),nav=$(".nav");
+  const gallery=$(".lab-gallery"),sticky=$(".gallery-sticky"),nav=$(".nav"),rail=$(".gallery-window");
+  const tabs=[...document.querySelectorAll("[data-gallery-world]")];
   // Animate the actual visible content, not the top of a section that can be a screen earlier.
   const targets=[
     [".manifesto-grid h2","--title-p"],[".manifesto-grid > div","--copy-p"],
@@ -90,6 +91,9 @@ export function mountExperience({isPaused}){
     const vh=innerHeight,navH=nav.offsetHeight;
     const remaining=Math.max(0,root.scrollHeight-vh-scrollY);
     const pin=getComputedStyle(sticky).position==="sticky";
+    const railRect=rail.getBoundingClientRect();
+    const nativeRail=!pin&&!paused&&rail.scrollWidth>rail.clientWidth+2;
+    const center=railRect.left+railRect.width/2;
     const desktopSteps=getComputedStyle($(".journey-stack")).gridTemplateColumns.split(" ").length===3;
     const progressFor=el=>paused?1:entranceProgress(layoutTop(el),vh,navH,el.offsetHeight,remaining);
     // Read geometry before changing styles to avoid repeated synchronous layout.
@@ -99,16 +103,19 @@ export function mountExperience({isPaused}){
     });
     const targetValues=targets.map(t=>({...t,p:progressFor(t.el)}));
     const stepValues=steps.map((el,i)=>({el,p:desktopSteps?staggerProgress(progressFor(el),i):progressFor(el),art:desktopSteps?staggerProgress(progressFor(el.querySelector(".step-art")),i):progressFor(el.querySelector(".step-art"))}));
-    const worldValues=worlds.map(el=>({el,p:progressFor(el.querySelector(".world-art"))}));
+    const worldValues=worlds.map(el=>{const r=el.getBoundingClientRect();const overlap=Math.max(0,Math.min(r.right,railRect.right)-Math.max(r.left,railRect.left));const fraction=clamp(overlap/Math.max(1,Math.min(r.width,railRect.width)));return {el,p:progressFor(el.querySelector(".world-art")),fraction,centerDistance:Math.abs(r.left+r.width/2-center)}});
     const loopValues=[...loops,...intro].map(el=>({el,visible:!paused&&visibleFraction(el.getBoundingClientRect(),vh,navH)>=(intro.includes(el)?.5:.2)}));
     for(const {section,p,entry} of sectionValues){
       set(section,"--scene-p",p.toFixed(5));set(section,"--entry",entry.toFixed(5));section.dataset.sceneProgress=p.toFixed(4);
       if(section===gallery){
         const shot=galleryPose(p);
         set(section,"--gallery-x",((root.dir==="rtl"?1:-1)*shot.slide*100/3).toFixed(5)+"%");
-        section.dataset.activeWorld=String(shot.active);
-        for(const [i,{el,p:local}] of worldValues.entries()){
-          const q=paused?1:pin?shot.worlds[i]:local;
+        const selected=pin?shot.active:nativeRail?worldValues.reduce((best,w,i)=>w.centerDistance<worldValues[best].centerDistance?i:best,0):worldValues.reduce((best,w,i)=>w.p>worldValues[best].p?i:best,0);
+        section.dataset.activeWorld=String(selected);
+        for(const [i,tab] of tabs.entries())tab.setAttribute("aria-pressed",String(i===selected));
+        if(nativeRail)set(section,"--gallery-native-p",String(selected/Math.max(1,worlds.length-1)));
+        for(const [i,{el,p:local,fraction}] of worldValues.entries()){
+          const q=paused?1:pin?shot.worlds[i]:nativeRail?local*clamp((fraction-.2)/.8):local;
           set(el,"--world-p",q.toFixed(5));el.dataset.motionProgress=q.toFixed(4);
         }
       }
@@ -168,6 +175,23 @@ export function mountExperience({isPaused}){
   canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();renderer?.dispose();renderer=null;visual.classList.remove("ready");visual.dataset.engine="css3d";mode.textContent=root.lang==="fa"?"زنده / CSS سه‌بعدی":"LIVE / CSS 3D";wake()});
   canvas.addEventListener("webglcontextrestored",initialize);
   window.addEventListener("scroll",wake,{passive:true});
+  rail.addEventListener("scroll",wake,{passive:true});
+  for(const [i,tab] of tabs.entries()){
+    tab.addEventListener("click",()=>{
+      const pin=getComputedStyle(sticky).position==="sticky";
+      const behavior=isPaused()||reduced.matches?"instant":"smooth";
+      if(pin){
+        const top=gallery.getBoundingClientRect().top+scrollY-nav.offsetHeight;
+        const travel=gallery.offsetHeight-sticky.offsetHeight;
+        window.scrollTo({top:top+travel*[.12,.5,.88][i],behavior});
+      }else if(!isPaused()&&rail.scrollWidth>rail.clientWidth+2){
+        worlds[i].scrollIntoView({block:"nearest",inline:"center",behavior});
+      }else{
+        worlds[i].scrollIntoView({block:"start",behavior});
+      }
+      wake();
+    });
+  }
   document.addEventListener("visibilitychange",()=>{last=0;root.classList.toggle("lab-hidden",document.hidden);if(document.hidden){cancelAnimationFrame(frame);frame=0}else wake()});
   window.addEventListener("pagehide",e=>{if(!e.persisted){active=false;cancelAnimationFrame(frame);visibility.disconnect();resize.disconnect();renderer?.dispose();renderer=null}});
   window.addEventListener("pageshow",wake);

@@ -78,6 +78,8 @@ export const copy={
     "galleryMeta": "۰۴ / جهان‌های برند",
     "galleryHint": "سه دنیای بصری",
     "galleryTitle": "یک هسته؛ سه جهان.",
+    "galleryScroll": "اسکرول کن؛ دنیا عوض می‌شود.",
+    "gallerySwipe": "برای دیدن جهان‌ها، افقی بکش.",
     "formHeading": "سادگیِ بی‌صدا.",
     "formDesc": "فرم مینیمال، متریال طبیعی و فضای تنفس.",
     "noirHeading": "زیبایی پس از تاریکی.",
@@ -142,6 +144,8 @@ export const copy={
     "galleryMeta": "04 / BRAND UNIVERSES",
     "galleryHint": "THREE VISUAL WORLDS",
     "galleryTitle": "One engine. Three worlds.",
+    "galleryScroll": "Scroll to change worlds.",
+    "gallerySwipe": "Swipe horizontally to explore.",
     "formHeading": "Quiet objects.",
     "formDesc": "Minimal forms, honest materials.",
     "noirHeading": "After dark.",
@@ -172,6 +176,7 @@ export const copy={
   }
 };
 export const labels={
+  "worldGroup":{"en":"Choose a visual world","fa":"انتخاب جهان بصری"},
   "home": {
     "en": "Shopono home",
     "fa": "صفحه آغاز شاپونو"
