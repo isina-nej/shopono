@@ -1,6 +1,6 @@
-import {copyFileSync, mkdirSync, readFileSync, readdirSync, existsSync} from "node:fs";
+import {copyFileSync, mkdirSync, readFileSync, readdirSync} from "node:fs";
 import {fileURLToPath,pathToFileURL} from "node:url";
-import {resolve,dirname,basename} from "node:path";
+import {resolve,basename} from "node:path";
 
 // Use the already locked OFL font package. No CDN and no font binaries committed.
 export function prepareLabFonts(){

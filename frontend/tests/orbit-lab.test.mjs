@@ -17,7 +17,7 @@ test("Orbit Lab has distinct local assets, unique anchor targets and noindex",()
   assert.doesNotMatch(html,/<script[^>]+src="https?:/);
 });
 test("Orbit Lab browser modules pass JavaScript syntax validation",()=>{
-  for(const path of ["src/main.js","src/orbit.js","src/cinematic.js"])
+  for(const path of ["src/main.js","src/orbit.js","src/cinematic.js","src/language.js"])
     execFileSync(process.execPath,["--check",fileURLToPath(new URL(path,root))],{stdio:"pipe"});
 });
 
@@ -40,4 +40,41 @@ test("cinematic storyboard reverses deterministically and has bounded transforms
   }
   assert.notEqual(poseAt(0,1).turn,poseAt(0,0).turn);
   assert.notEqual(poseAt(.5,0,1).turn,poseAt(.5,0,-1).turn);
+});
+
+test("Persian-first source and complete local translation coverage",async()=>{
+  const {copy,labels}=await import("../public/lab/src/language.js");
+  assert.match(html,/<html lang="fa" dir="rtl">/);
+  assert.match(html,/<title>شاپونو/);
+  assert.match(html,/<h1[^>]*><span[^>]*>فروشگاه تو،/);
+  for(const [,key] of html.matchAll(/data-i="([^"]+)"/g)){
+    assert.equal(typeof copy.fa[key],"string",key);
+    assert.equal(typeof copy.en[key],"string",key);
+  }
+  for(const [,key] of html.matchAll(/data-label="([^"]+)"/g)){
+    assert.ok(labels[key].fa,key);assert.ok(labels[key].en,key);
+  }
+  assert.match(html,/id="preview"[^>]+dir="rtl"/);
+  assert.match(html,/href="\.\/fonts\/index\.css"/);
+  const css=readFileSync(new URL("fonts/index.css",root),"utf8");
+  assert.match(css,/Vazirmatn Variable/);
+  const refs=[...css.matchAll(/url\(\s*['"]?(\.\/files\/[^)'"]+\.woff2)/g)];
+  assert.ok(refs.length>0);
+  for(const [,file] of refs)assert.ok(existsSync(new URL("fonts/"+file.slice(2),root)),file);
+  assert.ok(existsSync(new URL("fonts/LICENSE.txt",root)));
+});
+
+test("six scroll chapters are distinct and normalized progress is reversible",async()=>{
+  const {sceneProgress,entranceProgress}=await import("../public/lab/src/cinematic.js");
+  const kinds=[...html.matchAll(/data-scroll-scene="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(kinds,["manifesto","assembly","studio","gallery","network","closing"]);
+  assert.equal(sceneProgress(74,1800,720,74,646),0);
+  assert.equal(sceneProgress(74-1154,1800,720,74,646),1);
+  assert.equal(sceneProgress(74-577,1800,720,74,646),.5);
+  assert.equal(sceneProgress(5000,1800,720,74,646),0);
+  assert.equal(sceneProgress(-5000,1800,720,74,646),1);
+  assert.equal(entranceProgress(1000,720),0);
+  assert.equal(entranceProgress(0,720),1);
+  const samples=Array.from({length:101},(_,i)=>sceneProgress(74-1154*i/100,1800,720,74,646));
+  assert.ok(samples.every((p,i)=>i===0||p>=samples[i-1]));
 });
