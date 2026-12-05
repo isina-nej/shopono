@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-06",
-  "reviewed_source_commit": "d81b67a1433a0aa038d3f60237a561eb35b0ae60",
+  "reviewed_source_commit": "d2d733a9c522472a6a40b036f51710bdba89bc4b",
   "stage": "all-branches-source-consolidated-combined-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
@@ -279,7 +279,7 @@
     },
     {
       "path": "frontend/e2e/orbit-lab.spec.mjs",
-      "blob_sha": "99ab1cbe5fb6d3e02062cdfdf69ef0f0904aee74",
+      "blob_sha": "3fb09ab5a81ef83346d7d0871b64db5ac4631874",
       "role": "Orbit Lab static-export browser acceptance; execution pending",
       "state": "implemented-unverified"
     },
@@ -375,7 +375,7 @@
     },
     {
       "path": "frontend/public/lab/src/cinematic.js",
-      "blob_sha": "b76fc77f4bb8dca41edcba90d5938e21d83a3735",
+      "blob_sha": "5f5776b0d5f095cea173af0905609dec92bac95d",
       "role": "Orbit Lab cinematic motion engine or styles",
       "state": "implemented-unverified"
     },
@@ -399,7 +399,7 @@
     },
     {
       "path": "frontend/public/lab/src/persian.css",
-      "blob_sha": "86087c0437e92e0cfaa2adfdb575ef5ec2719cc8",
+      "blob_sha": "e887e713c99d3bc63c6088c17e287451a7eecd36",
       "role": "Orbit Lab Persian typography, locale or scroll choreography",
       "state": "implemented-unverified"
     },
@@ -543,7 +543,7 @@
     },
     {
       "path": "frontend/tests/orbit-lab.test.mjs",
-      "blob_sha": "054020796ec8b9a56eb298a0b1b70be0555abe56",
+      "blob_sha": "1d228b3f1c832566b3e80bd7e8df2f3f541556bb",
       "role": "Orbit Lab asset and syntax tests; passed locally",
       "state": "implemented-unverified"
     },

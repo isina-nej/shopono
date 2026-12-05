@@ -71,3 +71,6 @@ Use one reversible native animation controller for WebGL and CSS perspective rat
 
 ## ADR — Persian-first isolated design experiment (2026-12-06)
 Serve Persian RTL in static markup, keep bilingual option, and reuse the pinned OFL Vazirmatn package through local build asset preparation. Distinct scroll chapters share the existing controller and static fallback, no extra dependencies or cross-tenant access. Generated font files ignored; package license copied. Preserve canonical homepage and previous designs. See [Orbit Lab](frontend/orbit-lab.md).
+
+## ADR — Element-local visible scroll timing (2026-12-06)
+Use stable per-target layout offsets and actual visible viewport instead of once-only section timers; native reversible scrubbing, visibility-gated loops and centered gallery dwell windows. Do not lock scroll or add dependencies. See [Orbit Lab](frontend/orbit-lab.md) for acceptance and timing limits.
