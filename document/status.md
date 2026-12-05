@@ -133,3 +133,6 @@ At 951e970, push CI 47565420216 passed 62 infrastructure and 4 policy tests, con
 
 
 The concurrent CSS ring rename and V3 failure diagnostics are retained in the ten-design integration; exact href selectors avoid Orbit/Orbit Lab ambiguity.
+
+## Resonance audio and pointer refinement
+Default sound intent, gesture fallback, muted hidden tabs, explicit mute, rate-limited scroll tones and copper pointer implemented in candidate source. Browser and context acceptance pending; motion accessibility controls retained.

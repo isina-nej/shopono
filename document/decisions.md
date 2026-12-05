@@ -77,3 +77,6 @@ At 951e970, push CI 47565420216 passed 62 infrastructure and 4 policy tests, con
 
 
 The concurrent CSS ring rename and V3 failure diagnostics are retained in the ten-design integration; exact href selectors avoid Orbit/Orbit Lab ambiguity.
+
+## Resonance audio defaults
+Default sound intent, not guaranteed autoplay. Preserve mute, reduced-motion and explicit pause; avoid forcing background audio. No external audio assets or new dependencies.

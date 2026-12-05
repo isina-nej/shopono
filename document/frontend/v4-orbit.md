@@ -1,3 +1,6 @@
 # V4 — Shopono Resonance edition (2026-12-05)
 
 User requested faithful reuse of the previously built [Resonance Motion Study](https://github.com/isina-nej/resonance-motion-study) rather than the independent green Orbit layout. Reused the authored HTML structure, CSS composition and WebGL/audio modules; adapted copy, logo and six original SVG commerce illustrations, plus desktop custom cursor, pointer tilt, progress, click/hover/section sounds and motion controls. Audio is opt-in. Persian RTL changes typography necessarily. Previous Orbit version remains in Git history. Standalone path [frontend/public/landing/index.html](../../frontend/public/landing/index.html); current Next homepage and backend unchanged. No production claims, personal data or real checkout. No merge/deploy. Local: serve frontend/public/landing with python3 -m http.server 3005. CI: npm test, npm run build, npm run test:e2e. Browser and hardware acceptance pending.
+
+## Audio and pointer refinement
+Default audio intent replaces opt-in; playback follows browser activation constraints and user mute. Hidden tabs mute; visible tabs attempt resume. Copper arrow with contextual halo, Persian card label, smaller hero parallax and rate-limited scroll tones. Keep reduced-motion and manual pause accessibility. Browser acceptance pending.
