@@ -1,5 +1,30 @@
 import {test,expect} from '@playwright/test';test('Shopono landing gallery, reel, motion, and FAQ',async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/landing/index.html');await expect(page.locator('#loader')).toHaveClass(/done/);await expect(page.locator('h1')).toBeVisible();await expect(page.locator('.project')).toHaveCount(6);await page.locator('.project').first().click();await expect(page.locator('#detail')).toBeVisible();await expect(page.locator('#dialog-title')).toContainText('فورما');await page.locator('#close').click();await page.locator('#reel').click();await expect(page.locator('#reel-controls')).toBeVisible();await page.locator('#pause').click();await page.locator('#close').click();await page.locator('.services summary').first().click();await expect(page.locator('.services details').first()).toHaveAttribute('open','');await expect(page.locator('#motion')).toHaveAttribute('aria-pressed','true');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();});
-test('audio default intent and explicit mute',async({page})=>{await page.goto('/landing/index.html');await expect(page.locator('#loader')).toHaveClass(/done/);await expect(page.locator('#sound')).toHaveAttribute('aria-label','غیرفعال‌سازی صدا');await page.locator('#sound').click();await expect(page.locator('#sound-label')).toHaveText('صدا خاموش');await page.locator('h1').click();await expect(page.locator('#sound-label')).toHaveText('صدا خاموش');});
+test('audio default intent and explicit mute',async({page})=>{
+ await page.goto('/landing/index.html');
+ await expect(page.locator('#loader')).toHaveClass(/done/);
+ const button=page.locator('#sound'), label=page.locator('#sound-label');
+ // Browser autoplay policies can suspend AudioContext before a trusted gesture.
+ // Both initial states must still express enabled intent, not explicit mute.
+ await expect(label).toHaveText(/^(صدا روشن|برای صدا کلیک کن)$/);
+ const initial=await button.getAttribute('aria-pressed');
+ expect(['true','false']).toContain(initial);
+ if(initial==='false'){
+   await expect(button).toHaveAttribute('aria-label','فعال‌سازی صدا');
+   await page.locator('h1').click();
+ }
+ await expect(button).toHaveAttribute('aria-pressed','true');
+ await expect(button).toHaveAttribute('aria-label','غیرفعال‌سازی صدا');
+ await expect(label).toHaveText('صدا روشن');
+ await button.click();
+ await expect(button).toHaveAttribute('aria-pressed','false');
+ await expect(label).toHaveText('صدا خاموش');
+ await page.locator('h1').click();
+ await expect(button).toHaveAttribute('aria-pressed','false');
+ await expect(label).toHaveText('صدا خاموش');
+ await button.click();
+ await expect(button).toHaveAttribute('aria-pressed','true');
+ await expect(label).toHaveText('صدا روشن');
+});
 
 test('scroll choreography responds to scroll and resets on pause',async({page})=>{
  await page.emulateMedia({reducedMotion:'no-preference'});

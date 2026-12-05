@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-06",
-  "reviewed_source_commit": "1ae5622473bff009320a50c7bb354d622eb6ffbe",
-  "stage": "three-panel-isolated-lab-runtime-pending",
+  "reviewed_source_commit": "12251498b6c16635191c7ede3245d968274f7997",
+  "stage": "consolidated-main-candidate-runtime-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -261,7 +261,7 @@
     },
     {
       "path": "frontend/e2e/landing-resonance.spec.mjs",
-      "blob_sha": "a41aad2f2b0337200af61fb1ba1f73901c014370",
+      "blob_sha": "f9e8f76a93ccb679097c63c8b2cd88c2ba409356",
       "role": "Resonance landing acceptance checks",
       "state": "implemented-unverified"
     },
