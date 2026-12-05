@@ -83,8 +83,9 @@ def validate(work=WORK):
     require(re.fullmatch(r"[a-f0-9]{64}", values["DB_ROOT_PASSWORD"]) is not None)
     return env
 
-def call(work, env, *args, **kwargs):
-    return p.compose(*args, cwd=work, project=env["COMPOSE_PROJECT_NAME"], **kwargs)
+def call(work, lab_env, *args, **kwargs):
+    # lab_env is the project identity; env in kwargs is the subprocess environment.
+    return p.compose(*args, cwd=work, project=lab_env["COMPOSE_PROJECT_NAME"], **kwargs)
 
 def guard(work, env):
     project = env["COMPOSE_PROJECT_NAME"]
@@ -113,8 +114,14 @@ def start(work, env):
     require(bool(cid) and p.run(["docker", "inspect", "-f", "{{.State.ExitCode}}", cid],
                                 cwd=work, capture=True).stdout.strip() == "0")
     for site, secret in zip(SITES, passwords):
-        call(work, env, "run", "--rm", "--no-deps", "-T", "-e", "ADMIN_PASSWORD", "provisioner", site,
-             env=dict(p.clean_env(), ADMIN_PASSWORD=secret), capture=True)
+        print("Provisioning synthetic Site:", site, flush=True)
+        try:
+            call(work, env, "run", "--rm", "--no-deps", "-T", "-e", "ADMIN_PASSWORD", "provisioner", site,
+                 env=dict(p.clean_env(), ADMIN_PASSWORD=secret), capture=True)
+        except subprocess.CalledProcessError:
+            # Never expose subprocess arguments or captured output containing credentials.
+            raise RuntimeError("Provisioning failed for " + site + "; inspect privately before retrying.") from None
+        print("Provisioner completed:", site, flush=True)
     call(work, env, "up", "-d", "--wait", "--wait-timeout", "300")
     print("Synthetic Sites:", ", ".join("http://" + site + ":" + str(PORT) for site in SITES))
 
@@ -230,4 +237,6 @@ if __name__ == "__main__":
     except Exception as exc:
         # Never output secret-bearing command arguments or captured output.
         print("Panel lab stopped:", type(exc).__name__, file=sys.stderr)
+        if isinstance(exc, RuntimeError) and str(exc).startswith("Provisioning failed for "):
+            print(str(exc), file=sys.stderr)
         sys.exit(1)

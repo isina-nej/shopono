@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-06",
-  "reviewed_source_commit": "12251498b6c16635191c7ede3245d968274f7997",
-  "stage": "consolidated-main-candidate-runtime-pending",
+  "reviewed_source_commit": "751c311052b6ea04ec0f589acd028d9eb8a08105",
+  "stage": "panel-lab-startup-fix-runtime-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -1401,7 +1401,7 @@
     },
     {
       "path": "infrastructure/scripts/panel-lab.py",
-      "blob_sha": "bed4a577559e9599ae74cdc11eee19f91e090a01",
+      "blob_sha": "b237246da90b7ae5b4dbb1ea9a2f36c4435e77b1",
       "role": "Isolated native panel lab and session acceptance checks",
       "state": "implemented-unverified"
     },
@@ -1479,7 +1479,7 @@
     },
     {
       "path": "infrastructure/tests/test_panel_lab.py",
-      "blob_sha": "c328cdd19f833d8742823431644f2da867e273ef",
+      "blob_sha": "f110b82b0d3fb71250e923cdc844ff89c659dc84",
       "role": "Isolated native panel lab and session acceptance checks",
       "state": "implemented-unverified"
     },
