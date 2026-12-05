@@ -15,3 +15,15 @@ test('scroll choreography responds to scroll and resets on pause',async({page})=
  await expect(page.locator('html')).not.toHaveClass(/scroll-motion/);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
+
+test('night walk stays pinned, scrubs forward/backward and releases',async({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.setViewportSize({width:1440,height:900});await page.goto('/landing/index.html');
+ await expect(page.locator('html')).toHaveClass(/story-ready/);
+ const distance=await page.locator('#hero-stage').evaluate(el=>el.offsetHeight-el.querySelector('.hero-pin').offsetHeight);
+ expect(distance).toBeGreaterThan(900);
+ const seek=async(p)=>{await page.evaluate(y=>window.scrollTo({top:y,behavior:'instant'}),distance*p);await expect.poll(()=>page.locator('#hero-stage').evaluate(el=>Number(el.dataset.storyProgress))).toBeCloseTo(p,1);};
+ await seek(.25);expect(Math.abs(await page.locator('.hero-pin').evaluate(el=>el.getBoundingClientRect().top))).toBeLessThan(2);
+ await seek(.75);await seek(.35);await seek(1);
+ await page.evaluate(y=>window.scrollTo({top:y+250,behavior:'instant'}),distance);await expect.poll(()=>page.locator('.hero-pin').evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(-200);
+});
+test('night walk reduced motion is not pinned',async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/landing/index.html');await expect(page.locator('#loader')).toHaveClass(/done/);expect(await page.locator('.hero-pin').evaluate(el=>getComputedStyle(el).position)).toBe('relative');});

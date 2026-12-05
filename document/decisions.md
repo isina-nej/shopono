@@ -95,3 +95,6 @@ Replace harsh turbine synthesis with filtered stereo rain and distant low-freque
 
 ## Idle audio silence
 No permanent background oscillators or always-playing rain source. Start rain only on demand and stop after idle fade; remove scroll-triggered section tones. Preserve explicit hover/click and mute.
+
+## Resonance Night Walk
+Use native sticky layout and original procedural Canvas 2D for a layered 2.5D night walk rather than a downloaded video or scroll hijacking. Bind gait and scenery to reversible normalized scroll progress. Retain accessible static fallback, existing audio gate and other landing routes.

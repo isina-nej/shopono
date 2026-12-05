@@ -23,7 +23,7 @@ if(typeof window!=='undefined'){
   rects.forEach((rect,i)=>{if(rect.top<=vh*.45)active=i;});
   links.forEach((link,i)=>{if(i===active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
   if(reduced)return;
-  hero.style.setProperty('--hero-scroll',clamp(-rects[0].top/vh).toFixed(4));
+  hero.style.setProperty('--hero-scroll',clamp(-rects[0].top/Math.max(vh,rects[0].height-vh)).toFixed(4));
   sections.forEach((el,i)=>el.style.setProperty('--chapter-progress',clamp((vh-rects[i].top)/(vh+rects[i].height)).toFixed(4)));
   for(const {el,rect} of samples){
    const parent=el.closest('.project');

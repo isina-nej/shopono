@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {storyProgress,walkerPosition} from '../public/landing/hero-story.js';
+test('story progress maps only sticky travel distance and clamps boundaries',()=>{assert.equal(storyProgress(20,2800,1000),0);assert.equal(storyProgress(-900,2800,1000),.5);assert.equal(storyProgress(-1800,2800,1000),1);assert.equal(storyProgress(-3000,2800,1000),1);});
+test('walker goes from left to right with reversible scroll',()=>{assert.ok(walkerPosition(0,1000)<0);assert.ok(walkerPosition(1,1000)>1000);assert.ok(walkerPosition(.75,1000)>walkerPosition(.25,1000));assert.equal(walkerPosition(.5,1000),500);});

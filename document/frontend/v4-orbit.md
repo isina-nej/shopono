@@ -19,3 +19,6 @@ Replaces jet profile with soft filtered stereo procedural rain. Dead zone throug
 
 ## Idle silence
 Removed continuously running ambient drone and associated scroll filter updates. Rain starts only above the existing 450 px/s threshold; below threshold or after 180 ms idle it fades and the source stops after a further 260 ms. Hover/click retained; section entry sound removed. Audio enabled does not imply continuous background playback. Regression authored; actual listening pending.
+
+## Night Walk pinned hero
+The hero now wraps a native sticky viewport in a 280svh desktop / 240svh mobile stage. Original procedural Canvas 2D artwork uses layered city silhouettes, lamps, reflections, rain, a hunched articulated walker moving left to right, and gait-driven splashes. All scene state is derived from scroll progress; reverse scroll reverses the scene. The pin releases at the end of the stage. No wheel interception, no new audio, dependencies or remote assets. Reduced motion, explicit pause, unavailable canvas and short viewports avoid the extended pin. DPR capped at 1.5, redraws scheduled on scroll/resize rather than a permanent loop. Unit and browser acceptance authored; execution pending.
