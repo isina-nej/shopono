@@ -11,7 +11,7 @@ for(const [name,path,marker] of designs)test("gallery opens "+name+" without doc
  await page.goto("/landings/");
  await expect(page.locator(".lc-card")).toHaveCount(10);
  const card=page.locator('.lc-card[href="'+path+'"]');
- await expect(card).toHaveCount(1);await card.click();
+ await expect(card).toHaveCount(1);await expect(card).toHaveCSS("position","static");await card.click({timeout:10000});
  await expect(page).toHaveURL(new URL(path,"http://127.0.0.1:3004").href);
  await expect(page.locator("h1")).toBeVisible();
  await expect(page.locator(marker).first()).toBeAttached();

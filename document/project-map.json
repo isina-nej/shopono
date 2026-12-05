@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-05",
-  "reviewed_source_commit": "429fe8e69a5bc6c86f8d0b496dc7f2b982bec71a",
+  "reviewed_source_commit": "0b5deffab15b0460696ed1d93486b4ba9df36dcc",
   "stage": "ten-landing-source-consolidation-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
@@ -183,13 +183,13 @@
     },
     {
       "path": "frontend/components/landing-collection.css",
-      "blob_sha": "928493b5e009f19420cca988ce9397ededd1d7c4",
+      "blob_sha": "825b4b48c7100173da6f16fdff17ba22516e5e14",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/components/landing-collection.jsx",
-      "blob_sha": "19879824a25d3339be2c7b35258149b647fe6768",
+      "blob_sha": "15d89fdf2c96f51d9bc3140e878df6b5a82563cb",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
@@ -299,7 +299,7 @@
       "path": "frontend/e2e/restored-landings.spec.mjs",
       "role": "nine-design landing archive or acceptance",
       "state": "implemented-unverified",
-      "blob_sha": "d2536dcf5ed2aae8e47f9401191768c1be45bd63"
+      "blob_sha": "0c135a028a284c780b51a718d06df46f2f91fc93"
     },
     {
       "role": "V2 UI, dependency lock or acceptance test",
@@ -311,7 +311,7 @@
       "path": "frontend/e2e/v3.spec.mjs",
       "role": "cinematic regression tests",
       "state": "implemented-unverified",
-      "blob_sha": "6a252b17aeafb18c2d640f71579eadac29740d17"
+      "blob_sha": "82b2d3a463b22c3caca5575e1331c49ed3bc550e"
     },
     {
       "path": "frontend/lib/catalog.mjs",
