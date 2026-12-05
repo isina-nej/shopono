@@ -4,20 +4,18 @@ const designs=[
  ["Atelier","/landings/atelier/","[data-landing=atelier]"],["Command","/landings/command/","[data-landing=command]"],
  ["Orbit","/landings/orbit/","h1"],["V1 Classic","/landings/classic/",".classic-archive .hero"],
  ["V2 Creative","/landings/creative/",".v2-hero"],["V4 Green","/landing-green/index.html","#preview-store"],
- ["V4 Resonance","/landing/index.html","#world"]
+ ["V4 Resonance","/landing/index.html","#world"],["Orbit Lab","/lab/index.html","#orbit"]
 ];
-test("gallery opens all nine distinct designs with no document overflow",async({page})=>{
- test.setTimeout(90000);
+for(const [name,path,marker] of designs)test("gallery opens "+name+" without document overflow",async({page})=>{
  await page.emulateMedia({reducedMotion:"reduce"});
- for(const [name,path,marker] of designs){
-  await page.goto("/landings/");
-  await expect(page.locator(".lc-card")).toHaveCount(9);
-  await page.locator(".lc-card").filter({hasText:name}).click();
-  await expect(page).toHaveURL(new URL(path,"http://127.0.0.1:3004").href);
-  await expect(page.locator("h1")).toBeVisible();
-  await expect(page.locator(marker).first()).toBeAttached();
-  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),{message:name+" document overflow"}).toBeLessThanOrEqual(1);
- }
+ await page.goto("/landings/");
+ await expect(page.locator(".lc-card")).toHaveCount(10);
+ const card=page.locator('.lc-card[href="'+path+'"]');
+ await expect(card).toHaveCount(1);await card.click();
+ await expect(page).toHaveURL(new URL(path,"http://127.0.0.1:3004").href);
+ await expect(page.locator("h1")).toBeVisible();
+ await expect(page.locator(marker).first()).toBeAttached();
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),{message:name+" document overflow"}).toBeLessThanOrEqual(1);
 });
 test("classic retains the original light palette and no motion shell",async({page})=>{
  await page.goto("/landings/classic/");await expect(page.locator(".classic-archive .hero")).toBeVisible();
@@ -42,5 +40,5 @@ test("green archive retains theme, color, device and tour interactions",async({p
  await page.locator("#tour").click();await expect(page.locator("#tour-dialog")).toBeVisible();
  await page.locator("#next-tour").click();await expect(page.locator("#tour-count")).toHaveText("02 / 03");
  await page.locator("#close-tour").click();await expect(page.locator("#tour-dialog")).not.toBeVisible();
- await page.getByRole("link",{name:/بازگشت به گالری/}).click();await expect(page.locator(".lc-card")).toHaveCount(9);
+ await page.getByRole("link",{name:/بازگشت به گالری/}).click();await expect(page.locator(".lc-card")).toHaveCount(10);
 });

@@ -7,3 +7,7 @@ html:where(:not(:has(.classic-archive))){scroll-behavior:auto}:where(html:not(:h
 @media(max-width:900px){.v2-service-layout{grid-template-columns:1fr;padding-block:40px}.v2-service-art{min-height:340px}}@media(max-width:640px){.v2-service-art{min-height:290px}.v2-service-steps{grid-template-columns:1fr}.v2-service-sample .mini-hero svg{max-height:75px}.v2-service-sample .mini-products svg{max-height:48px}}
 /* Stop decorative story transforms synchronously when motion is paused. */
 .v2-root[data-motion="off"] .v2-story-preview{transform:none!important}
+
+/* Contain off-canvas decorative preview transforms; do not clip the entire document. */
+.v2-root[data-motion="off"] .v2-story-row{min-width:0;overflow:clip;overflow-clip-margin:4px}
+.v2-root[data-motion="off"] .v2-story-row>*{min-width:0}
