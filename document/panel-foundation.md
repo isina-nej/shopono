@@ -1,0 +1,29 @@
+# Three-panel foundation — first implementation increment
+
+Source baseline: 38ca209, topic branch development/three-panel-foundation. This is a staged implementation, not a fully functioning SaaS or a production approval.
+
+## Existing and added functionality
+
+- Platform: keep the existing native Frappe Desk page and transaction boundaries. Overview adds at most 30 recent tenant onboarding summaries and draft plan/theme counts. It returns an identity-reserved boolean rather than owner email, and never reports an activated account merely because an email has been reserved. Existing role guard remains.
+- Merchant: optional separate commerce_merchant app. Its /shopono-merchant route checks actual local Frappe Site/apps, disabled server scripts, authenticated enabled user and System User with native Sales/Stock role (or trusted tenant Administrator). The page uses frappe.has_permission and get_list for at most five recent names per fixed DocType, and native Desk links. It never uses get_all, ignores permissions or selects a tenant from the URL.
+- Customer: /shopono-account requires an enabled Customer Website User and excludes merchant/Desk/platform roles. Native /all-products, /cart, /orders, /invoices and /me links, no duplicate order database or unrestricted record reads. Both pages are marked non-cacheable. Frappe/ERPNext permission enforcement for native destinations still requires live acceptance.
+
+## Decision and security boundary
+
+Use native Frappe portal pages rather than a second authentication stack or static Next.js mock. Do not install commerce_platform into merchant Sites; do not install commerce_merchant into platform or Shop lab. Do not grant roles on the basis of an email reservation. No app is added to existing merchant images or installed Sites automatically. Existing shared merchant Bench must keep server scripts disabled. The current native merchant roles are an initial coarse gate, not a finalized staff permission matrix. Existing Administrator remains trusted, not a normal merchant account.
+
+## Runtime gate (pending)
+
+First use a fresh, disposable merchant Bench with pinned dependencies, never the existing A1 synthetic stores or volumes for schema changes. See [app readme](../infrastructure/apps/commerce_merchant/README.md). Install the app only there. Prepare two synthetic Sites, distinct System Users with Sales or Stock roles, and distinct Customer Website Users with native Customer/Contact relationships. Verify both same-Site success and role/Guest denial, replay of each session cookie on the other Site, absence of cached personalized pages after logout, direct native order/invoice/document/file access denied to other customers, and actual native test checkout. Compare authorized native list results against the dashboard. No real payment credentials. Verify the page route and every native destination; no claims before execution.
+
+Platform: on a fresh isolated A1 platform instance run the existing native test runner with --native-tests; it now includes an onboarding overview test. Use check.sh and context.py --check for offline gates. Existing local evidence remains historical. Tests do not establish native installation or HTTP rendering.
+
+Upstream references: [portal pages](https://docs.frappe.io/framework/user/en/portal-pages), [permissions](https://docs.frappe.io/framework/user/en/basics/users-and-permissions), [database API](https://docs.frappe.io/framework/user/en/api/database), [customer portal](https://docs.frappe.io/erpnext/customer-portal). No copied upstream source or paid dependencies.
+
+## Next milestones
+
+1. Reproducible optional merchant image and native installation tests; distinct authenticated users, cross-site sessions and same-site customer record denial.
+2. Controlled owner invitation/account handoff and audit; least-privilege merchant role profiles with tested user/field permissions.
+3. Catalog/order/inventory actions and native checkout acceptance; persistent theme draft/publish and safe switch.
+4. Subscriptions, domain/SSL, backup/restore, localization and payment sandbox. No fake activation or payment.
+
