@@ -1,7 +1,7 @@
 name: A3 public frontend checks
 on:
   push:
-    branches: ['development/a3-public-frontend', 'development/a3-v2-creative', 'development/six-phase-integration', 'development/a3-v3-cinematic', 'development/landing-collection', 'development/landing-orbit', 'development/landing-orbit-lab']
+    branches: ['development/a3-public-frontend', 'development/a3-v2-creative', 'development/six-phase-integration', 'development/a3-v3-cinematic', 'development/landing-collection', 'development/landing-orbit', 'development/landing-orbit-lab', 'development/merge-all-20261206']
   pull_request:
     branches: [main]
     paths: ['frontend/**', '.github/workflows/a3-frontend.yml']

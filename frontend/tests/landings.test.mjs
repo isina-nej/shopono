@@ -4,10 +4,10 @@ import {existsSync,readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {execFileSync} from "node:child_process";
 import {landings,alternativeLandings} from "../lib/landings.mjs";
-const expected={cinematic:"/",launch:"/landings/launch/",atelier:"/landings/atelier/",command:"/landings/command/",orbit:"/landings/orbit/",classic:"/landings/classic/",creative:"/landings/creative/",green:"/landing-green/index.html",resonance:"/landing/index.html","orbit-lab":"/lab/index.html"};
-test("all ten historical and current homepage concepts retain unique routes",()=>{
+const expected={cinematic:"/",launch:"/landings/launch/",atelier:"/landings/atelier/",command:"/landings/command/",orbit:"/landings/orbit/",classic:"/landings/classic/",creative:"/landings/creative/",green:"/landing-green/index.html",resonance:"/landing/index.html","orbit-lab":"/lab/index.html","resonance-original":"/landing-resonance-original/index.html","resonance-sensory":"/landing-sensory/index.html"};
+test("all twelve historical and current homepage concepts retain unique routes",()=>{
  assert.deepEqual(Object.fromEntries(landings.map(l=>[l.slug,l.href])),expected);
- assert.equal(landings.length,10);assert.equal(new Set(landings.map(l=>l.href)).size,10);
+ assert.equal(landings.length,12);assert.equal(new Set(landings.map(l=>l.href)).size,12);
  assert.equal(landings.filter(l=>l.href==="/").length,1);assert.equal(alternativeLandings.length,6);
  for(const l of alternativeLandings)assert.equal(l.href,"/landings/"+l.slug+"/");
 });

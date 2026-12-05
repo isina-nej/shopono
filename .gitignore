@@ -22,3 +22,8 @@ frontend/test-results/
 frontend/playwright-report/
 frontend/.env*
 infrastructure/.worker-state/
+
+# Generated from the locked Vazirmatn package for the standalone lab.
+frontend/public/lab/fonts/
+infrastructure/.panel-lab/
+infrastructure/.panel-lab-prepare-*/

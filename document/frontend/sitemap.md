@@ -46,3 +46,13 @@ User explicitly requested merging new branches and registering new landing desig
 
 | Tenth design | /lab/index.html |
 |---|---|
+
+## Resonance standalone navigation
+| Path | Purpose |
+|---|---|
+| /landing/index.html | Night Walk homepage |
+| /landing/templates.html | Filterable six-concept gallery |
+| /landing/features.html | Product direction and FAQ |
+| /landing/about.html | Principles and development roadmap |
+| /landing/start.html | Local-only store brief and existing request/contact links |
+No account creation, paid plans or real tenant provisioning on these experimental pages.

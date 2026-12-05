@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "project": "Shopono",
-  "reviewed_on": "2026-12-05",
-  "reviewed_source_commit": "0b5deffab15b0460696ed1d93486b4ba9df36dcc",
-  "stage": "ten-landing-source-consolidation-acceptance-pending",
+  "reviewed_on": "2026-12-06",
+  "reviewed_source_commit": "12251498b6c16635191c7ede3245d968274f7997",
+  "stage": "consolidated-main-candidate-runtime-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
     {
       "path": ".github/workflows/a3-frontend.yml",
-      "blob_sha": "caa7dce4f3c5c53d75666f664a4f57077fbadebc",
+      "blob_sha": "351a8d7f78bfc1296ddfb251df9ba18c50d87736",
       "role": "frontend verification",
       "state": "implemented-unverified"
     },
@@ -21,9 +21,9 @@
     },
     {
       "path": ".gitignore",
-      "blob_sha": "779b2901cb969cb54fb31bb6ef7fcbf3ed4af96a",
+      "blob_sha": "43c3f7a6e8b304d2eb42ca89930a29e169447a65",
       "role": "excludes local credentials, backups and generated files",
-      "state": "observed"
+      "state": "implemented-unverified"
     },
     {
       "path": "frontend/app/about/page.jsx",
@@ -189,7 +189,7 @@
     },
     {
       "path": "frontend/components/landing-collection.jsx",
-      "blob_sha": "15d89fdf2c96f51d9bc3140e878df6b5a82563cb",
+      "blob_sha": "ed162289e794a057b626bf92aa0250c446f7e9fc",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
@@ -261,13 +261,13 @@
     },
     {
       "path": "frontend/e2e/landing-resonance.spec.mjs",
-      "blob_sha": "30d75fea82cd63df735a6f16d495578c23fade3d",
+      "blob_sha": "f9e8f76a93ccb679097c63c8b2cd88c2ba409356",
       "role": "Resonance landing acceptance checks",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/e2e/landings.spec.mjs",
-      "blob_sha": "5f640eba04bb4da5c35373a17f1b1297716f8897",
+      "blob_sha": "3d94a92ba51cc018e7814e39b4c4d79b9ea98339",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
@@ -279,9 +279,9 @@
     },
     {
       "path": "frontend/e2e/orbit-lab.spec.mjs",
-      "role": "Orbit Lab landing, integration or browser acceptance",
-      "state": "implemented-unverified",
-      "blob_sha": "27fcb9ee98d491ac84fb54f0e14d911d5714b23e"
+      "blob_sha": "19f2c0d6a9c0236ec3d88d050a03ba18bb4d99ca",
+      "role": "Orbit Lab static-export browser acceptance; execution pending",
+      "state": "implemented-unverified"
     },
     {
       "path": "frontend/e2e/orbit.spec.mjs",
@@ -296,10 +296,22 @@
       "state": "observed"
     },
     {
+      "path": "frontend/e2e/resonance-original.spec.mjs",
+      "blob_sha": "17003c0a015abdb5c4ee8b847c0e17e049e0e0e1",
+      "role": "Independent archive regression coverage",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/e2e/resonance-sensory.spec.mjs",
+      "blob_sha": "b865b3c15565f026188f068641c909ba6a969a0f",
+      "role": "Independent archive regression coverage",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "frontend/e2e/restored-landings.spec.mjs",
       "role": "nine-design landing archive or acceptance",
       "state": "implemented-unverified",
-      "blob_sha": "0c135a028a284c780b51a718d06df46f2f91fc93"
+      "blob_sha": "d1321b30667271e5a44187c05125971ad33d0bc4"
     },
     {
       "role": "V2 UI, dependency lock or acceptance test",
@@ -327,7 +339,7 @@
     },
     {
       "path": "frontend/lib/landings.mjs",
-      "blob_sha": "acce36827ef2bf62bb25dd846052233467d75e5f",
+      "blob_sha": "381645a0074fb67be327cfdaefd40943816ec4c9",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
@@ -339,9 +351,9 @@
     },
     {
       "path": "frontend/next.config.mjs",
-      "blob_sha": "4caa42f5cedf5cd2c3793dce28246c74a232ded6",
+      "blob_sha": "9b18d1f52bd263633a9f484a0f5348e835a053b9",
       "role": "independent frontend runtime/config/catalog",
-      "state": "observed"
+      "state": "implemented-unverified"
     },
     {
       "role": "V2 UI, dependency lock or acceptance test",
@@ -351,15 +363,75 @@
     },
     {
       "path": "frontend/package.json",
-      "blob_sha": "b5a803b676f623f3d52c09c81227087cddffa1a5",
+      "blob_sha": "a66afbccdc834e346069ffe8145d77b4cf800b7f",
       "role": "independent frontend runtime/config/catalog",
-      "state": "observed"
+      "state": "implemented-unverified"
     },
     {
       "path": "frontend/playwright.config.mjs",
       "blob_sha": "525f80ed922746fc72ad751dafec14d72aebe737",
       "role": "independent frontend runtime/config/catalog",
       "state": "observed"
+    },
+    {
+      "path": "frontend/public/lab/assets/form.webp",
+      "blob_sha": "b33802192dd4f41e70ba4219679168cb3d321e8f",
+      "role": "Original generated Orbit Lab concept product image",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/assets/icon-database.svg",
+      "blob_sha": "ec6e342eac622216231a14cf364bb41676b5288e",
+      "role": "Original local Orbit Lab vector icon",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/assets/icon-device.svg",
+      "blob_sha": "f29df8d44f7e057ff845e3d70cc4e7a152ad43b9",
+      "role": "Original local Orbit Lab vector icon",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/assets/icon-layout.svg",
+      "blob_sha": "c1cbfb05ed58905328d57f179bb851353f73b823",
+      "role": "Original local Orbit Lab vector icon",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/assets/icon-orbit.svg",
+      "blob_sha": "2ded45fac3bc715517b9ae81507fab80226c72d9",
+      "role": "Original local Orbit Lab vector icon",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/assets/icon-palette.svg",
+      "blob_sha": "d6c412fd4448f651585615188bf81b6a059adfe9",
+      "role": "Original local Orbit Lab vector icon",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/assets/icon-scroll.svg",
+      "blob_sha": "77e8c3b0fb38b24382b87d2b7ce74513f36bff5f",
+      "role": "Original local Orbit Lab vector icon",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/assets/icon-store.svg",
+      "blob_sha": "45e02ebbebc1da318235f3b3f44157c97abd2461",
+      "role": "Original local Orbit Lab vector icon",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/assets/noir.webp",
+      "blob_sha": "400a9f9f99dbba27b295c91fdf763169adc7da8c",
+      "role": "Original generated Orbit Lab concept product image",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/assets/terra.webp",
+      "blob_sha": "aa763021c3aa4b4d36c1e080e2f44870b13f5c56",
+      "role": "Original generated Orbit Lab concept product image",
+      "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/lab/favicon.svg",
@@ -369,21 +441,51 @@
     },
     {
       "path": "frontend/public/lab/index.html",
-      "role": "Orbit Lab landing, integration or browser acceptance",
-      "state": "implemented-unverified",
-      "blob_sha": "795fa6ac37e4ce6a74e70905e37bb7ac387f1b85"
+      "blob_sha": "587bc4dfaaea349a6f82a25d6a13f8482e8011cb",
+      "role": "standalone Orbit Lab HTML",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/src/cinematic.css",
+      "blob_sha": "b3914c8e4fbe51e75068b9d01b5ec967fa98be4c",
+      "role": "Orbit Lab cinematic motion engine or styles",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/src/cinematic.js",
+      "blob_sha": "e46c9222b425961e60ed0265eea40f9250869686",
+      "role": "Orbit Lab cinematic motion engine or styles",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/src/gallery.css",
+      "blob_sha": "72d3551bfdb6af8fd6ed9a1fa3c78771b5518c33",
+      "role": "Responsive horizontal gallery styling",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/src/language.js",
+      "blob_sha": "66b7dd09c5b7dcb7f43d9bd7029a2b4200b8e500",
+      "role": "Orbit Lab Persian typography, locale or scroll choreography",
+      "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/lab/src/main.js",
-      "role": "Orbit Lab landing, integration or browser acceptance",
-      "state": "implemented-unverified",
-      "blob_sha": "146abf837132a208cf6920348b7777fd572865c9"
+      "blob_sha": "f907faf52a08cad28343c5ba89516341b54c4741",
+      "role": "Orbit Lab bilingual storefront studio and motion controls",
+      "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/lab/src/orbit.js",
-      "role": "Orbit Lab landing, integration or browser acceptance",
-      "state": "implemented-unverified",
-      "blob_sha": "38c6a584aa557dcf3b4c019db2f5aac94e799cd0"
+      "blob_sha": "8c61075f890cd61e8f1a07cbe32c3ffd95cab39f",
+      "role": "Orbit Lab procedural WebGL mesh and shaders",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/src/persian.css",
+      "blob_sha": "e887e713c99d3bc63c6088c17e287451a7eecd36",
+      "role": "Orbit Lab Persian typography, locale or scroll choreography",
+      "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/lab/src/style.css",
@@ -408,6 +510,204 @@
       "role": "nine-design landing archive or acceptance",
       "state": "implemented-unverified",
       "blob_sha": "751d4fd85e29f7aa0e0bdd65dc70e292d545f842"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/art-0.svg",
+      "blob_sha": "92b0a80493f5e1cf6dbbd22d2fea843e4a82dde0",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/art-1.svg",
+      "blob_sha": "5a4418ba4ff167eb58f17c10f4975a98763cdf33",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/art-2.svg",
+      "blob_sha": "d7fb6b13840ac9f341eb9ded6d9f266b0dfa1e41",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/art-3.svg",
+      "blob_sha": "8026f82f51fdf6eb4c16eb53b233560220981a09",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/art-4.svg",
+      "blob_sha": "2333e618e54a9dcb54a8a115efd325db2c357b43",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/art-5.svg",
+      "blob_sha": "af435e4a6de974d2a6e709b3c203f54e623b05bc",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/audio.js",
+      "blob_sha": "e2421a249141931a7629eda5878764b74ce704e4",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/effects.js",
+      "blob_sha": "24d02ac65632030ad82af0f8fe96482f5cc91039",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/index.html",
+      "blob_sha": "d22ac79353fd7a6562f7e327728adaf8326c081f",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/landing.css",
+      "blob_sha": "32690c0c763d83c33d4d8fe28b8e86b9ae492b86",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/landing.js",
+      "blob_sha": "31071bc9c7915dfd6c64dc5cc64a224eadfaa19e",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/mark.svg",
+      "blob_sha": "663672b9741cd40d594b41df5204ff3207f681c0",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/projects.js",
+      "blob_sha": "0ee551d2fb6af757f691ff95d1dc8c0e772bafc8",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-resonance-original/world.js",
+      "blob_sha": "b1a982c38e2c76def8a62cb0051361cd3d2d479b",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/about.html",
+      "blob_sha": "6133da55e57ba627f528b649c99d6e7385bc1f6f",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/architecture.html",
+      "blob_sha": "59307d7ef6cfb868aa60727cacd75afebf74690a",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/art-0.svg",
+      "blob_sha": "92b0a80493f5e1cf6dbbd22d2fea843e4a82dde0",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/art-1.svg",
+      "blob_sha": "5a4418ba4ff167eb58f17c10f4975a98763cdf33",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/art-2.svg",
+      "blob_sha": "d7fb6b13840ac9f341eb9ded6d9f266b0dfa1e41",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/art-3.svg",
+      "blob_sha": "8026f82f51fdf6eb4c16eb53b233560220981a09",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/art-4.svg",
+      "blob_sha": "2333e618e54a9dcb54a8a115efd325db2c357b43",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/art-5.svg",
+      "blob_sha": "af435e4a6de974d2a6e709b3c203f54e623b05bc",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/audio.js",
+      "blob_sha": "234813052159573a05f61ff4dbb076eb9b47b28b",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/effects.js",
+      "blob_sha": "41ee3033deb1379bc45885956c8c668fcf460b94",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/index.html",
+      "blob_sha": "aafc80677fb87d95438f624daa4106e6755c772a",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/landing.css",
+      "blob_sha": "52410483811e6b525f2a34d10a5ab191e337564e",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/landing.js",
+      "blob_sha": "b9474d317a8a1815e572e68b4c2c032b8dce7a07",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/mark.svg",
+      "blob_sha": "957e2eeaea35f7e9f2f96ba3c05fdc6fb802b733",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/projects.js",
+      "blob_sha": "0ee551d2fb6af757f691ff95d1dc8c0e772bafc8",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/start.html",
+      "blob_sha": "3e9b78ca8f4f138fc9295b85a8a0a9af512c6465",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/templates.html",
+      "blob_sha": "36f2c04c626e50cb8a78916ff90b5f854854de73",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing-sensory/world.js",
+      "blob_sha": "eb28bdd5b4113047827f629c99cb5585798270cc",
+      "role": "Independent archived Resonance design asset",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/about.html",
+      "blob_sha": "24ee1440f30f48779912bbe9a556278194eb4e7d",
+      "role": "Resonance standalone navigation and pages",
+      "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/landing/art-0.svg",
@@ -447,31 +747,43 @@
     },
     {
       "path": "frontend/public/landing/audio.js",
-      "blob_sha": "e2421a249141931a7629eda5878764b74ce704e4",
+      "blob_sha": "49c19210afe1744b05fa8af8ae159e07f55af824",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/landing/effects.js",
-      "blob_sha": "24d02ac65632030ad82af0f8fe96482f5cc91039",
+      "blob_sha": "a1abc3ec06118b3ee9c0234172765fbb919e75e2",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
     {
+      "path": "frontend/public/landing/features.html",
+      "blob_sha": "80de9a2194d9c0375ebe4183b716be404e9f95cd",
+      "role": "Resonance standalone navigation and pages",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/hero-story.js",
+      "blob_sha": "a77e86aa7cd811c0c1ea0e9f8bba4c76ca35077c",
+      "role": "Resonance Night Walk scroll story",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "frontend/public/landing/index.html",
-      "blob_sha": "d22ac79353fd7a6562f7e327728adaf8326c081f",
+      "blob_sha": "aa3ba0a6955620370162e6f7b5d32d206b593c24",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/landing/landing.css",
-      "blob_sha": "32690c0c763d83c33d4d8fe28b8e86b9ae492b86",
+      "blob_sha": "a494e2b85a117adea46b9736a4b3fe44b08f8f56",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/landing/landing.js",
-      "blob_sha": "31071bc9c7915dfd6c64dc5cc64a224eadfaa19e",
+      "blob_sha": "c0f620794f44f7000310a3747696e5270b4c06d2",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
@@ -482,9 +794,51 @@
       "state": "implemented-unverified"
     },
     {
+      "path": "frontend/public/landing/navigation.css",
+      "blob_sha": "32c35e819b1a5943d7256c84447dcafac8fec175",
+      "role": "Resonance standalone navigation and pages",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/navigation.js",
+      "blob_sha": "b0344f6f67802bd5a201b78bd4a86e7f2c31b25f",
+      "role": "Resonance standalone navigation and pages",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/pages.css",
+      "blob_sha": "50d67487f73dd90747b5259856cbe150d5504c04",
+      "role": "Resonance standalone navigation and pages",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/pages.js",
+      "blob_sha": "6208213675170325341016fd1b2ed28b26a94f2e",
+      "role": "Resonance standalone navigation and pages",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "frontend/public/landing/projects.js",
       "blob_sha": "0ee551d2fb6af757f691ff95d1dc8c0e772bafc8",
       "role": "Shopono adapted Resonance source and original commerce artwork",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/scroll-motion.js",
+      "blob_sha": "ea041b5f962e1db5750efff4f0020c5b873d7787",
+      "role": "Resonance scroll choreography",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/start.html",
+      "blob_sha": "f9cc6c52a2e475b3dcb08293ac50acc6538615e0",
+      "role": "Resonance standalone navigation and pages",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/templates.html",
+      "blob_sha": "73e10e50e02ed806b73c91a2e9229a1bbb2f4f9c",
+      "role": "Resonance standalone navigation and pages",
       "state": "implemented-unverified"
     },
     {
@@ -506,10 +860,16 @@
       "state": "observed"
     },
     {
+      "path": "frontend/scripts/prepare-lab-fonts.mjs",
+      "blob_sha": "2c844e076bf7861323c11986a0dee57deed5fac5",
+      "role": "Orbit Lab Persian typography, locale or scroll choreography",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "frontend/scripts/serve.mjs",
-      "blob_sha": "17b1e36efa32ddcaf7377c89641462beb61ad788",
+      "blob_sha": "76226d223ca8a0914476a9b6272d3c92fa223bcf",
       "role": "independent frontend runtime/config/catalog",
-      "state": "observed"
+      "state": "implemented-unverified"
     },
     {
       "path": "frontend/tests/catalog.test.mjs",
@@ -524,14 +884,20 @@
       "blob_sha": "019c3fba62d3c39b62d110b41259baf083cb0122"
     },
     {
+      "path": "frontend/tests/hero-story.test.mjs",
+      "blob_sha": "1f695a24449df5384ede93bb92c485086203968c",
+      "role": "Resonance Night Walk scroll story",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "frontend/tests/landing.test.mjs",
-      "blob_sha": "00f2e5b1cffc03048f491a5d3111262ba03f8f55",
+      "blob_sha": "10e09ab2b21ab7be63a90dd9df18f568a0ab35e7",
       "role": "Resonance landing acceptance checks",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/tests/landings.test.mjs",
-      "blob_sha": "b4cf6a04b98044c183b9371d0bccc29345421420",
+      "blob_sha": "19e96e56a7ce0c7dd1b32cc71f6bd3510728c646",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
@@ -543,14 +909,32 @@
     },
     {
       "path": "frontend/tests/orbit-lab.test.mjs",
-      "role": "Orbit Lab landing, integration or browser acceptance",
-      "state": "implemented-unverified",
-      "blob_sha": "073b45da2b2d1cf6dc3ed1037c45a1c313d9b3a4"
+      "blob_sha": "f2643528d31b3e8a1caf418976382b942590344b",
+      "role": "Orbit Lab asset and syntax tests; passed locally",
+      "state": "implemented-unverified"
     },
     {
       "path": "frontend/tests/orbit.test.mjs",
       "blob_sha": "37c3e75655551bd4234ba0659a2464c140757008",
       "role": "Orbit WebGL public landing and acceptance",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/tests/resonance-audio.test.mjs",
+      "blob_sha": "f036e724ee720207b629207da1c3f65737c2a712",
+      "role": "Resonance sound profile tests",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/tests/resonance-original.test.mjs",
+      "blob_sha": "08a72d6a074099d2e22a7d0bc731872c84a126c6",
+      "role": "Independent archive regression coverage",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/tests/resonance-sensory.test.mjs",
+      "blob_sha": "20a881a28a666e20b568917e2b6acf4372565d25",
+      "role": "Independent archive regression coverage",
       "state": "implemented-unverified"
     },
     {
@@ -626,6 +1010,102 @@
       "state": "placeholder"
     },
     {
+      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/__init__.py",
+      "blob_sha": "d4ff9022c940817998a8a3515161fb3e51792e3c",
+      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/hooks.py",
+      "blob_sha": "602224dd99374a0141b726de31f97f68174d9205",
+      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/modules.txt",
+      "blob_sha": "c94d354e336b12b3ce4ff3a3a43e8c9fd33a6dab",
+      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/patches.txt",
+      "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/policy.py",
+      "blob_sha": "93674bd9bcc7458108721336f69ca2e166854fbc",
+      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/security.py",
+      "blob_sha": "778fd7fc8bc91ee6f3231ba03ab340d0095f6ad2",
+      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/shopono_merchant/__init__.py",
+      "blob_sha": "1a71f1fd02e45aee3eb47f38b0ed5b74b8970e0b",
+      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/views.py",
+      "blob_sha": "29d5314d6bee6107bc50f57b9fc88a3156b4f805",
+      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/www/__init__.py",
+      "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-account.html",
+      "blob_sha": "7aa9000eab340249b33fbae4ccdac5bf27224949",
+      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-account.py",
+      "blob_sha": "fcc498c68e04ae40c9549341b2f6bf0b565229b0",
+      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-merchant.html",
+      "blob_sha": "cd156d0b70e58089c0ccc04440e4d446ba8bc513",
+      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-merchant.py",
+      "blob_sha": "50eb0fb87b91a2e5296e1f39807c60922c9bda49",
+      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/apps/commerce_merchant/Dockerfile",
+      "blob_sha": "1e42b734b87ef41998cf1a80e4f5907b2ef1e322",
+      "role": "Isolated native panel lab and session acceptance checks",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/apps/commerce_merchant/pyproject.toml",
+      "blob_sha": "cd7f3ce81e0d3b29ffcb8bec639d672f037cf5ad",
+      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/apps/commerce_merchant/README.md",
+      "blob_sha": "2d1dc1a353c41006181464d2831baf27079f5e9a",
+      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/__init__.py",
       "blob_sha": "3dc1f76bc69e3f559bee6253b24fc93acee9e1f9",
       "role": "native control-plane application source or fixture",
@@ -633,9 +1113,9 @@
     },
     {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/api.py",
-      "blob_sha": "1771568dd209ec190689e81e0962061700d3a869",
+      "blob_sha": "ec45d794c30191175f54a9efde0e9e864d0b9088",
       "role": "native control-plane application source or fixture",
-      "state": "observed"
+      "state": "implemented-unverified"
     },
     {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/hooks.py",
@@ -753,9 +1233,9 @@
     },
     {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_tenant/test_shopono_tenant.py",
-      "blob_sha": "609f80be4f810806d8393e056b3b39a128bfa3e6",
+      "blob_sha": "c056effb62df1b7dbb6344bf9f5a3d72d9b30e83",
       "role": "native control-plane application source or fixture",
-      "state": "observed"
+      "state": "implemented-unverified"
     },
     {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_theme_package/__init__.py",
@@ -789,9 +1269,9 @@
     },
     {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/page/shopono_platform/shopono_platform.js",
-      "blob_sha": "1f0fcc91235d6d2d58d3c37011edb43efd830714",
+      "blob_sha": "c901f53c48fe47aab298a8eda161959534697bf9",
       "role": "native control-plane application source or fixture",
-      "state": "observed"
+      "state": "implemented-unverified"
     },
     {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/platform_control/page/shopono_platform/shopono_platform.json",
@@ -920,6 +1400,12 @@
       "state": "observed"
     },
     {
+      "path": "infrastructure/scripts/panel-lab.py",
+      "blob_sha": "bed4a577559e9599ae74cdc11eee19f91e090a01",
+      "role": "Isolated native panel lab and session acceptance checks",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "infrastructure/scripts/platform-dev.py",
       "blob_sha": "146791fecec1da634cb477e86d87825a89106e30",
       "role": "isolated platform launcher and host provisioning bridge",
@@ -984,6 +1470,18 @@
       "blob_sha": "c87985d0fcf8c95c456b6a59be0f57aab66b9cab",
       "role": "real nginx with synthetic files and mock backend",
       "state": "observed"
+    },
+    {
+      "path": "infrastructure/tests/test_panel_foundation.py",
+      "blob_sha": "ad04c86a35fe3470043ccde6da4320ecce3ad0b8",
+      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/tests/test_panel_lab.py",
+      "blob_sha": "c328cdd19f833d8742823431644f2da867e273ef",
+      "role": "Isolated native panel lab and session acceptance checks",
+      "state": "implemented-unverified"
     },
     {
       "path": "infrastructure/tests/test_phase_zero.py",
@@ -1183,7 +1681,71 @@
       "frontend/public/lab/src/orbit.js",
       "frontend/public/lab/src/style.css",
       "frontend/tests/orbit-lab.test.mjs",
-      "document/frontend/orbit-lab.md"
+      "document/frontend/orbit-lab.md",
+      "frontend/public/landing/scroll-motion.js",
+      "frontend/tests/resonance-audio.test.mjs",
+      "frontend/public/landing/hero-story.js",
+      "frontend/tests/hero-story.test.mjs",
+      "frontend/public/landing/templates.html",
+      "frontend/public/landing/features.html",
+      "frontend/public/landing/about.html",
+      "frontend/public/landing/start.html",
+      "frontend/public/landing/navigation.css",
+      "frontend/public/landing/navigation.js",
+      "frontend/public/landing/pages.css",
+      "frontend/public/landing/pages.js",
+      "frontend/public/lab/src/cinematic.js",
+      "frontend/public/lab/src/cinematic.css",
+      "frontend/public/lab/src/language.js",
+      "frontend/public/lab/src/persian.css",
+      "frontend/scripts/prepare-lab-fonts.mjs",
+      "frontend/public/lab/assets/form.webp",
+      "frontend/public/lab/assets/noir.webp",
+      "frontend/public/lab/assets/terra.webp",
+      "frontend/public/lab/assets/icon-layout.svg",
+      "frontend/public/lab/assets/icon-palette.svg",
+      "frontend/public/lab/assets/icon-device.svg",
+      "frontend/public/lab/assets/icon-orbit.svg",
+      "frontend/public/lab/assets/icon-database.svg",
+      "frontend/public/lab/assets/icon-store.svg",
+      "frontend/public/lab/assets/icon-scroll.svg",
+      "frontend/public/lab/src/gallery.css",
+      "frontend/public/landing-resonance-original/art-0.svg",
+      "frontend/public/landing-resonance-original/art-1.svg",
+      "frontend/public/landing-resonance-original/art-2.svg",
+      "frontend/public/landing-resonance-original/art-3.svg",
+      "frontend/public/landing-resonance-original/art-4.svg",
+      "frontend/public/landing-resonance-original/art-5.svg",
+      "frontend/public/landing-resonance-original/audio.js",
+      "frontend/public/landing-resonance-original/effects.js",
+      "frontend/public/landing-resonance-original/index.html",
+      "frontend/public/landing-resonance-original/landing.css",
+      "frontend/public/landing-resonance-original/landing.js",
+      "frontend/public/landing-resonance-original/mark.svg",
+      "frontend/public/landing-resonance-original/projects.js",
+      "frontend/public/landing-resonance-original/world.js",
+      "frontend/public/landing-sensory/about.html",
+      "frontend/public/landing-sensory/architecture.html",
+      "frontend/public/landing-sensory/art-0.svg",
+      "frontend/public/landing-sensory/art-1.svg",
+      "frontend/public/landing-sensory/art-2.svg",
+      "frontend/public/landing-sensory/art-3.svg",
+      "frontend/public/landing-sensory/art-4.svg",
+      "frontend/public/landing-sensory/art-5.svg",
+      "frontend/public/landing-sensory/audio.js",
+      "frontend/public/landing-sensory/effects.js",
+      "frontend/public/landing-sensory/index.html",
+      "frontend/public/landing-sensory/landing.css",
+      "frontend/public/landing-sensory/landing.js",
+      "frontend/public/landing-sensory/mark.svg",
+      "frontend/public/landing-sensory/projects.js",
+      "frontend/public/landing-sensory/start.html",
+      "frontend/public/landing-sensory/templates.html",
+      "frontend/public/landing-sensory/world.js",
+      "frontend/tests/resonance-original.test.mjs",
+      "frontend/e2e/resonance-original.spec.mjs",
+      "frontend/tests/resonance-sensory.test.mjs",
+      "frontend/e2e/resonance-sensory.spec.mjs"
     ],
     "execution": [
       "document/six-phase-execution.md",
@@ -1206,6 +1768,35 @@
       "frontend/components/mega-theme.jsx",
       "frontend/tests/mega-theme.test.mjs",
       "frontend/e2e/mega.spec.mjs"
+    ],
+    "panels": [
+      "document/panel-foundation.md",
+      "document/control-plane.md",
+      "document/security.md",
+      "document/product.md",
+      "infrastructure/apps/commerce_merchant/README.md",
+      "infrastructure/apps/commerce_merchant/commerce_merchant/hooks.py",
+      "infrastructure/apps/commerce_merchant/commerce_merchant/__init__.py",
+      "infrastructure/apps/commerce_merchant/commerce_merchant/modules.txt",
+      "infrastructure/apps/commerce_merchant/commerce_merchant/patches.txt",
+      "infrastructure/apps/commerce_merchant/commerce_merchant/policy.py",
+      "infrastructure/apps/commerce_merchant/commerce_merchant/security.py",
+      "infrastructure/apps/commerce_merchant/commerce_merchant/shopono_merchant/__init__.py",
+      "infrastructure/apps/commerce_merchant/commerce_merchant/www/__init__.py",
+      "infrastructure/apps/commerce_merchant/commerce_merchant/views.py",
+      "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-account.html",
+      "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-account.py",
+      "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-merchant.html",
+      "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-merchant.py",
+      "infrastructure/apps/commerce_merchant/pyproject.toml",
+      "infrastructure/apps/commerce_platform/commerce_platform/api.py",
+      "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_tenant/test_shopono_tenant.py",
+      "infrastructure/apps/commerce_platform/commerce_platform/platform_control/page/shopono_platform/shopono_platform.js",
+      "infrastructure/tests/test_panel_foundation.py",
+      ".gitignore",
+      "infrastructure/apps/commerce_merchant/Dockerfile",
+      "infrastructure/scripts/panel-lab.py",
+      "infrastructure/tests/test_panel_lab.py"
     ]
   },
   "context_pack": [
@@ -1242,7 +1833,8 @@
     "document/frontend/orbit.md",
     "document/mega-theme.md",
     "document/frontend/v4-orbit.md",
-    "document/frontend/orbit-lab.md"
+    "document/frontend/orbit-lab.md",
+    "document/panel-foundation.md"
   ],
   "planned_modules": [
     {

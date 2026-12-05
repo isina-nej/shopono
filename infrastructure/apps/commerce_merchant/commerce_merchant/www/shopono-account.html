@@ -1,0 +1,16 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<section dir="rtl" lang="fa" class="container py-4">
+  <p class="text-muted mb-1">شاپونو / حساب مشتری</p>
+  <h1>حساب کاربری من</h1>
+  <p>سفارش‌ها، سبد خرید و اطلاعات حساب خود را از طریق امکانات بومی همین فروشگاه مدیریت کنید.</p>
+  <div class="row">
+    {% for link in links %}
+      <div class="col-sm-6 col-lg-4 mb-3"><article class="card h-100"><div class="card-body">
+        <h2 class="h5">{{ link.title | e }}</h2>
+        <a class="btn btn-outline-primary" href="{{ link.route | e }}">ورود به بخش</a>
+      </div></article></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<section dir="rtl" lang="fa" class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div><p class="text-muted mb-1">شاپونو / پنل فروشنده</p><h1>مدیریت فروشگاه</h1></div>
+    <a class="btn btn-outline-primary" href="/app">محیط مدیریت ERPNext</a>
+  </div>
+  <p>آخرین رکوردهای قابل مشاهده با سطح دسترسی فعلی شما. برای تغییر اطلاعات از فرم‌های بومی استفاده کنید.</p>
+  <div class="row">
+    {% for section in sections %}
+      <div class="col-md-6 mb-3">
+        <article class="card h-100"><div class="card-body">
+          <h2 class="h5">{{ section.title | e }}</h2>
+          <ul class="list-group list-group-flush mb-3">
+            {% for name in section.recent %}<li class="list-group-item" dir="auto">{{ name | e }}</li>
+            {% else %}<li class="list-group-item text-muted">رکورد قابل مشاهده‌ای وجود ندارد.</li>{% endfor %}
+          </ul>
+          <a class="btn btn-primary" href="{{ section.route | e }}">مشاهده و مدیریت</a>
+        </div></article>
+      </div>
+    {% else %}<p>هیچ بخش مجازی برای نقش فعلی شما وجود ندارد.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

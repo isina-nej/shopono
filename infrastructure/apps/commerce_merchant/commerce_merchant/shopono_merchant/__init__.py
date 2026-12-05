@@ -1,0 +1,1 @@
+"""Native Frappe module namespace."""

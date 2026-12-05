@@ -77,3 +77,60 @@ At 951e970, push CI 47565420216 passed 62 infrastructure and 4 policy tests, con
 
 
 The concurrent CSS ring rename and V3 failure diagnostics are retained in the ten-design integration; exact href selectors avoid Orbit/Orbit Lab ambiguity.
+
+## Resonance audio defaults
+Default sound intent, not guaranteed autoplay. Preserve mute, reduced-motion and explicit pause; avoid forcing background audio. No external audio assets or new dependencies.
+
+## Resonance scroll choreography
+Use native scroll, frame-batched CSS variables and bounded transforms rather than scroll hijacking or another dependency. Preserve reduced-motion and manual pause; keep pointer tilt on outer cards and scroll animation on nested art. No backend changes.
+
+## Resonance interaction sound design
+Use original Web Audio synthesis with separate hover and scroll signal paths, bounded levels and idle fade instead of repetitive scroll clicks or external sound assets. Keep explicit mute and hidden-tab silence.
+
+## Jet sound correction
+Use filtered procedural wind plus a variable-pitch turbine and explicit activation retry rather than relying on autoplay. Preserve mute and bounded gain.
+
+## Rain interaction sound
+Replace harsh turbine synthesis with filtered stereo rain and distant low-frequency thunder, using a scroll velocity dead zone and cooldown. Keep activation and mute safeguards.
+
+## Idle audio silence
+No permanent background oscillators or always-playing rain source. Start rain only on demand and stop after idle fade; remove scroll-triggered section tones. Preserve explicit hover/click and mute.
+
+## Resonance Night Walk
+Use native sticky layout and original procedural Canvas 2D for a layered 2.5D night walk rather than a downloaded video or scroll hijacking. Bind gait and scenery to reversible normalized scroll progress. Retain accessible static fallback, existing audio gate and other landing routes.
+
+## Night Walk contact synchronization
+Use the same normalized step phase for foot geometry and contact events, rather than a timer or scroll-speed pulse. Suppress stale bursts on skipped frames; keep user mute and reduced-motion behavior. Render a separate mobile portrait scene with native scrolling.
+
+## Resonance independent navigation
+Keep the experimental standalone landing architecture. Share one scoped navigation stylesheet/module across five static documents, preserve existing conversion routes /request/ and /contact/, and use a local-only brief rather than inventing auth or submission endpoints. Native scrolling, reduced-motion and manual pause retained. No dependency or backend change.
+
+## ADR — isolate Orbit Lab as a static design experiment (2026-12-05)
+Use a separate public document and native WebGL instead of adding dependencies or changing the canonical marketing shell. Link from the existing gallery only; keep the five shared landing variants and production paths intact. Directory-index alias is supported by the existing local static preview server; explicit /lab/index.html is the portable entrypoint. No privileged interfaces, tenant data, storage, deployment or business behavior. See [Orbit Lab](frontend/orbit-lab.md) for evidence and pending gates.
+
+## ADR — Dual-renderer Orbit Lab choreography (2026-12-06)
+Use one reversible native animation controller for WebGL and CSS perspective rather than a GPU-only experience or a second animation framework. Keep semantic HTML and reduced-motion behavior; render CSS 3D when WebGL cannot initialize or is lost. No dependencies or tenant boundary changes. Shared motion preference uses consistent server/client initial snapshot; hydration fix requires CI confirmation. See [Orbit Lab](frontend/orbit-lab.md).
+
+## ADR — Persian-first isolated design experiment (2026-12-06)
+Serve Persian RTL in static markup, keep bilingual option, and reuse the pinned OFL Vazirmatn package through local build asset preparation. Distinct scroll chapters share the existing controller and static fallback, no extra dependencies or cross-tenant access. Generated font files ignored; package license copied. Preserve canonical homepage and previous designs. See [Orbit Lab](frontend/orbit-lab.md).
+
+## ADR — Element-local visible scroll timing (2026-12-06)
+Use stable per-target layout offsets and actual visible viewport instead of once-only section timers; native reversible scrubbing, visibility-gated loops and centered gallery dwell windows. Do not lock scroll or add dependencies. See [Orbit Lab](frontend/orbit-lab.md) for acceptance and timing limits.
+
+## ADR — Local original image assets and native responsive horizontal gallery (2026-12-06)
+Keep generated concept imagery and original SVG icons in the isolated lab tree, optimized and fingerprinted; avoid runtime stock/CDN access. Use desktop scroll-scrub holds and a native mobile snap rail with direct accessible selection rather than intercepting wheel/touch events. Keep no-JS/reduced-motion static flow. See [Orbit Lab](frontend/orbit-lab.md).
+
+## December 6 landing integration
+Preserve all existing routes and the classic motion-free shell. Orbit Lab now uses the Persian-first photographic gallery and exact gallery-link selectors with a return link. Combined acceptance remains pending; no backend or tenant changes.
+
+## Twelve-design consolidation — 2026-12-06
+User requested all landing designs coexist and be usable. The canonical V3 `/` remains unchanged; `/landings/` and the existing design switch list twelve independent entries. The current `/landing/index.html` retains Night Walk gait, separate portrait scene, scroll sound and the responsive morphing navigation plus its related pages (f81bb57). Original copper Resonance from main is preserved under `/landing-resonance-original/index.html`; the ultramarine Sensory variant (8bcd873) and its four related pages retain separate CSS/JS and assets under `/landing-sensory/index.html`. Both archived implementations retain their original regression suites adapted to the new paths; no replacement of the current Night Walk. Orbit Lab (42d0a8e) keeps Persian-first RTL, font preparation, photographic horizontal gallery and return link. Classic keeps its static SSR/hydration-aware motion shell. Real merge parents include both independent branch heads; gallery assertions now enumerate 12 distinct routes. No backend, data, dependencies or manual deployment changes. Source integration is not runtime acceptance. Full local checkout blocked by GitHub DNS; combined CI enabled for the integration branch. Historical V3 paused desktop overflow and audio/GPU/visual acceptance remain open until verified.
+
+## Three-panel foundation — 2026-12-06
+On topic branch development/three-panel-foundation, based on the integrated twelve-landing revision 38ca209. Source adds a bounded native platform onboarding overview (owner identity reservation boolean only, draft plan/theme counts) and an optional tenant-only commerce_merchant Frappe app: /shopono-merchant for permitted System Users with permission-filtered recent Item, Sales Order, Customer and Warehouse lists; /shopono-account for Customer Website Users with native portal links. No customer data duplication, privileged cross-site queries, role grants, actual billing, new dependency or public deployment. Existing merchant Docker image and Sites are unchanged; installation, HTTP authorization, customer document ownership and native checkout acceptance are pending. New offline authorization tests and a native platform overview test are authored. See [panel foundation](panel-foundation.md). Full role-specific admin functionality, merchant owner handoff, staff permissions, theme persistence, payment and actual checkout remain open. No main merge or existing Site migration.
+
+## Isolated panel lab — 2026-12-06
+First panel foundation CI 47581977515 passed 67 infrastructure/mock tests and 4 policy tests; context.py checked 249 source files, 13 routes and 35 pack entries, Compose and nginx passed. Next increment provides an opt-in derivative image and launcher for two synthetic Sites at loopback port 8094. A randomly named Compose project and image tag, private mode-0600 env, fixed two-host edge allowlist, server scripts disabled, exact source substitutions and workspace guard keep it separate from existing stores/platform/Shop lab. Smoke checks exact app inventory, guest denial and pings; --sessions uses four distinct existing non-admin test users, checks persona route boundaries and bidirectional session replay denial. It does not create accounts or assert order ownership/checkout. Offline lab regressions authored; actual image build, installation, HTTP rendering and native session checks pending. No existing Site, DB, volume, main or deployment changed. See [panel foundation](panel-foundation.md).
+
+## Main consolidation candidate — 2026-12-06
+User explicitly authorized merging all branches into main. All 26 branch heads were reviewed for ancestry; the three-panel foundation contains every existing branch head, with main a direct ancestor. Prior panel CI 47582290266 passed 71 infrastructure/mock tests plus four platform policy tests, source map (252 files, 13 routes, 35 pack entries), Compose and nginx. User local twelve-landing browser test on 38ca209: 101 passed, three applicability skips, two failures in the same Night Walk audio test (desktop/mobile); unit 49 passed and static export succeeded. CI 47579768867 also failed browser acceptance. Reviewed landing.js and audio.js: autoplay can be suspended until trusted input; UI exposes pending intent separately from explicit mute. Regression now checks both initial states, actual activation by trusted gesture, mute persistence after another gesture, and explicit re-enable. No runtime audio policy change, no skipped assertion, no new dependencies. Candidate frontend CI pending. Native merchant panel installation, authenticated isolation, checkout and production readiness remain unverified. No manual deployment or existing Site migration authorized.

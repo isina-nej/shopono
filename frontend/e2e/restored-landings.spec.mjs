@@ -4,12 +4,12 @@ const designs=[
  ["Atelier","/landings/atelier/","[data-landing=atelier]"],["Command","/landings/command/","[data-landing=command]"],
  ["Orbit","/landings/orbit/","h1"],["V1 Classic","/landings/classic/",".classic-archive .hero"],
  ["V2 Creative","/landings/creative/",".v2-hero"],["V4 Green","/landing-green/index.html","#preview-store"],
- ["V4 Resonance","/landing/index.html","#world"],["Orbit Lab","/lab/index.html","#orbit"]
+ ["V4 Resonance","/landing/index.html","#world"],["Orbit Lab","/lab/index.html","#orbit"],["Resonance Original","/landing-resonance-original/index.html","#world"],["Resonance Sensory","/landing-sensory/index.html","#volume"]
 ];
 for(const [name,path,marker] of designs)test("gallery opens "+name+" without document overflow",async({page})=>{
  await page.emulateMedia({reducedMotion:"reduce"});
  await page.goto("/landings/");
- await expect(page.locator(".lc-card")).toHaveCount(10);
+ await expect(page.locator(".lc-card")).toHaveCount(12);
  const card=page.locator('.lc-card[href="'+path+'"]');
  await expect(card).toHaveCount(1);await expect(card).toHaveCSS("position","static");await card.click({timeout:10000});
  await expect(page).toHaveURL(new URL(path,"http://127.0.0.1:3004").href);
@@ -40,5 +40,5 @@ test("green archive retains theme, color, device and tour interactions",async({p
  await page.locator("#tour").click();await expect(page.locator("#tour-dialog")).toBeVisible();
  await page.locator("#next-tour").click();await expect(page.locator("#tour-count")).toHaveText("02 / 03");
  await page.locator("#close-tour").click();await expect(page.locator("#tour-dialog")).not.toBeVisible();
- await page.getByRole("link",{name:/بازگشت به گالری/}).click();await expect(page.locator(".lc-card")).toHaveCount(10);
+ await page.getByRole("link",{name:/بازگشت به گالری/}).click();await expect(page.locator(".lc-card")).toHaveCount(12);
 });
