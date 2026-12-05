@@ -19,7 +19,13 @@ test("V3 cinematic hero follows scroll in both directions",async({page},info)=>{
   await expect(hero).toHaveAttribute("data-chapter","assemble");
   await page.getByRole("button",{name:"توقف حرکت"}).click();
   await expect(hero).toHaveAttribute("data-cinematic","static");
-  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+  try {
+    await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+  } catch(error) {
+    const overflow=await page.evaluate(()=>({viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,scrollX,scrollY,offenders:[...document.querySelectorAll("body *")].map(el=>{const r=el.getBoundingClientRect();return {tag:el.tagName,cls:el.getAttribute("class"),left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),position:getComputedStyle(el).position}}).filter(r=>r.left< -1||r.right>innerWidth+1).slice(0,40)}));
+    console.log("V3 paused overflow diagnostics",JSON.stringify(overflow));
+    throw error;
+  }
   await expect(page.locator(".v2-story-preview").first()).toHaveCSS("transform","none");
 });
 test("V3 static hero preserves content and controls",async({page})=>{

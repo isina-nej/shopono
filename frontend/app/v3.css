@@ -70,3 +70,7 @@
 .v3-hero[data-cinematic="static"] .v3-wing-right{transform:translate3d(46px,20px,-35px) rotateY(12deg)!important;opacity:1!important}
 .v3-hero[data-cinematic="static"] .v3-stage-caption{opacity:1!important}
 @media(max-width:640px){.v3-hero[data-cinematic="static"] .v3-rig{transform:rotateY(-14deg) rotateX(6deg)!important}}
+
+/* Contain projected decorative geometry only after the sticky scene becomes static. */
+.v3-hero[data-cinematic="static"]{overflow:clip;max-width:100%}
+.v3-hero[data-cinematic="static"] .v3-sticky{contain:paint}
