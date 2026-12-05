@@ -133,3 +133,7 @@ At 951e970, push CI 47565420216 passed 62 infrastructure and 4 policy tests, con
 
 
 The concurrent CSS ring rename and V3 failure diagnostics are retained in the ten-design integration; exact href selectors avoid Orbit/Orbit Lab ambiguity.
+
+
+## Resonance sensory refinement — 2026-12-06
+On independent `development/resonance-sensory-refinement` from main `c1f436a`; source reviewed at `805f376`. Shared ultramarine/ice palette, responsive sizing, native pointer with decorative halo, opt-in procedural audio (scroll velocity/direction, bounded gain and desktop volume control), magnetic buttons, scroll-linked gallery reveal and four standalone related pages. Existing canonical `/` and ten-design catalog unchanged; no backend/dependencies/tenant changes. Tests added; browser/audio quality, performance and actual context checker require CI/local acceptance. No merge or manual deployment authorized.

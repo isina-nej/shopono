@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project": "Shopono",
-  "reviewed_on": "2026-12-05",
-  "reviewed_source_commit": "0b5deffab15b0460696ed1d93486b4ba9df36dcc",
+  "reviewed_on": "2026-12-06",
+  "reviewed_source_commit": "805f37610fc651c7ea04e6281f6522ce066efe5b",
   "stage": "ten-landing-source-consolidation-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
@@ -261,7 +261,7 @@
     },
     {
       "path": "frontend/e2e/landing-resonance.spec.mjs",
-      "blob_sha": "30d75fea82cd63df735a6f16d495578c23fade3d",
+      "blob_sha": "6ed4aeed76ee713aa53c576f5ff01c9e8717564d",
       "role": "Resonance landing acceptance checks",
       "state": "implemented-unverified"
     },
@@ -410,6 +410,18 @@
       "blob_sha": "751d4fd85e29f7aa0e0bdd65dc70e292d545f842"
     },
     {
+      "path": "frontend/public/landing/about.html",
+      "blob_sha": "6133da55e57ba627f528b649c99d6e7385bc1f6f",
+      "role": "Resonance related public preview page",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/architecture.html",
+      "blob_sha": "59307d7ef6cfb868aa60727cacd75afebf74690a",
+      "role": "Resonance related public preview page",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "frontend/public/landing/art-0.svg",
       "blob_sha": "92b0a80493f5e1cf6dbbd22d2fea843e4a82dde0",
       "role": "Shopono adapted Resonance source and original commerce artwork",
@@ -447,37 +459,37 @@
     },
     {
       "path": "frontend/public/landing/audio.js",
-      "blob_sha": "e2421a249141931a7629eda5878764b74ce704e4",
+      "blob_sha": "234813052159573a05f61ff4dbb076eb9b47b28b",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/landing/effects.js",
-      "blob_sha": "24d02ac65632030ad82af0f8fe96482f5cc91039",
+      "blob_sha": "41ee3033deb1379bc45885956c8c668fcf460b94",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/landing/index.html",
-      "blob_sha": "d22ac79353fd7a6562f7e327728adaf8326c081f",
+      "blob_sha": "aafc80677fb87d95438f624daa4106e6755c772a",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/landing/landing.css",
-      "blob_sha": "32690c0c763d83c33d4d8fe28b8e86b9ae492b86",
+      "blob_sha": "52410483811e6b525f2a34d10a5ab191e337564e",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/landing/landing.js",
-      "blob_sha": "31071bc9c7915dfd6c64dc5cc64a224eadfaa19e",
+      "blob_sha": "b9474d317a8a1815e572e68b4c2c032b8dce7a07",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/landing/mark.svg",
-      "blob_sha": "663672b9741cd40d594b41df5204ff3207f681c0",
+      "blob_sha": "957e2eeaea35f7e9f2f96ba3c05fdc6fb802b733",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
@@ -488,8 +500,20 @@
       "state": "implemented-unverified"
     },
     {
+      "path": "frontend/public/landing/start.html",
+      "blob_sha": "3e9b78ca8f4f138fc9295b85a8a0a9af512c6465",
+      "role": "Resonance related public preview page",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/templates.html",
+      "blob_sha": "36f2c04c626e50cb8a78916ff90b5f854854de73",
+      "role": "Resonance related public preview page",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "frontend/public/landing/world.js",
-      "blob_sha": "b1a982c38e2c76def8a62cb0051361cd3d2d479b",
+      "blob_sha": "eb28bdd5b4113047827f629c99cb5585798270cc",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
@@ -525,7 +549,7 @@
     },
     {
       "path": "frontend/tests/landing.test.mjs",
-      "blob_sha": "00f2e5b1cffc03048f491a5d3111262ba03f8f55",
+      "blob_sha": "2a0bb4cb9418a320ff5331b22bf88771359a19d5",
       "role": "Resonance landing acceptance checks",
       "state": "implemented-unverified"
     },
@@ -1183,7 +1207,11 @@
       "frontend/public/lab/src/orbit.js",
       "frontend/public/lab/src/style.css",
       "frontend/tests/orbit-lab.test.mjs",
-      "document/frontend/orbit-lab.md"
+      "document/frontend/orbit-lab.md",
+      "frontend/public/landing/about.html",
+      "frontend/public/landing/architecture.html",
+      "frontend/public/landing/start.html",
+      "frontend/public/landing/templates.html"
     ],
     "execution": [
       "document/six-phase-execution.md",
