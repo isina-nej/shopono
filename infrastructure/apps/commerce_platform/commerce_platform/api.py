@@ -6,7 +6,13 @@ from commerce_platform import service
 @frappe.whitelist(methods=["GET"])
 def overview() -> dict:
     require_operator()
+    stores = frappe.get_all(service.TENANT, fields=["name", "display_name", "status", "merchant_owner_email"],
+                            order_by="creation desc, name asc", limit_page_length=30)
     return {
+        "onboarding": [{"tenant": row.name, "display_name": row.display_name, "status": row.status,
+                        "identity_recorded": bool(row.merchant_owner_email)} for row in stores],
+        "draft_counts": {"plans": frappe.db.count("Shopono Plan", {"status": "Draft"}),
+                         "themes": frappe.db.count("Shopono Theme Package", {"status": "Draft"})},
         "counts": {s: frappe.db.count(service.TENANT, {"status": s})
                    for s in ("Requested", "Provisioning", "Provisioned", "Failed")},
         "jobs": frappe.get_all(service.JOB, fields=["name", "tenant", "status", "attempt"],

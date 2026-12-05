@@ -53,6 +53,23 @@ frappe.pages["shopono-platform"].on_page_load = function(wrapper) {
                 }).appendTo(links);
             }
         }
+        const draftSummary = $("<p>").addClass("text-muted").appendTo(body);
+        draftSummary.text(__("Draft plans") + ": " + message.draft_counts.plans + " | " +
+                          __("Draft themes") + ": " + message.draft_counts.themes);
+        $("<h4>").text(__("Store onboarding")).appendTo(body);
+        $("<p>").addClass("text-muted").text(__("Owner identity is a reservation, not an activated merchant account.")).appendTo(body);
+        const stores = $("<table>").addClass("table table-bordered").appendTo(body);
+        const storeHeader = $("<tr>").appendTo($("<thead>").appendTo(stores));
+        for (const title of ["Store", "Site", "Provisioning status", "Owner identity"]) $("<th>").text(__(title)).appendTo(storeHeader);
+        const storeRows = $("<tbody>").appendTo(stores);
+        for (const store of message.onboarding) {
+            const row = $("<tr>").appendTo(storeRows);
+            $("<td>").text(store.display_name).appendTo(row);
+            $("<td>").text(store.tenant).appendTo(row);
+            $("<td>").text(__(store.status)).appendTo(row);
+            $("<td>").text(store.identity_recorded ? __("Recorded (not a login)") : __("Not recorded")).appendTo(row);
+        }
+        if (!message.onboarding.length) $("<p>").addClass("text-muted").text(__("No store requests yet.")).appendTo(body);
         $("<h4>").text(__("Recent provisioning jobs")).appendTo(body);
         const table = $("<table>").addClass("table table-bordered").appendTo(body);
         const header = $("<tr>").appendTo($("<thead>").appendTo(table));
