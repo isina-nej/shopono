@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-05",
-  "reviewed_source_commit": "db3300aad9ed0ac83128581e9dd1c2a5742c398e",
+  "reviewed_source_commit": "ebe216aff8dc2e22c04739f0cfb5bfa2da713a36",
   "stage": "all-branches-source-consolidated-combined-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
@@ -23,6 +23,18 @@
       "path": ".gitignore",
       "blob_sha": "779b2901cb969cb54fb31bb6ef7fcbf3ed4af96a",
       "role": "excludes local credentials, backups and generated files",
+      "state": "observed"
+    },
+    {
+      "path": "README.md",
+      "blob_sha": "58d712921a228691de52c6e0321ec36404d5a23a",
+      "role": "project entrypoint",
+      "state": "observed"
+    },
+    {
+      "path": "frontend/README.md",
+      "blob_sha": "0a64805dfc608ff98e6ee2ec3d7781dc4c69b395",
+      "role": "independent frontend runtime/config/catalog",
       "state": "observed"
     },
     {
@@ -69,8 +81,8 @@
     },
     {
       "path": "frontend/app/landings/page.jsx",
-      "blob_sha": "90d267a24c7a569c95a5d715d10b7e51a1a2e30c",
-      "role": "public landing design collection",
+      "blob_sha": "5d6dc982ab2707d899db6cc93c8151004cf8f9a0",
+      "role": "existing landing gallery with separate Orbit Lab link",
       "state": "implemented-unverified"
     },
     {
@@ -266,6 +278,12 @@
       "state": "implemented-unverified"
     },
     {
+      "path": "frontend/e2e/orbit-lab.spec.mjs",
+      "blob_sha": "1f377ad355b0354f64797a5015392c0deaf9b0fc",
+      "role": "Orbit Lab static-export browser acceptance; execution pending",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "frontend/e2e/orbit.spec.mjs",
       "blob_sha": "cfd14ba461ac36c9f36518856ef0f21113e0932d",
       "role": "Orbit WebGL public landing and acceptance",
@@ -336,6 +354,36 @@
       "blob_sha": "525f80ed922746fc72ad751dafec14d72aebe737",
       "role": "independent frontend runtime/config/catalog",
       "state": "observed"
+    },
+    {
+      "path": "frontend/public/lab/favicon.svg",
+      "blob_sha": "1a9af98069f343e012d51b16302d4001c88fca1d",
+      "role": "original Orbit Lab icon",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/index.html",
+      "blob_sha": "d9f9ae92dec25b7cf974108c7d3787e5be7623ed",
+      "role": "standalone Orbit Lab HTML",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/src/main.js",
+      "blob_sha": "146abf837132a208cf6920348b7777fd572865c9",
+      "role": "Orbit Lab bilingual storefront studio and motion controls",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/src/orbit.js",
+      "blob_sha": "38c6a584aa557dcf3b4c019db2f5aac94e799cd0",
+      "role": "Orbit Lab procedural WebGL mesh and shaders",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/src/style.css",
+      "blob_sha": "1cf5651d9e19e36f86e295a2caef634f21c69973",
+      "role": "isolated Orbit Lab visual design and fallback",
+      "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/landing/art-0.svg",
@@ -428,12 +476,6 @@
       "state": "observed"
     },
     {
-      "path": "frontend/README.md",
-      "blob_sha": "0a64805dfc608ff98e6ee2ec3d7781dc4c69b395",
-      "role": "independent frontend runtime/config/catalog",
-      "state": "observed"
-    },
-    {
       "path": "frontend/scripts/serve.mjs",
       "blob_sha": "17b1e36efa32ddcaf7377c89641462beb61ad788",
       "role": "independent frontend runtime/config/catalog",
@@ -467,6 +509,12 @@
       "path": "frontend/tests/mega-theme.test.mjs",
       "blob_sha": "fff62de5dd4f7da2113b9f14750e18abe9969c80",
       "role": "Mega reference theme and fixture-only editor acceptance",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/tests/orbit-lab.test.mjs",
+      "blob_sha": "073b45da2b2d1cf6dc3ed1037c45a1c313d9b3a4",
+      "role": "Orbit Lab asset and syntax tests; passed locally",
       "state": "implemented-unverified"
     },
     {
@@ -518,10 +566,22 @@
       "state": "observed"
     },
     {
+      "path": "infrastructure/README.md",
+      "blob_sha": "e8139e7301cfdb3ef5276f783482a7bf0ce1d2e1",
+      "role": "clean bootstrap and migration warnings",
+      "state": "observed"
+    },
+    {
       "path": "infrastructure/apps.json",
       "blob_sha": "758139f7de2f78e4c4ec3e7e9129d01dd4c082f8",
       "role": "canonical upstream applications manifest",
       "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_iran/README.md",
+      "blob_sha": "deaaa74f871a010c1f9a350277beeede8241673c",
+      "role": "planned localization app; placeholder",
+      "state": "placeholder"
     },
     {
       "path": "infrastructure/apps/commerce_iran/commerce_iran/__init__.py",
@@ -542,10 +602,16 @@
       "blob_sha": "4c816bcae4e7456ea915db2d955596f036e601e2"
     },
     {
-      "path": "infrastructure/apps/commerce_iran/README.md",
-      "blob_sha": "deaaa74f871a010c1f9a350277beeede8241673c",
-      "role": "planned localization app; placeholder",
-      "state": "placeholder"
+      "path": "infrastructure/apps/commerce_platform/Dockerfile",
+      "blob_sha": "c4efdaa95c85add8c22e337c51e174865be65d55",
+      "role": "native control-plane application source or fixture",
+      "state": "observed"
+    },
+    {
+      "path": "infrastructure/apps/commerce_platform/README.md",
+      "blob_sha": "c7db07079ae0e14c58f8c9827d6edd6d8d3bb067",
+      "role": "native app entrypoint",
+      "state": "observed"
     },
     {
       "path": "infrastructure/apps/commerce_platform/commerce_platform/__init__.py",
@@ -740,21 +806,9 @@
       "state": "observed"
     },
     {
-      "path": "infrastructure/apps/commerce_platform/Dockerfile",
-      "blob_sha": "c4efdaa95c85add8c22e337c51e174865be65d55",
-      "role": "native control-plane application source or fixture",
-      "state": "observed"
-    },
-    {
       "path": "infrastructure/apps/commerce_platform/pyproject.toml",
       "blob_sha": "2b97a8f5c63c6953afc83076b59337ed8d5e5caf",
       "role": "native control-plane application source or fixture",
-      "state": "observed"
-    },
-    {
-      "path": "infrastructure/apps/commerce_platform/README.md",
-      "blob_sha": "c7db07079ae0e14c58f8c9827d6edd6d8d3bb067",
-      "role": "native app entrypoint",
       "state": "observed"
     },
     {
@@ -785,12 +839,6 @@
       "path": "infrastructure/nginx.conf",
       "blob_sha": "68337ea706bfb53710ff033b6391174860364c1e",
       "role": "local site routing, static assets and sanitized proxy headers",
-      "state": "observed"
-    },
-    {
-      "path": "infrastructure/README.md",
-      "blob_sha": "e8139e7301cfdb3ef5276f783482a7bf0ce1d2e1",
-      "role": "clean bootstrap and migration warnings",
       "state": "observed"
     },
     {
@@ -936,12 +984,6 @@
       "role": "automated checks",
       "state": "implemented-unverified",
       "blob_sha": "9212e7457524351b9a56a3665e5abb0e0be61af9"
-    },
-    {
-      "path": "README.md",
-      "blob_sha": "58d712921a228691de52c6e0321ec36404d5a23a",
-      "role": "project entrypoint",
-      "state": "observed"
     }
   ],
   "services": [
@@ -1090,7 +1132,15 @@
       "frontend/public/landing/effects.js",
       "frontend/public/landing/mark.svg",
       "frontend/public/landing/projects.js",
-      "frontend/public/landing/world.js"
+      "frontend/public/landing/world.js",
+      "document/frontend/orbit-lab.md",
+      "frontend/public/lab/index.html",
+      "frontend/public/lab/favicon.svg",
+      "frontend/public/lab/src/style.css",
+      "frontend/public/lab/src/main.js",
+      "frontend/public/lab/src/orbit.js",
+      "frontend/tests/orbit-lab.test.mjs",
+      "frontend/e2e/orbit-lab.spec.mjs"
     ],
     "execution": [
       "document/six-phase-execution.md",
@@ -1148,7 +1198,8 @@
     "document/frontend/landing-collection.md",
     "document/frontend/orbit.md",
     "document/mega-theme.md",
-    "document/frontend/v4-orbit.md"
+    "document/frontend/v4-orbit.md",
+    "document/frontend/orbit-lab.md"
   ],
   "planned_modules": [
     {
