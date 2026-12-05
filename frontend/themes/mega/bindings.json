@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "currency": "IRR",
+  "displayCurrency": "toman",
+  "mode": "fixture-only",
+  "reads": {
+    "store": {
+      "fields": [
+        "name",
+        "logo",
+        "announcement",
+        "brands"
+      ]
+    },
+    "products": {
+      "filters": [
+        "query",
+        "collection",
+        "sort"
+      ],
+      "fields": [
+        "id",
+        "name",
+        "collection",
+        "priceIrr",
+        "oldPriceIrr",
+        "available",
+        "image",
+        "rating",
+        "colors",
+        "description"
+      ]
+    },
+    "product": {
+      "input": [
+        "id"
+      ]
+    },
+    "collections": {
+      "fields": [
+        "id",
+        "name"
+      ]
+    },
+    "cart": {
+      "fields": [
+        "lines",
+        "totalIrr"
+      ]
+    },
+    "customer": {
+      "scope": "authenticated self only"
+    },
+    "orders": {
+      "scope": "authenticated self only"
+    },
+    "navigation": {
+      "fields": [
+        "label",
+        "page"
+      ]
+    }
+  },
+  "actions": {
+    "cart.add": {
+      "input": [
+        "productId",
+        "quantity"
+      ]
+    },
+    "cart.update": {
+      "input": [
+        "productId",
+        "quantity"
+      ]
+    },
+    "cart.remove": {
+      "input": [
+        "productId"
+      ]
+    },
+    "checkout.quote": {
+      "authority": "server"
+    },
+    "checkout.submit": {
+      "authority": "server",
+      "idempotency": true
+    },
+    "customer.login": {
+      "authority": "server"
+    },
+    "customer.register": {
+      "authority": "server"
+    },
+    "customer.logout": {
+      "authority": "server"
+    }
+  },
+  "liveAdapter": "not implemented",
+  "tenantContext": "verified host and session on server; never client tenant identifier"
+}

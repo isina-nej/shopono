@@ -1,26 +1,29 @@
 # Shopono development TODO
 
-Current review: 2026-12-04; source `3b965d2942f833b7be7bd96d205d83558fee4509`.
+Current review: 2026-12-04; consolidated main `ee04459` (prior synchronization evidence).
 
 Canonical machine-readable checklist: [six-phase-gates.json](six-phase-gates.json). This human-readable view is a snapshot, not an independent source of truth. Completed source integration does not mean release readiness.
 
-**Progress:** 1 source-scoped verified, 1 implemented awaiting corrected revision CI/runtime, 12 partial, 16 pending. Both integration CI workflows passed. Prior A1 two-tenant SELECT denial remains verified on the earlier runtime only.
+**Progress:** 1 source-scoped verified, 1 runtime-verified (one-shot worker only), 12 partial, 16 pending. Integrated local suite: 88 passed, 2 intentional skips. Release and full security gates remain open.
 
 ## Next acceptance gates (P0)
+
+- [x] Consolidated main offline checks, public frontend production static export and Chromium desktop/mobile E2E: 88 tests passed; 2 intentional skips.
 
 - [x] Fresh native Frappe scratch acceptance: 6 tests passed, including plan/theme/owner tests.
 - [x] Storefront smoke and bidirectional SELECT/zero-row INSERT/UPDATE/DELETE denial passed on both existing synthetic stores.
 - [ ] Prepare two distinct non-admin merchant accounts and run authenticated session replay and remaining file/cache/role probes.
 - [x] Corrected read-only worker queue inspection: explicit [] at 0e4092a.
 - [x] Targeted Worker regression suite: 9/9 passed; dedicated synthetic Job 640rgref4d verified as sole queued request.
-- [ ] One-shot worker --apply for the verified test job; verify result, queue and Site.
+- [x] One-shot worker --apply for job 640rgref4d succeeded; queue empty afterward.
+- [ ] Independently verify third-tenant grants, duplicate prevention and crash recovery before continuous worker mode.
 - [ ] Review recovery/fencing, account delivery, real suspension and theme security before public onboarding.
 
 ## Phase 1 — SaaS core
 
 | ID | Task | State | Next action |
 |---|---|---|---|
-| P1-1 | Worker and automatic provisioning | 9 tests and read-only queue passed; live provisioning pending | Run one-shot worker --apply only after a fresh queue check confirms the sole expected Job 640rgref4d and no concurrent operator/worker. Verify Succeeded attempt 1, queue empty, Site and distinct DB/user; never repeat request or start --watch yet. |
+| P1-1 | Worker and automatic provisioning | Verified runtime (one-shot scope) | Perform read-only third Site audit and repeat empty-queue inspection; test explicit job fencing, reconciliation and duplicate prevention before enabling watch. |
 | P1-2 | Retry timeout reconciliation and recovery | Partial | Implement worker lease/fencing, explicit reconciliation and crash/timeout tests before automatic mutation retries. |
 | P1-3 | Merchant ownership and account delivery | Partial | Create least-privilege merchant account, secure invitation and role/access tests; retain audited identity reservation. |
 | P1-4 | Real suspend and reactivate | Pending | Implement real routing/access gate; test suspend/reactivate without destroying data. |
@@ -70,7 +73,7 @@ Canonical machine-readable checklist: [six-phase-gates.json](six-phase-gates.jso
 
 | ID | Task | State | Next action |
 |---|---|---|---|
-| P6-1 | Integrate development branches | Verified source ancestry; consolidation authorized | Verify main after merge; run CI and V3 browser acceptance. |
+| P6-1 | Integrate development branches | Verified source, local synchronization and integrated acceptance | Keep verified main baseline; retain automated checks and review remaining backend production image, authenticated tenant security, recovery and release gates. Visual review on actual devices remains separate. |
 | P6-2 | Canonical production build | Pending | Build canonical pinned production image and test install/upgrade independently of local derivative. |
 | P6-3 | Domain and TLS | Pending | Implement verified domains and TLS renewal in isolated staging. |
 | P6-4 | Backup and restore | Partial | Run independent encrypted backup/restore drill with synthetic tenant and verify data/file integrity. |
@@ -100,3 +103,15 @@ See [V3 cinematic design and acceptance](frontend/v3-cinematic.md). Original scr
 
 ## Authorized consolidation — 2026-12-04
 User explicitly requested merging all branches into main. Consolidation candidate uses V3 e9ba1972f536bb86c06321e50e5e7517b788647c, which already contains the full ancestry of all nine development/docs branches and previous main 23691fe. The historical connector write-test branch 9d865da has zero net changed files (temporary file created, modified and removed); its ancestry is included without adding test artifacts. Existing source tree retained, only documentation updated. This consolidation is not a production release: V3 browser/CI acceptance, worker live creation for queued job 640rgref4d, authenticated isolation, and all outstanding six-phase gates remain open. No manual deployment, migrations, volume changes or branch deletion authorized. Git-connected deployment settings could not be verified (Vercel team access denied). Local full checkout/context.py execution blocked by DNS in the assistant environment; verify actual source fingerprint set against Git tree and run context.py locally/CI. Prior tests are historical evidence, not proof of this revision. The authoritative branch is main once the consolidation commit is merged.
+
+## Local acceptance after consolidation — 2026-12-04
+User report: Worker at 59a2870 passed expected-job guard, provisioned and verified worker-test-01.localhost (job 640rgref4d), printed Worker verified and returned [] on subsequent read-only queue query. Worker code requires Succeeded and attempt increment before success message; one-shot scope verified. Do not repeat this request, enable watch, or infer crash recovery/concurrency acceptance. Third Site grant isolation has not been independently probed; prior two-Site SELECT and zero-row write evidence remains valid. V3 at e9ba197 passed context.py --check (115 files, 11 routes, 29 pack entries), npm ci (48 installed, 49 audited, zero reported vulnerabilities), six unit tests, Next dev ready 336ms and GET / HTTP 200 in 382ms. User stopped server with Ctrl+C. Browser E2E, production build and visual/frame-rate review remain pending. Remote main ee04459 already contains all prior branches. Local main e1027dc fast-forward aborted because modified .gitignore and untracked AGENTS.md would be overwritten. Preserve both in a scoped stash or external backup, then fast-forward without overwriting ignored files; review rather than blindly pop stash. No local main update or full merged revision context check reported yet. No deployment, migration or volume change requested. This evidence-only update is prepared on a topic branch for review; existing main is not changed by it.
+
+## Consolidated main local verification — 2026-12-04
+User report: scoped stash preserved local .gitignore and AGENTS.md. Local main fast-forwarded from e1027dc to ee04459; HEAD, origin/main and origin/HEAD match. context.py --check passed: 115 source files, 11 routes, 29 pack entries. Git reported no tracked changes afterward, but .env.local, .github/workflows/openwiki-update.yml, infrastructure/.gitignore and openwiki/ remain untracked. Preserve and review these locally; never stage secrets or blindly pop the stash. This confirms source/document consistency for merged main, not a fresh full runtime suite. No code change or production deployment. Record in existing evidence PR #11; main unchanged by this documentation update.
+
+## Consolidated main acceptance suite — 2026-12-04
+User-reported run from the synchronized main worktree: 62 infrastructure tests, 4 policy tests, 6 frontend unit tests and 16 Chromium browser tests passed (88 total, 0 failures, 2 intentional desktop/mobile applicability skips). context.py --check verified 115 source files, 11 routes, 29 pack entries; Compose model and nginx syntax passed. npm ci installed 48 packages and audit reported 0 vulnerabilities. Next.js 16.5.0 production static export compiled and generated 19/19 pages. Playwright Chromium desktop/mobile assertions include RTL/navigation, catalog/preview, local finder, internal routes, theme selection/gallery/pause, reduced motion, V3 forward/reverse sticky scroll and static mobile fallback. Browser suite completed in 6.2s. The printed FAIL inside the redaction test is intentional, and external home-directory lockfile/Pop!_OS browser fallback warnings did not prevent success. No fresh native Frappe, live tenant provisioning or authenticated tenant isolation suite was executed in this invocation. Static export is not canonical backend image or production deployment verification; real-device visual/performance review remains open. Prior local log confirmed ee04459; this run did not independently print HEAD. Existing evidence PR #11 updated only; no source, main, deployment, migration or volume changes.
+
+## Mega reference theme first increment — 2026-12-04
+Source 5881638133ed729502eea33516b0ffe6b60ebad2 adds a Persian RTL retail reference theme, 22 typed settings, 13 logical views, eight read and eight action identifiers, fixture-only catalog/cart, visual controls and in-memory draft/published snapshots. See [Mega theme](mega-theme.md). No native Builder export/import, tenant persistence, real commerce adapter, merchant authorization or actual checkout. No dependency, Docker, existing Site or main changes. New tests authored; CI/local execution pending.

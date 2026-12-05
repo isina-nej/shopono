@@ -1,0 +1,79 @@
+{
+  "id": "mega",
+  "name": "Shopono Mega",
+  "version": "0.1.0",
+  "schemaVersion": 1,
+  "engine": "Webshop",
+  "builderVersion": "1.40.1",
+  "frappeVersion": "16.61.0",
+  "rtl": true,
+  "languages": [
+    "fa"
+  ],
+  "mode": "reference-fixture",
+  "pages": [
+    "home",
+    "catalog",
+    "collection",
+    "product",
+    "search",
+    "cart",
+    "checkout",
+    "login",
+    "register",
+    "account",
+    "orders",
+    "confirmation",
+    "not-found"
+  ],
+  "bindings": [
+    "store",
+    "products",
+    "product",
+    "collections",
+    "cart",
+    "customer",
+    "orders",
+    "navigation"
+  ],
+  "actions": [
+    "cart.add",
+    "cart.update",
+    "cart.remove",
+    "checkout.quote",
+    "checkout.submit",
+    "customer.login",
+    "customer.register",
+    "customer.logout"
+  ],
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "binding": "store"
+    },
+    {
+      "id": "categories",
+      "type": "categories",
+      "binding": "collections"
+    },
+    {
+      "id": "offers",
+      "type": "product-grid",
+      "binding": "products"
+    },
+    {
+      "id": "brands",
+      "type": "brands",
+      "binding": "store"
+    },
+    {
+      "id": "featured",
+      "type": "product-grid",
+      "binding": "products"
+    }
+  ],
+  "settings": "settings.schema.json",
+  "defaults": "settings.defaults.json",
+  "licenseNote": "Original Shopono code; repository-wide license decision pending. No third-party brand assets."
+}
