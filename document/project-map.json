@@ -2,14 +2,14 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-06",
-  "reviewed_source_commit": "f81bb579d437ec1055666c3a3b297602c8b746d6",
-  "stage": "independent-resonance-archives-acceptance-pending",
+  "reviewed_source_commit": "cf168d834dd101b48da0081882314e7359e40a1a",
+  "stage": "twelve-landing-source-consolidation-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
     {
       "path": ".github/workflows/a3-frontend.yml",
-      "blob_sha": "caa7dce4f3c5c53d75666f664a4f57077fbadebc",
+      "blob_sha": "351a8d7f78bfc1296ddfb251df9ba18c50d87736",
       "role": "frontend verification",
       "state": "implemented-unverified"
     },
@@ -189,7 +189,7 @@
     },
     {
       "path": "frontend/components/landing-collection.jsx",
-      "blob_sha": "15d89fdf2c96f51d9bc3140e878df6b5a82563cb",
+      "blob_sha": "ed162289e794a057b626bf92aa0250c446f7e9fc",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
@@ -267,7 +267,7 @@
     },
     {
       "path": "frontend/e2e/landings.spec.mjs",
-      "blob_sha": "5f640eba04bb4da5c35373a17f1b1297716f8897",
+      "blob_sha": "3d94a92ba51cc018e7814e39b4c4d79b9ea98339",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
@@ -311,7 +311,7 @@
       "path": "frontend/e2e/restored-landings.spec.mjs",
       "role": "nine-design landing archive or acceptance",
       "state": "implemented-unverified",
-      "blob_sha": "0c135a028a284c780b51a718d06df46f2f91fc93"
+      "blob_sha": "d1321b30667271e5a44187c05125971ad33d0bc4"
     },
     {
       "role": "V2 UI, dependency lock or acceptance test",
@@ -339,7 +339,7 @@
     },
     {
       "path": "frontend/lib/landings.mjs",
-      "blob_sha": "acce36827ef2bf62bb25dd846052233467d75e5f",
+      "blob_sha": "381645a0074fb67be327cfdaefd40943816ec4c9",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
@@ -897,7 +897,7 @@
     },
     {
       "path": "frontend/tests/landings.test.mjs",
-      "blob_sha": "b4cf6a04b98044c183b9371d0bccc29345421420",
+      "blob_sha": "19e96e56a7ce0c7dd1b32cc71f6bd3510728c646",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
