@@ -18,3 +18,6 @@
 | /cart/, /checkout/ | A3.6 | Verified payment |
 | /portfolio/, /support/, /help/, /blog/, /status/, /legal/ | Later | Actual content, terms before public launch |
 No links to unimplemented routes from initial navigation. No public deployment in A3.1.
+
+## Official homepage landing collection — 2026-12-05
+Source 6fc74c86217695cf8232e19fa553f70c9abf0d15 adds three alternative public homepage designs, design switcher and gallery while retaining V3 at /. See [landing collection](landing-collection.md). Static preview only; no tenant or backend changes, no new dependencies, no default selection persistence. Tests authored, execution pending. Separate branch from main; Mega reference theme remains on its own branch.
