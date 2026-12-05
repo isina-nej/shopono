@@ -52,3 +52,7 @@ Source 2b2dc4ab2dfc860fba8858d5f8553cbb3eb03531 adds the fifth official homepage
 
 ## ADR — Mega reference schema and fixture-only editor
 Status: implemented first increment on topic branch; native adapter proposed, not selected for production. Decision: separate declarative theme metadata/settings/bindings from renderer and synthetic commerce adapter; build lab inside existing static Next.js app without dependency or deployment changes. Use safe typed values, no arbitrary executable input. Considered direct Builder export and headless per-tenant frontend; neither is accepted until secure compatibility verified. Tenant database isolation and shared source remain unchanged. See [Mega theme](mega-theme.md) for gates.
+
+
+## V4 Orbit independent landing (2026-12-05)
+See [V4 design and review](frontend/v4-orbit.md). Separate static preview at /landing/index.html, without changes to the existing homepage, infrastructure, product endpoints or dependencies. Source implemented; CI and browser review pending. No production release authorized.

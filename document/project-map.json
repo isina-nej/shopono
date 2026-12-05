@@ -3,7 +3,7 @@
   "project": "Shopono",
   "reviewed_on": "2026-12-05",
   "reviewed_source_commit": "4850a508ca6553b641427ec168b4f0e3b1556c74",
-  "stage": "landing-and-mega-preview-consolidation-acceptance-pending",
+  "stage": "all-landing-and-theme-branches-consolidated-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -332,6 +332,24 @@
       "state": "observed"
     },
     {
+      "path": "frontend/public/landing/index.html",
+      "blob_sha": "18e38abfe28c0a00b53e0b50f8e1cf5880a992da",
+      "role": "V4 standalone RTL interactive marketing prototype",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/landing.css",
+      "blob_sha": "7ccd18a495debd8c21259ed142fc393e0db1b2d1",
+      "role": "V4 standalone RTL interactive marketing prototype",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/landing/landing.js",
+      "blob_sha": "751d4fd85e29f7aa0e0bdd65dc70e292d545f842",
+      "role": "V4 standalone RTL interactive marketing prototype",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "frontend/public/robots.txt",
       "blob_sha": "1f53798bb4fe33c86020be7f10c44f29486fd190",
       "role": "independent frontend runtime/config/catalog",
@@ -360,6 +378,12 @@
       "role": "cinematic regression tests",
       "state": "implemented-unverified",
       "blob_sha": "019c3fba62d3c39b62d110b41259baf083cb0122"
+    },
+    {
+      "path": "frontend/tests/landing.test.mjs",
+      "blob_sha": "4bb6e660715e26a87f9af75b49a455057872b1dc",
+      "role": "standalone landing source checks",
+      "state": "implemented-unverified"
     },
     {
       "path": "frontend/tests/landings.test.mjs",
@@ -977,7 +1001,12 @@
       "frontend/components/orbit.css",
       "frontend/e2e/orbit.spec.mjs",
       "frontend/lib/orbit.mjs",
-      "frontend/tests/orbit.test.mjs"
+      "frontend/tests/orbit.test.mjs",
+      "document/frontend/v4-orbit.md",
+      "frontend/public/landing/index.html",
+      "frontend/public/landing/landing.css",
+      "frontend/public/landing/landing.js",
+      "frontend/tests/landing.test.mjs"
     ],
     "execution": [
       "document/six-phase-execution.md",
@@ -1034,7 +1063,8 @@
     "document/frontend/v3-cinematic.md",
     "document/frontend/landing-collection.md",
     "document/frontend/orbit.md",
-    "document/mega-theme.md"
+    "document/mega-theme.md",
+    "document/frontend/v4-orbit.md"
   ],
   "planned_modules": [
     {
