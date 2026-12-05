@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-04",
-  "reviewed_source_commit": "6fc74c86217695cf8232e19fa553f70c9abf0d15",
-  "stage": "public-home-landing-collection-source-added-acceptance-pending",
+  "reviewed_source_commit": "2b2dc4ab2dfc860fba8858d5f8553cbb3eb03531",
+  "stage": "orbit-fifth-public-landing-source-added-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -63,13 +63,13 @@
     },
     {
       "path": "frontend/app/landings/[slug]/page.jsx",
-      "blob_sha": "6e46a9df4b128a7094d0904b0fac0d8806f8681d",
+      "blob_sha": "9caad6305b6faa781729292b5656419697823fd1",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/app/landings/page.jsx",
-      "blob_sha": "38e9f1bea29e9af9b660169e1ba143642268d6e3",
+      "blob_sha": "90d267a24c7a569c95a5d715d10b7e51a1a2e30c",
       "role": "public landing design collection",
       "state": "implemented-unverified"
     },
@@ -165,8 +165,26 @@
     },
     {
       "path": "frontend/components/landing-collection.jsx",
-      "blob_sha": "197c7252fd5613ca42d5ccb601adbf6ecf8dc430",
+      "blob_sha": "4fb53a63a515106db091056e88c34f57ff75c7b2",
       "role": "public landing design collection",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/components/orbit-landing.jsx",
+      "blob_sha": "43aed389f9468b01a6e834068a0d4cfd3c42d20e",
+      "role": "Orbit WebGL public landing and acceptance",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/components/orbit-scene.jsx",
+      "blob_sha": "e5c08f79f7d3687f6cf1e234d48ead3011674179",
+      "role": "Orbit WebGL public landing and acceptance",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/components/orbit.css",
+      "blob_sha": "6f297a723c3552d4e8666f96a1ba8c87b5a9f85c",
+      "role": "Orbit WebGL public landing and acceptance",
       "state": "implemented-unverified"
     },
     {
@@ -213,8 +231,14 @@
     },
     {
       "path": "frontend/e2e/landings.spec.mjs",
-      "blob_sha": "9ff28b0673f9d394420f2ea2c4a2e26bdda49cfc",
+      "blob_sha": "241d02368707ec620ef3bacae249f3e0b610f8e1",
       "role": "public landing design collection",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/e2e/orbit.spec.mjs",
+      "blob_sha": "cfd14ba461ac36c9f36518856ef0f21113e0932d",
+      "role": "Orbit WebGL public landing and acceptance",
       "state": "implemented-unverified"
     },
     {
@@ -249,8 +273,14 @@
     },
     {
       "path": "frontend/lib/landings.mjs",
-      "blob_sha": "f3b3ed267bb51b988292cdc9d4dad4eeea363f8d",
+      "blob_sha": "ac903b37dfada64ea35975611ef6b68b59becd91",
       "role": "public landing design collection",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/lib/orbit.mjs",
+      "blob_sha": "d109dcb12765bfb3398f0610b80e8d2229de925d",
+      "role": "Orbit WebGL public landing and acceptance",
       "state": "implemented-unverified"
     },
     {
@@ -309,8 +339,14 @@
     },
     {
       "path": "frontend/tests/landings.test.mjs",
-      "blob_sha": "a22c4bf0e3d874709f70238293648a2639f841ce",
+      "blob_sha": "3549e05abc63f09b67ad9222995d37813ec3d789",
       "role": "public landing design collection",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/tests/orbit.test.mjs",
+      "blob_sha": "5766ac7794d10e495aa5fa131a9ea280ae79e551",
+      "role": "Orbit WebGL public landing and acceptance",
       "state": "implemented-unverified"
     },
     {
@@ -868,7 +904,14 @@
       "frontend/components/landing-collection.jsx",
       "frontend/e2e/landings.spec.mjs",
       "frontend/lib/landings.mjs",
-      "frontend/tests/landings.test.mjs"
+      "frontend/tests/landings.test.mjs",
+      "document/frontend/orbit.md",
+      "frontend/components/orbit-landing.jsx",
+      "frontend/components/orbit-scene.jsx",
+      "frontend/components/orbit.css",
+      "frontend/e2e/orbit.spec.mjs",
+      "frontend/lib/orbit.mjs",
+      "frontend/tests/orbit.test.mjs"
     ],
     "execution": [
       "document/six-phase-execution.md",
@@ -910,7 +953,8 @@
     "document/six-phase-gates.json",
     "document/TODO.md",
     "document/frontend/v3-cinematic.md",
-    "document/frontend/landing-collection.md"
+    "document/frontend/landing-collection.md",
+    "document/frontend/orbit.md"
   ],
   "planned_modules": [
     {

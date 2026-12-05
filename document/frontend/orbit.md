@@ -1,0 +1,34 @@
+# Orbit — creative direction and implementation
+Source 2b2dc4ab2dfc860fba8858d5f8553cbb3eb03531. Status: implemented source, browser/GPU acceptance pending. Fifth public Shopono landing at /landings/orbit/, based on the existing landing collection. Canonical / retains V3. No tenant storefront, Mega, database, Docker, deployment or new dependency changes.
+
+## Strategy and information architecture
+Position Shopono as an independent-store design and commerce platform rather than a marketplace. Audience: Iranian first-time merchants, growing brands, and bespoke customers. Narrative: hero with direct catalog and local brief links; four chapters (identity, design, independence, start); brand principles; four existing synthetic store concepts; Ready/Studio/Custom service comparison; FAQ; final local needs assessment. Every CTA is an existing route; do not imply real purchase, onboarding, analytics or checkout.
+
+## Visual identity
+Deep green graphite #101a1a, moss #33473e, off-white #ecf0e2, lime #c8ed98, muted peach and periwinkle chapter accents. Local Vazirmatn font; compact display type, mono English labels, RTL text, metallic procedural three-layer sculpture. Design metaphor: interface, commerce logic and infrastructure. No external asset URLs or copyrighted reference artwork.
+
+## Motion and interaction
+| Interaction | Implementation | Purpose |
+|---|---|---|
+| Scroll narrative | Desktop eligible WebGL2; sticky 270svh hero; four chapter boundaries and interpolated pose | Reveal the product in digestible stages without forcing a video |
+| Exploded sculpture | Three stacked slabs separate and recombine; rotation and scale from bounded deterministic progress | Show layered composition and separation |
+| Chapter accents | Materials and poster update with chapter | Orient user in the story |
+| Pointer response | Fine-pointer tilt with damping; toggle | Add depth and agency, not navigation |
+| Chapter buttons | Native keyboard buttons with aria-pressed, active desktop scroll seek and static content selection | Allow skipping and equivalent non-GPU interaction |
+| Pause | Existing global motion control unmounts scene and removes pinning | User control and motion sensitivity |
+| Gallery hover | Small lift and border, disabled for reduced motion | Clarify linked previews |
+
+## Architecture
+[orbit.mjs](../../frontend/lib/orbit.mjs): pure chapter/pose data. [orbit-scene.jsx](../../frontend/components/orbit-scene.jsx): existing React Three Fiber + Three; procedural geometry, no texture downloads, DPR capped at 1.5, low-power preference, damped motion, context loss listener. [orbit-landing.jsx](../../frontend/components/orbit-landing.jsx): lazy client-only WebGL scene, SSR SVG poster, error boundary, media query and WebGL capability probe, intersection observer unmounts canvas offscreen, standard HTML CTA and content. [orbit.css](../../frontend/components/orbit.css): responsive CSS, focus and reduced-motion handling. Existing Motion and Lenis retained. No new dependencies.
+
+## Responsive and accessibility
+Desktop >=900px and fine pointer with supported WebGL2 can enable cinematic scrolling; mobile/coarse pointer, reduced motion, paused or failed WebGL use the static poster and manual chapter controls. Content and navigation remain HTML; decorative canvas/SVG hidden from assistive technology. Keyboard focus, 44px chapter controls, no forced pointer interaction, no audio. WCAG AA target, not a certification. Verify actual contrast, zoom, short desktop viewport, screen readers and touch devices. Static poster remains behind scene while loading; no loading gate to content.
+
+## Implementation roadmap / acceptance
+1. Implemented: design, information architecture, deterministic scene poses, procedural WebGL scene, fallback, navigation and tests.
+2. Run root context.py --check; frontend npm ci, npm test, npm run build, npx playwright install chromium, npm run test:e2e. Unit tests cover finite bounded deterministic poses and chapter routes. Browser tests cover reduced motion, manual chapters, CTA, overflow and pause. GPU rendering quality not asserted by CI fallback tests.
+3. Real-device verification: desktop WebGL scene, scroll forward/reverse, pointer response, tab navigation, context loss recovery, 200% zoom, mobile and small-height screens. Measure Lighthouse, LCP <=2.5s, CLS <=0.1, INP <=200ms and target 60fps on capable desktop; targets not observed results. Profile GPU and memory before shipping.
+4. Production conversion: only after approved backend and privacy/consent policy, measure catalog clicks, demo views, brief completions and real qualified requests. No invented KPIs or analytics collection in this prototype.
+5. Owner chooses preferred homepage; merge and deployment require explicit approval.
+
+Run preview at http://127.0.0.1:3008/landings/orbit/ using npx next dev --hostname 127.0.0.1 --port 3008.
