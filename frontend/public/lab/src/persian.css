@@ -93,3 +93,54 @@ html[dir=rtl] .rail div{animation-direction:reverse;letter-spacing:0}
 @media(prefers-reduced-motion:reduce){.motion-ready:not(.paused) :is(.manifesto-grid h2,.manifesto-grid>div,.journey-card,.step-colors i,.grid-window,.device-phone,.studio .controls,.architecture .core,.architecture .tenants>div,.closing h2){transform:none!important;clip-path:none!important;translate:none!important;scale:none!important}}
 /* Focus and static state never depend on scroll animation. */
 .paused .gallery-meter i{transform:scaleX(1)}
+
+/* Visibility-synchronized choreography: no one-shot section entrance timers.
+   Every target uses its untransformed document position; moving the element cannot move its trigger. */
+.motion-ready:not(.paused) .hero-copy h1>span,
+.motion-ready:not(.paused) .hero-copy p,
+.motion-ready:not(.paused) .hero-copy .actions{animation:none}
+.lab-reveal.revealed{animation:none}
+.motion-ready:not(.paused) :is(.manifesto-grid h2,.journey-head h2,.studio-head h2,.arch-intro h2){
+  --title-p:1;
+  opacity:calc(.68 + var(--title-p)*.32);
+  transform:translateY(calc((1 - var(--title-p))*58px));
+  clip-path:inset(0 0 calc((1 - var(--title-p))*18%) 0);
+}
+.motion-ready:not(.paused) .manifesto-grid h2{
+  clip-path:inset(0 0 calc((1 - var(--title-p))*28%) 0);
+  transform:translateY(calc((1 - var(--title-p))*65px)) scale(calc(.95 + var(--title-p)*.05));
+}
+.motion-ready:not(.paused) :is(.manifesto-grid>div,.journey-head p,.studio-head p,.arch-intro p,.closing p){
+  --copy-p:1;
+  opacity:calc(.65 + var(--copy-p)*.35);
+  transform:translateY(calc((1 - var(--copy-p))*42px));
+}
+.motion-ready:not(.paused) .journey-card{opacity:calc(.7 + var(--step-entry)*.3)}
+.motion-ready:not(.paused) .journey-card:nth-child(1){transform:translateY(calc((1 - var(--step-entry))*76px)) rotateX(calc((1 - var(--step-entry))*30deg))}
+.motion-ready:not(.paused) .journey-card:nth-child(2){transform:translateY(calc((1 - var(--step-entry))*88px)) rotateY(calc((1 - var(--step-entry))*-28deg))}
+.motion-ready:not(.paused) .journey-card:nth-child(3){transform:translateY(calc((1 - var(--step-entry))*100px)) rotateY(calc((1 - var(--step-entry))*26deg))}
+.motion-ready:not(.paused) .step-colors{--fan:var(--art-p,1)}
+.motion-ready:not(.paused) .step-colors i{scale:calc(.68 + .32*var(--fan));translate:0 calc((1 - var(--fan))*52px)}
+.motion-ready:not(.paused) .grid-window{transform:rotateX(calc(58deg - 36deg*var(--art-p,1))) rotateY(calc(-65deg + 48deg*var(--art-p,1)))}
+.motion-ready:not(.paused) .device-phone{translate:calc((1 - var(--art-p,1))*45px) calc((1 - var(--art-p,1))*80px)}
+.motion-ready:not(.paused) .studio .controls{transform:translateY(calc((1 - var(--controls-p,1))*34px))}
+.motion-ready:not(.paused) .studio .preview-stage{background:radial-gradient(ellipse at calc(20% + var(--preview-p,1)*65%) 44%,#414e31,#1a1e16 60%,#171a15)}
+.motion-ready:not(.paused) .preview-stage>.preview{opacity:calc(.8 + var(--preview-p,1)*.2);translate:0 calc((1 - var(--preview-p,1))*25px)}
+.motion-ready:not(.paused) .architecture .core{transform:translateY(calc((1 - var(--core-p,1))*-36px)) scale(calc(.86 + var(--core-p,1)*.14))}
+.motion-ready:not(.paused) .architecture .connectors{opacity:calc(.4 + var(--wire-p,1)*.6);scale:1 calc(.75 + var(--wire-p,1)*.25)}
+.motion-ready:not(.paused) .architecture .tenants>div:nth-child(n){transform:translateY(calc((1 - var(--tenant-p,1))*55px));opacity:calc(.7 + var(--tenant-p,1)*.3);transition: border-color .35s}
+.motion-ready:not(.paused) .closing h2{transform:translateY(calc((1 - var(--title-p,1))*60px)) scale(calc(.86 + var(--title-p,1)*.14))}
+.motion-ready:not(.paused) .closing::before{transform:scale(calc(.4 + var(--scene-p)*1.6))}
+.motion-ready:not(.paused) .world-object{rotate:0 1 0 calc(var(--world-p,1)*185deg);scale:calc(.72 + var(--world-p,1)*.36)}
+.motion-ready:not(.paused) .world-halo{rotate:0 0 1 calc(var(--world-p,1)*200deg)}
+.motion-ready:not(.paused) .world-copy h3{translate:0 calc((1 - var(--world-p,1))*22px)}
+/* Continuous decorative loops are allowed to run only while their own element is visible. */
+.lab-scan,.rail div,.connectors i::after{animation-play-state:paused}
+.motion-ready:not(.paused):not(.lab-hidden) .visual[data-in-view=true] .lab-scan,
+.motion-ready:not(.paused):not(.lab-hidden) .rail[data-in-view=true] div,
+.motion-ready:not(.paused):not(.lab-hidden) .connectors[data-in-view=true] i::after{animation-play-state:running}
+html:not(.motion-ready) .lab-engine{animation:none}
+html.paused .preview-stage>.preview{translate:none;opacity:1}
+@media(prefers-reduced-motion:reduce){
+ .motion-ready:not(.paused) :is(.manifesto-grid h2,.manifesto-grid>div,.journey-head h2,.journey-head p,.studio-head h2,.studio-head p,.journey-card,.studio .controls,.preview-stage>.preview,.arch-intro h2,.arch-intro p,.architecture .core,.architecture .connectors,.architecture .tenants>div,.closing h2,.closing p,.world-object,.world-halo,.world-copy h3){transform:none!important;translate:none!important;rotate:none!important;scale:none!important;clip-path:none!important;opacity:1!important}
+}
