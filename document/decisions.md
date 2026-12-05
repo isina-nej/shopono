@@ -74,3 +74,6 @@ Serve Persian RTL in static markup, keep bilingual option, and reuse the pinned 
 
 ## ADR — Element-local visible scroll timing (2026-12-06)
 Use stable per-target layout offsets and actual visible viewport instead of once-only section timers; native reversible scrubbing, visibility-gated loops and centered gallery dwell windows. Do not lock scroll or add dependencies. See [Orbit Lab](frontend/orbit-lab.md) for acceptance and timing limits.
+
+## ADR — Local original image assets and native responsive horizontal gallery (2026-12-06)
+Keep generated concept imagery and original SVG icons in the isolated lab tree, optimized and fingerprinted; avoid runtime stock/CDN access. Use desktop scroll-scrub holds and a native mobile snap rail with direct accessible selection rather than intercepting wheel/touch events. Keep no-JS/reduced-motion static flow. See [Orbit Lab](frontend/orbit-lab.md).

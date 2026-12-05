@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-06",
-  "reviewed_source_commit": "d2d733a9c522472a6a40b036f51710bdba89bc4b",
+  "reviewed_source_commit": "d019611df5f4ce55b4120cffc372316cce970160",
   "stage": "all-branches-source-consolidated-combined-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
@@ -279,7 +279,7 @@
     },
     {
       "path": "frontend/e2e/orbit-lab.spec.mjs",
-      "blob_sha": "3fb09ab5a81ef83346d7d0871b64db5ac4631874",
+      "blob_sha": "6186cad2f8b8ab13a8a82dfbc3327ee378bca9b6",
       "role": "Orbit Lab static-export browser acceptance; execution pending",
       "state": "implemented-unverified"
     },
@@ -356,6 +356,66 @@
       "state": "observed"
     },
     {
+      "path": "frontend/public/lab/assets/form.webp",
+      "blob_sha": "b33802192dd4f41e70ba4219679168cb3d321e8f",
+      "role": "Original generated Orbit Lab concept product image",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/assets/icon-database.svg",
+      "blob_sha": "ec6e342eac622216231a14cf364bb41676b5288e",
+      "role": "Original local Orbit Lab vector icon",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/assets/icon-device.svg",
+      "blob_sha": "f29df8d44f7e057ff845e3d70cc4e7a152ad43b9",
+      "role": "Original local Orbit Lab vector icon",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/assets/icon-layout.svg",
+      "blob_sha": "c1cbfb05ed58905328d57f179bb851353f73b823",
+      "role": "Original local Orbit Lab vector icon",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/assets/icon-orbit.svg",
+      "blob_sha": "2ded45fac3bc715517b9ae81507fab80226c72d9",
+      "role": "Original local Orbit Lab vector icon",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/assets/icon-palette.svg",
+      "blob_sha": "d6c412fd4448f651585615188bf81b6a059adfe9",
+      "role": "Original local Orbit Lab vector icon",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/assets/icon-scroll.svg",
+      "blob_sha": "77e8c3b0fb38b24382b87d2b7ce74513f36bff5f",
+      "role": "Original local Orbit Lab vector icon",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/assets/icon-store.svg",
+      "blob_sha": "45e02ebbebc1da318235f3b3f44157c97abd2461",
+      "role": "Original local Orbit Lab vector icon",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/assets/noir.webp",
+      "blob_sha": "400a9f9f99dbba27b295c91fdf763169adc7da8c",
+      "role": "Original generated Orbit Lab concept product image",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/public/lab/assets/terra.webp",
+      "blob_sha": "aa763021c3aa4b4d36c1e080e2f44870b13f5c56",
+      "role": "Original generated Orbit Lab concept product image",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "frontend/public/lab/favicon.svg",
       "blob_sha": "1a9af98069f343e012d51b16302d4001c88fca1d",
       "role": "original Orbit Lab icon",
@@ -363,7 +423,7 @@
     },
     {
       "path": "frontend/public/lab/index.html",
-      "blob_sha": "249ad2d511014b934af915283bd1b0b6a14e1b6e",
+      "blob_sha": "95408c858ab8b09eddf0f3a026a6b3b79fb85087",
       "role": "standalone Orbit Lab HTML",
       "state": "implemented-unverified"
     },
@@ -375,19 +435,25 @@
     },
     {
       "path": "frontend/public/lab/src/cinematic.js",
-      "blob_sha": "5f5776b0d5f095cea173af0905609dec92bac95d",
+      "blob_sha": "e46c9222b425961e60ed0265eea40f9250869686",
       "role": "Orbit Lab cinematic motion engine or styles",
       "state": "implemented-unverified"
     },
     {
+      "path": "frontend/public/lab/src/gallery.css",
+      "blob_sha": "72d3551bfdb6af8fd6ed9a1fa3c78771b5518c33",
+      "role": "Responsive horizontal gallery styling",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "frontend/public/lab/src/language.js",
-      "blob_sha": "b780257df5bacda33e616faaf23f9b8b88a8fc84",
+      "blob_sha": "66b7dd09c5b7dcb7f43d9bd7029a2b4200b8e500",
       "role": "Orbit Lab Persian typography, locale or scroll choreography",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/lab/src/main.js",
-      "blob_sha": "ed900895835ef264b02f172a0278b1abb26bd79f",
+      "blob_sha": "f907faf52a08cad28343c5ba89516341b54c4741",
       "role": "Orbit Lab bilingual storefront studio and motion controls",
       "state": "implemented-unverified"
     },
@@ -507,9 +573,9 @@
     },
     {
       "path": "frontend/scripts/serve.mjs",
-      "blob_sha": "17b1e36efa32ddcaf7377c89641462beb61ad788",
+      "blob_sha": "76226d223ca8a0914476a9b6272d3c92fa223bcf",
       "role": "independent frontend runtime/config/catalog",
-      "state": "observed"
+      "state": "implemented-unverified"
     },
     {
       "path": "frontend/tests/catalog.test.mjs",
@@ -543,7 +609,7 @@
     },
     {
       "path": "frontend/tests/orbit-lab.test.mjs",
-      "blob_sha": "1d228b3f1c832566b3e80bd7e8df2f3f541556bb",
+      "blob_sha": "f2643528d31b3e8a1caf418976382b942590344b",
       "role": "Orbit Lab asset and syntax tests; passed locally",
       "state": "implemented-unverified"
     },
@@ -1175,7 +1241,18 @@
       "frontend/public/lab/src/cinematic.css",
       "frontend/public/lab/src/language.js",
       "frontend/public/lab/src/persian.css",
-      "frontend/scripts/prepare-lab-fonts.mjs"
+      "frontend/scripts/prepare-lab-fonts.mjs",
+      "frontend/public/lab/assets/form.webp",
+      "frontend/public/lab/assets/noir.webp",
+      "frontend/public/lab/assets/terra.webp",
+      "frontend/public/lab/assets/icon-layout.svg",
+      "frontend/public/lab/assets/icon-palette.svg",
+      "frontend/public/lab/assets/icon-device.svg",
+      "frontend/public/lab/assets/icon-orbit.svg",
+      "frontend/public/lab/assets/icon-database.svg",
+      "frontend/public/lab/assets/icon-store.svg",
+      "frontend/public/lab/assets/icon-scroll.svg",
+      "frontend/public/lab/src/gallery.css"
     ],
     "execution": [
       "document/six-phase-execution.md",
