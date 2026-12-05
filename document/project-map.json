@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-05",
-  "reviewed_source_commit": "b46a49a634b215b0a6c7ec08647e4896b0bdfe7b",
-  "stage": "resonance-scroll-motion-acceptance-pending",
+  "reviewed_source_commit": "03f7ce975ff5d6226d23f418ce5081eca4f59e0b",
+  "stage": "resonance-differentiated-audio-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -447,7 +447,7 @@
     },
     {
       "path": "frontend/public/landing/audio.js",
-      "blob_sha": "4af339d18175b4411c070774b64e381b5fe4c207",
+      "blob_sha": "1caa8f6c18f6cf2f001f9e5d95312196370839b9",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
@@ -471,7 +471,7 @@
     },
     {
       "path": "frontend/public/landing/landing.js",
-      "blob_sha": "f9de4a5bc7c5e36557abc9b7e635724b2451c125",
+      "blob_sha": "cab3698aa184d4306f24404e527a5e5a51aa6fcf",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
@@ -1026,6 +1026,12 @@
       "blob_sha": "48407ec420c017ae7058b08119d83dfd51234ae6",
       "role": "Resonance scroll choreography",
       "state": "implemented-unverified"
+    },
+    {
+      "path": "frontend/tests/resonance-audio.test.mjs",
+      "blob_sha": "a59e86cf867bff18b0035b7b078fa4de4e437663",
+      "role": "Resonance sound profile tests",
+      "state": "implemented-unverified"
     }
   ],
   "services": [
@@ -1190,7 +1196,8 @@
       "frontend/public/lab/src/style.css",
       "frontend/tests/orbit-lab.test.mjs",
       "document/frontend/orbit-lab.md",
-      "frontend/public/landing/scroll-motion.js"
+      "frontend/public/landing/scroll-motion.js",
+      "frontend/tests/resonance-audio.test.mjs"
     ],
     "execution": [
       "document/six-phase-execution.md",

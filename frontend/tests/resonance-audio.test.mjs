@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {scrollMix,AmbientAudio} from '../public/landing/audio.js';
+test('scroll intensity is bounded and symmetric',()=>{assert.equal(scrollMix(0),0);assert.equal(scrollMix(900),.5);assert.equal(scrollMix(-900),.5);assert.equal(scrollMix(9000),1);});
+test('hover and click have distinct tone profiles; hover is rate limited',()=>{const a=new AmbientAudio();a.active=true;a.ctx={currentTime:1};const tones=[];a.tone=(...args)=>tones.push(args);a.pulse('hover');assert.equal(tones[0][0],880);a.pulse('hover-card');assert.equal(tones.length,2);a.ctx.currentTime=2;a.pulse('hover-card');assert.equal(tones[2][0],740);a.pulse('click');assert.equal(tones[4][0],280);});

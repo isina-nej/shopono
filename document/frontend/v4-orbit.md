@@ -7,3 +7,6 @@ Default audio intent replaces opt-in; playback follows browser activation constr
 
 ## Scroll choreography
 New local scroll-motion module batches geometry reads and CSS writes in requestAnimationFrame. Native scrolling, reversible progress, hero orbit expansion and text parallax, chapter rail, colored chapter glows, heading masks, body and feature reveals, staggered gallery images/titles, internal artwork rotation/parallax, alternating service rows and CTA scale. Separate nested transforms avoid pointer tilt conflict. Reduced-motion and pause remain supported. Two-line height-aware hero and equal gallery grid; font upgrade still pending. No new dependencies. Browser scroll/pause test authored, not executed.
+
+## Differentiated interaction sound
+Procedural two-tone crystal hover profiles, filtered noise scroll sweep with velocity-dependent gain and direction-dependent filter, idle fade, separate click and chapter cues, master compressor and bounded event rates. Original synthesis, no downloads or dependency. Default audio intent, mute and browser gesture constraints unchanged. Listening acceptance pending.

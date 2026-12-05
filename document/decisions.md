@@ -83,3 +83,6 @@ Default sound intent, not guaranteed autoplay. Preserve mute, reduced-motion and
 
 ## Resonance scroll choreography
 Use native scroll, frame-batched CSS variables and bounded transforms rather than scroll hijacking or another dependency. Preserve reduced-motion and manual pause; keep pointer tilt on outer cards and scroll animation on nested art. No backend changes.
+
+## Resonance interaction sound design
+Use original Web Audio synthesis with separate hover and scroll signal paths, bounded levels and idle fade instead of repetitive scroll clicks or external sound assets. Keep explicit mute and hidden-tab silence.

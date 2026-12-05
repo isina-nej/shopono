@@ -139,3 +139,6 @@ Default sound intent, gesture fallback, muted hidden tabs, explicit mute, rate-l
 
 ## Resonance scroll choreography
 Source adds reversible viewport-relative motion, chapter navigation, hero orbit/typography parallax, section lighting, staggered gallery and service reveals, CTA transitions, height-aware hero and equal cards. Audio/pointer branch retained. Browser acceptance pending; font preparation remains separate.
+
+## Resonance differentiated audio
+Source implements separate hover profiles for cards/navigation/buttons, continuous filtered scroll noise driven by signed velocity, idle fade, distinct click and chapter cues, compression and per-event rate limits. Unit tests authored; actual listening/browser and full context acceptance pending.
