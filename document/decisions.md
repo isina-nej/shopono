@@ -98,3 +98,6 @@ No permanent background oscillators or always-playing rain source. Start rain on
 
 ## Resonance Night Walk
 Use native sticky layout and original procedural Canvas 2D for a layered 2.5D night walk rather than a downloaded video or scroll hijacking. Bind gait and scenery to reversible normalized scroll progress. Retain accessible static fallback, existing audio gate and other landing routes.
+
+## Night Walk contact synchronization
+Use the same normalized step phase for foot geometry and contact events, rather than a timer or scroll-speed pulse. Suppress stale bursts on skipped frames; keep user mute and reduced-motion behavior. Render a separate mobile portrait scene with native scrolling.

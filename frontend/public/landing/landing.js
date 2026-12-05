@@ -7,6 +7,7 @@ async function activate(){if(!wanted||document.hidden)return;const id=++attempt;
 soundBtn.addEventListener('click',()=>{if(sound.active&&sound.ctx?.state==='running'){wanted=false;++attempt;sound.stop();setSound(false);}else{wanted=true;activate();}});
 for(const event of ['pointerdown','keydown','touchend','click'])document.addEventListener(event,e=>{if(e.isTrusted&&!e.target.closest?.('#sound')&&(!sound.active||sound.ctx?.state!=='running'))activate();},{passive:true});
 setSound(false);activate();
+document.addEventListener('shopono:footstep',event=>sound.footstep(event.detail));
 
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}},{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
 const dialog=$('#detail'),art=$('#dialog-art'),title=$('#dialog-title'),desc=$('#dialog-text'),idx=$('#dialog-index'),controls=$('#reel-controls');let timer=null,elapsed=0,playing=false,previousFocus=null;

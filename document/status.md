@@ -154,3 +154,6 @@ Confirmed four continuously running ambient oscillators (55, 82.4, 110, 164.8 Hz
 
 ## Resonance Night Walk hero
 Added a native sticky, scroll-scrubbed night street illustration, hunched walking figure, layered skyline/rain, street lights, wet ground and progress meter. Desktop stage 280svh, mobile 240svh; reduced-motion and short-height static fallback. Preserves native scrolling, audio idle silence and existing downstream sections. Source and tests authored; browser and full context acceptance pending.
+
+## Night Walk foot contacts and portrait scene
+Shared gait math aligns alternating foot contacts with finite synthesized wet footstep samples. Only visible crossed contacts on scroll frames trigger audio; skipped frames collapse to latest visible contact and rapid bursts are limited. Dedicated portrait alley artwork, closer walker, 12 contacts and shorter 200svh pin on narrow phones; desktop has 24 contact boundaries. Unit and browser tests authored; listening and visual acceptance pending.

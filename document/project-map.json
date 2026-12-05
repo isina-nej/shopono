@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-05",
-  "reviewed_source_commit": "95ef695ef5e979482a3e738b79714670f10c4d72",
-  "stage": "resonance-night-walk-acceptance-pending",
+  "reviewed_source_commit": "cf16ec52573fa12138ee3dcfef9d48c0de2cd383",
+  "stage": "resonance-footsteps-portrait-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -261,7 +261,7 @@
     },
     {
       "path": "frontend/e2e/landing-resonance.spec.mjs",
-      "blob_sha": "549cf9528bedf8de6b321ffe648e25fd097f83e2",
+      "blob_sha": "a2f876068222b292ab9186e507373be58bf52688",
       "role": "Resonance landing acceptance checks",
       "state": "implemented-unverified"
     },
@@ -447,7 +447,7 @@
     },
     {
       "path": "frontend/public/landing/audio.js",
-      "blob_sha": "ff6df2d338b39543dc2dd11afb1240243545d61f",
+      "blob_sha": "49c19210afe1744b05fa8af8ae159e07f55af824",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
@@ -465,13 +465,13 @@
     },
     {
       "path": "frontend/public/landing/landing.css",
-      "blob_sha": "436aebb27fc5c6f1de6afd238f55c81538047f1d",
+      "blob_sha": "a494e2b85a117adea46b9736a4b3fe44b08f8f56",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/landing/landing.js",
-      "blob_sha": "3d0f707ecf014fef3937f7944ef73802fbf9e687",
+      "blob_sha": "c0f620794f44f7000310a3747696e5270b4c06d2",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
@@ -1029,19 +1029,19 @@
     },
     {
       "path": "frontend/tests/resonance-audio.test.mjs",
-      "blob_sha": "ae4b2bf5223d8813c471be95da2b0bd3a83bfd41",
+      "blob_sha": "f036e724ee720207b629207da1c3f65737c2a712",
       "role": "Resonance sound profile tests",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/landing/hero-story.js",
-      "blob_sha": "71aeb81bc1f5159335cc7060d7f48353a8b78310",
+      "blob_sha": "a77e86aa7cd811c0c1ea0e9f8bba4c76ca35077c",
       "role": "Resonance Night Walk scroll story",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/tests/hero-story.test.mjs",
-      "blob_sha": "0f7b8580d0688238e63313ce242716885d8bb0fa",
+      "blob_sha": "1f695a24449df5384ede93bb92c485086203968c",
       "role": "Resonance Night Walk scroll story",
       "state": "implemented-unverified"
     }
