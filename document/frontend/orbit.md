@@ -22,7 +22,7 @@ Deep green graphite #101a1a, moss #33473e, off-white #ecf0e2, lime #c8ed98, mute
 [orbit.mjs](../../frontend/lib/orbit.mjs): pure chapter/pose data. [orbit-scene.jsx](../../frontend/components/orbit-scene.jsx): existing React Three Fiber + Three; procedural geometry, no texture downloads, DPR capped at 1.5, low-power preference, damped motion, context loss listener. [orbit-landing.jsx](../../frontend/components/orbit-landing.jsx): lazy client-only WebGL scene, SSR SVG poster, error boundary, media query and WebGL capability probe, intersection observer unmounts canvas offscreen, standard HTML CTA and content. [orbit.css](../../frontend/components/orbit.css): responsive CSS, focus and reduced-motion handling. Existing Motion and Lenis retained. No new dependencies.
 
 ## Responsive and accessibility
-Desktop >=900px and fine pointer with supported WebGL2 can enable cinematic scrolling; mobile/coarse pointer, reduced motion, paused or failed WebGL use the static poster and manual chapter controls. Content and navigation remain HTML; decorative canvas/SVG hidden from assistive technology. Keyboard focus, 44px chapter controls, no forced pointer interaction, no audio. WCAG AA target, not a certification. Verify actual contrast, zoom, short desktop viewport, screen readers and touch devices. Static poster remains behind scene while loading; no loading gate to content.
+Desktop >=900px wide, >=760px high and fine pointer with supported WebGL2 can enable cinematic scrolling; mobile/coarse pointer, reduced motion, paused or failed WebGL use the static poster and manual chapter controls. Content and navigation remain HTML; decorative canvas/SVG hidden from assistive technology. Keyboard focus, 44px chapter controls, no forced pointer interaction, no audio. WCAG AA target, not a certification. Verify actual contrast, zoom, short desktop viewport, screen readers and touch devices. Static poster remains behind scene while loading; no loading gate to content.
 
 ## Implementation roadmap / acceptance
 1. Implemented: design, information architecture, deterministic scene poses, procedural WebGL scene, fallback, navigation and tests.
@@ -32,3 +32,5 @@ Desktop >=900px and fine pointer with supported WebGL2 can enable cinematic scro
 5. Owner chooses preferred homepage; merge and deployment require explicit approval.
 
 Run preview at http://127.0.0.1:3008/landings/orbit/ using npx next dev --hostname 127.0.0.1 --port 3008.
+
+Follow-up source 99d4f5c940e1b4bc8745c697b8dea847f9de4bdf: frontend CI push trigger now includes the two landing branches; short desktop viewports use static mode to avoid clipping pinned controls. No registration claim is made for the brand.

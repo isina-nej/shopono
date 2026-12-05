@@ -2,14 +2,14 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-04",
-  "reviewed_source_commit": "2b2dc4ab2dfc860fba8858d5f8553cbb3eb03531",
+  "reviewed_source_commit": "99d4f5c940e1b4bc8745c697b8dea847f9de4bdf",
   "stage": "orbit-fifth-public-landing-source-added-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
     {
       "path": ".github/workflows/a3-frontend.yml",
-      "blob_sha": "c7e8436b7a06e4b1881197948fa068beef32dee9",
+      "blob_sha": "a0a64380f90629778405c101070b59a8c3ed466c",
       "role": "frontend verification",
       "state": "observed"
     },
@@ -171,7 +171,7 @@
     },
     {
       "path": "frontend/components/orbit-landing.jsx",
-      "blob_sha": "43aed389f9468b01a6e834068a0d4cfd3c42d20e",
+      "blob_sha": "d9b669dc8f3021de17cf150901f860d6174d5471",
       "role": "Orbit WebGL public landing and acceptance",
       "state": "implemented-unverified"
     },
