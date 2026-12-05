@@ -104,3 +104,21 @@ Use the same normalized step phase for foot geometry and contact events, rather 
 
 ## Resonance independent navigation
 Keep the experimental standalone landing architecture. Share one scoped navigation stylesheet/module across five static documents, preserve existing conversion routes /request/ and /contact/, and use a local-only brief rather than inventing auth or submission endpoints. Native scrolling, reduced-motion and manual pause retained. No dependency or backend change.
+
+## ADR — isolate Orbit Lab as a static design experiment (2026-12-05)
+Use a separate public document and native WebGL instead of adding dependencies or changing the canonical marketing shell. Link from the existing gallery only; keep the five shared landing variants and production paths intact. Directory-index alias is supported by the existing local static preview server; explicit /lab/index.html is the portable entrypoint. No privileged interfaces, tenant data, storage, deployment or business behavior. See [Orbit Lab](frontend/orbit-lab.md) for evidence and pending gates.
+
+## ADR — Dual-renderer Orbit Lab choreography (2026-12-06)
+Use one reversible native animation controller for WebGL and CSS perspective rather than a GPU-only experience or a second animation framework. Keep semantic HTML and reduced-motion behavior; render CSS 3D when WebGL cannot initialize or is lost. No dependencies or tenant boundary changes. Shared motion preference uses consistent server/client initial snapshot; hydration fix requires CI confirmation. See [Orbit Lab](frontend/orbit-lab.md).
+
+## ADR — Persian-first isolated design experiment (2026-12-06)
+Serve Persian RTL in static markup, keep bilingual option, and reuse the pinned OFL Vazirmatn package through local build asset preparation. Distinct scroll chapters share the existing controller and static fallback, no extra dependencies or cross-tenant access. Generated font files ignored; package license copied. Preserve canonical homepage and previous designs. See [Orbit Lab](frontend/orbit-lab.md).
+
+## ADR — Element-local visible scroll timing (2026-12-06)
+Use stable per-target layout offsets and actual visible viewport instead of once-only section timers; native reversible scrubbing, visibility-gated loops and centered gallery dwell windows. Do not lock scroll or add dependencies. See [Orbit Lab](frontend/orbit-lab.md) for acceptance and timing limits.
+
+## ADR — Local original image assets and native responsive horizontal gallery (2026-12-06)
+Keep generated concept imagery and original SVG icons in the isolated lab tree, optimized and fingerprinted; avoid runtime stock/CDN access. Use desktop scroll-scrub holds and a native mobile snap rail with direct accessible selection rather than intercepting wheel/touch events. Keep no-JS/reduced-motion static flow. See [Orbit Lab](frontend/orbit-lab.md).
+
+## December 6 landing integration
+Preserve all existing routes and the classic motion-free shell. Orbit Lab now uses the Persian-first photographic gallery and exact gallery-link selectors with a return link. Combined acceptance remains pending; no backend or tenant changes.
