@@ -12,6 +12,6 @@ def require_audience(audience):
     user = frappe.session.user
     if not user or user == "Guest":
         frappe.throw("Sign in required.", frappe.PermissionError)
-    user_type = frappe.db.get_value("User", user, "user_type")
-    if not policy.allows(user, user_type, frappe.get_roles(user), audience):
+    account = frappe.db.get_value("User", user, ["user_type", "enabled"], as_dict=True)
+    if not account or not account.enabled or not policy.allows(user, account.user_type, frappe.get_roles(user), audience):
         frappe.throw("Shopono access denied.", frappe.PermissionError)

@@ -130,3 +130,23 @@ class TestShoponoTenant(IntegrationTestCase):
         self.assertEqual(result["status"],"Draft")
         with self.assertRaises(frappe.ValidationError):
             api.register_theme_draft(*args)
+
+    def test_onboarding_overview_reports_identity_without_email(self):
+        request = api.request_store("test-" + uuid.uuid4().hex[:12], "Overview test")
+        job = request["job"]
+        operator.claim(job)
+        evidence = dict.fromkeys(("site_ready", "distinct_database", "distinct_database_user", "required_apps", "http_ping"), True)
+        operator.finish(job, 1, evidence)
+        api.assign_merchant_identity(request["tenant"], "private@example.invalid")
+        for role in (policy.OWNER, policy.OPERATOR):
+            frappe.set_user("Administrator")
+            user = self.make_user(role)
+            frappe.set_user(user)
+            result = api.overview()
+            row = next(r for r in result["onboarding"] if r["tenant"] == request["tenant"])
+            self.assertEqual(row, {"tenant": request["tenant"], "display_name": "Overview test",
+                                   "status": "Provisioned", "identity_recorded": True})
+            self.assertEqual(set(result["draft_counts"]), {"plans", "themes"})
+        frappe.set_user("Guest")
+        with self.assertRaises(frappe.PermissionError):
+            api.overview()
