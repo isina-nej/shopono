@@ -68,3 +68,6 @@ Use a separate public document and native WebGL instead of adding dependencies o
 
 ## ADR — Dual-renderer Orbit Lab choreography (2026-12-06)
 Use one reversible native animation controller for WebGL and CSS perspective rather than a GPU-only experience or a second animation framework. Keep semantic HTML and reduced-motion behavior; render CSS 3D when WebGL cannot initialize or is lost. No dependencies or tenant boundary changes. Shared motion preference uses consistent server/client initial snapshot; hydration fix requires CI confirmation. See [Orbit Lab](frontend/orbit-lab.md).
+
+## ADR — Persian-first isolated design experiment (2026-12-06)
+Serve Persian RTL in static markup, keep bilingual option, and reuse the pinned OFL Vazirmatn package through local build asset preparation. Distinct scroll chapters share the existing controller and static fallback, no extra dependencies or cross-tenant access. Generated font files ignored; package license copied. Preserve canonical homepage and previous designs. See [Orbit Lab](frontend/orbit-lab.md).
