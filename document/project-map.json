@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-06",
-  "reviewed_source_commit": "d019611df5f4ce55b4120cffc372316cce970160",
+  "reviewed_source_commit": "ae3091b51b2dbee65c1f09ae2e881085889fa5fc",
   "stage": "all-branches-source-consolidated-combined-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
@@ -423,7 +423,7 @@
     },
     {
       "path": "frontend/public/lab/index.html",
-      "blob_sha": "95408c858ab8b09eddf0f3a026a6b3b79fb85087",
+      "blob_sha": "d3cb64dfba73496e57088abb28468290a2516a63",
       "role": "standalone Orbit Lab HTML",
       "state": "implemented-unverified"
     },
