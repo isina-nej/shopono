@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-05",
-  "reviewed_source_commit": "c1f436a50240e9c9c2e93a388b1bac6f8e5e8f00",
-  "stage": "resonance-audio-pointer-acceptance-pending",
+  "reviewed_source_commit": "b46a49a634b215b0a6c7ec08647e4896b0bdfe7b",
+  "stage": "resonance-scroll-motion-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -261,7 +261,7 @@
     },
     {
       "path": "frontend/e2e/landing-resonance.spec.mjs",
-      "blob_sha": "dfb813de46e946e8768e98e9f505f53b76c26e68",
+      "blob_sha": "3fe06ee5385550a27c6e36588571b1740a7197b1",
       "role": "Resonance landing acceptance checks",
       "state": "implemented-unverified"
     },
@@ -453,19 +453,19 @@
     },
     {
       "path": "frontend/public/landing/effects.js",
-      "blob_sha": "8e839516fa38c7e94d7bb64cd2b5ea40fb548d4e",
+      "blob_sha": "a1abc3ec06118b3ee9c0234172765fbb919e75e2",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/landing/index.html",
-      "blob_sha": "b84215ab9c8239625fef3c3c1d22c98088cbf3c4",
+      "blob_sha": "5e7559f554135a8d699544a37b8b14c856b46035",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
     {
       "path": "frontend/public/landing/landing.css",
-      "blob_sha": "e7d8354c159a4a3f785de23eca143cd0de1d5628",
+      "blob_sha": "5af44b082686977010bd930fb5f2bbebc6e53e4c",
       "role": "Shopono adapted Resonance source and original commerce artwork",
       "state": "implemented-unverified"
     },
@@ -1020,6 +1020,12 @@
       "blob_sha": "58d712921a228691de52c6e0321ec36404d5a23a",
       "role": "project entrypoint",
       "state": "observed"
+    },
+    {
+      "path": "frontend/public/landing/scroll-motion.js",
+      "blob_sha": "48407ec420c017ae7058b08119d83dfd51234ae6",
+      "role": "Resonance scroll choreography",
+      "state": "implemented-unverified"
     }
   ],
   "services": [
@@ -1183,7 +1189,8 @@
       "frontend/public/lab/src/orbit.js",
       "frontend/public/lab/src/style.css",
       "frontend/tests/orbit-lab.test.mjs",
-      "document/frontend/orbit-lab.md"
+      "document/frontend/orbit-lab.md",
+      "frontend/public/landing/scroll-motion.js"
     ],
     "execution": [
       "document/six-phase-execution.md",

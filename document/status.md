@@ -136,3 +136,6 @@ The concurrent CSS ring rename and V3 failure diagnostics are retained in the te
 
 ## Resonance audio and pointer refinement
 Default sound intent, gesture fallback, muted hidden tabs, explicit mute, rate-limited scroll tones and copper pointer implemented in candidate source. Browser and context acceptance pending; motion accessibility controls retained.
+
+## Resonance scroll choreography
+Source adds reversible viewport-relative motion, chapter navigation, hero orbit/typography parallax, section lighting, staggered gallery and service reveals, CTA transitions, height-aware hero and equal cards. Audio/pointer branch retained. Browser acceptance pending; font preparation remains separate.

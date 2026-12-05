@@ -4,3 +4,6 @@ User requested faithful reuse of the previously built [Resonance Motion Study](h
 
 ## Audio and pointer refinement
 Default audio intent replaces opt-in; playback follows browser activation constraints and user mute. Hidden tabs mute; visible tabs attempt resume. Copper arrow with contextual halo, Persian card label, smaller hero parallax and rate-limited scroll tones. Keep reduced-motion and manual pause accessibility. Browser acceptance pending.
+
+## Scroll choreography
+New local scroll-motion module batches geometry reads and CSS writes in requestAnimationFrame. Native scrolling, reversible progress, hero orbit expansion and text parallax, chapter rail, colored chapter glows, heading masks, body and feature reveals, staggered gallery images/titles, internal artwork rotation/parallax, alternating service rows and CTA scale. Separate nested transforms avoid pointer tilt conflict. Reduced-motion and pause remain supported. Two-line height-aware hero and equal gallery grid; font upgrade still pending. No new dependencies. Browser scroll/pause test authored, not executed.

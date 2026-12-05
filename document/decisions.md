@@ -80,3 +80,6 @@ The concurrent CSS ring rename and V3 failure diagnostics are retained in the te
 
 ## Resonance audio defaults
 Default sound intent, not guaranteed autoplay. Preserve mute, reduced-motion and explicit pause; avoid forcing background audio. No external audio assets or new dependencies.
+
+## Resonance scroll choreography
+Use native scroll, frame-batched CSS variables and bounded transforms rather than scroll hijacking or another dependency. Preserve reduced-motion and manual pause; keep pointer tilt on outer cards and scroll animation on nested art. No backend changes.
