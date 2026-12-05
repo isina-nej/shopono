@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-04",
-  "reviewed_source_commit": "b95717778f2e11790eb3363a58895e2674e5982f",
+  "reviewed_source_commit": "4850a508ca6553b641427ec168b4f0e3b1556c74",
   "stage": "orbit-fifth-public-landing-source-added-acceptance-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
@@ -125,13 +125,13 @@
       "role": "V2 UI, dependency lock or acceptance test",
       "state": "observed",
       "path": "frontend/app/v2.css",
-      "blob_sha": "ba069b113de61b89ed3603ff78b09d25df70080e"
+      "blob_sha": "e3ba1ed624394afb71ba3e0d435ceee2caeaa9d9"
     },
     {
       "path": "frontend/app/v3.css",
       "role": "original cinematic public hero",
       "state": "implemented-unverified",
-      "blob_sha": "532eca7548357d5539c0815f315bdc376221b732"
+      "blob_sha": "c7dbaf6c563d95f6a341389f27997a29b4597a34"
     },
     {
       "path": "frontend/components/catalog.jsx",
@@ -257,7 +257,7 @@
       "path": "frontend/e2e/v3.spec.mjs",
       "role": "cinematic regression tests",
       "state": "implemented-unverified",
-      "blob_sha": "37f7958c500fe0b69de9fd73c240b046f36e7d0d"
+      "blob_sha": "6a252b17aeafb18c2d640f71579eadac29740d17"
     },
     {
       "path": "frontend/lib/catalog.mjs",
