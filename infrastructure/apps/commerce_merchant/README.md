@@ -6,6 +6,15 @@ Optional native tenant-side Frappe application, not installed into the existing 
 - `/shopono-account`: Customer Website User only, native storefront/cart/orders/invoices/profile links. The native portal controls document access. No account creation or checkout implementation.
 - Both routes use the current Frappe Site and session, deny platform roles, and disable page caching.
 
-For a **fresh disposable merchant Bench only**, make this app available at `apps/commerce_merchant`, install it into the Bench environment (editable pip install) and add its name to that Bench's `sites/apps.txt` if not already present. Then run `bench --site <synthetic-site> install-app commerce_merchant` and `bench --site <synthetic-site> migrate`. Do not run these commands against existing Shopono volumes or the platform/Shop lab. The current merchant Docker image does not contain this app; native packaging/image integration and installation acceptance are pending. Do not disable CSRF or enable server scripts.
+For a **fresh disposable merchant Bench only**, use the isolated panel-lab launcher from repository root:
+
+```bash
+python3 infrastructure/scripts/panel-lab.py prepare
+python3 infrastructure/scripts/panel-lab.py build
+python3 infrastructure/scripts/panel-lab.py start
+python3 infrastructure/scripts/panel-lab.py smoke
+```
+
+The local merchant base image must already exist. The derivative image, random Compose project, named volumes, fixed two-host allowlist and loopback port 8094 are independent of existing stacks. Build and live installation remain unverified. Do not disable CSRF or enable server scripts. Do not migrate existing Shopono volumes.
 
 Use native ERPNext Users/Roles and Contact/Customer linking on the disposable Site. No owner identity handoff or customer invitation is automated. Test both authorized and denied users and each native link. See the [panel foundation runbook](../../../document/panel-foundation.md).

@@ -27,3 +27,14 @@ Upstream references: [portal pages](https://docs.frappe.io/framework/user/en/por
 3. Catalog/order/inventory actions and native checkout acceptance; persistent theme draft/publish and safe switch.
 4. Subscriptions, domain/SSL, backup/restore, localization and payment sandbox. No fake activation or payment.
 
+## Isolated local launcher (implementation added)
+From repository root, with the existing local `shopono/commerce:16.61.0-1` image and Docker available:
+
+```bash
+python3 infrastructure/scripts/panel-lab.py prepare
+python3 infrastructure/scripts/panel-lab.py build
+python3 infrastructure/scripts/panel-lab.py start
+python3 infrastructure/scripts/panel-lab.py smoke
+```
+
+Prepare exclusively creates a private ignored workspace. Build derives from the existing merchant image without changing its tag; pip may need network for build requirements. Start privately prompts for two distinct synthetic Administrator passwords, creates only panel-a.localhost and panel-b.localhost in the lab project, and retains volumes on stop. Do not copy any existing Site config. If either Site is incomplete, inspect/reconcile; do not force or delete. Port 8094 must be free. Existing A1 and Shop lab are unaffected. For authenticated acceptance, create four distinct synthetic non-admin accounts using native Users and roles (Sales User or Stock User for merchant; Website User with Customer role and native Customer/Contact association for customer) in the two lab Sites. Then run `python3 infrastructure/scripts/panel-lab.py smoke --sessions` and enter credentials privately. The probe verifies role-specific routes and cross-Site replay denial; same-Site document-level authorization, private files and purchase flow still need separate tests. Actual runtime has not been exercised by the assistant. Use `python3 infrastructure/scripts/panel-lab.py stop` to stop without volume deletion.

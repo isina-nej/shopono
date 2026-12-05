@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-06",
-  "reviewed_source_commit": "b06f90c1999b19be38eab83f06c398b1365f4866",
-  "stage": "three-panel-foundation-source-runtime-pending",
+  "reviewed_source_commit": "1ae5622473bff009320a50c7bb354d622eb6ffbe",
+  "stage": "three-panel-isolated-lab-runtime-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -21,7 +21,7 @@
     },
     {
       "path": ".gitignore",
-      "blob_sha": "2a0921f405c1dbf041e927111d41f19a22d62724",
+      "blob_sha": "43c3f7a6e8b304d2eb42ca89930a29e169447a65",
       "role": "excludes local credentials, backups and generated files",
       "state": "implemented-unverified"
     },
@@ -1088,6 +1088,12 @@
       "state": "implemented-unverified"
     },
     {
+      "path": "infrastructure/apps/commerce_merchant/Dockerfile",
+      "blob_sha": "1e42b734b87ef41998cf1a80e4f5907b2ef1e322",
+      "role": "Isolated native panel lab and session acceptance checks",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "infrastructure/apps/commerce_merchant/pyproject.toml",
       "blob_sha": "cd7f3ce81e0d3b29ffcb8bec639d672f037cf5ad",
       "role": "Native tenant-local panel foundation or offline authorization regression",
@@ -1095,7 +1101,7 @@
     },
     {
       "path": "infrastructure/apps/commerce_merchant/README.md",
-      "blob_sha": "a3b077656c983c1049efcefa674e65305c489e7e",
+      "blob_sha": "2d1dc1a353c41006181464d2831baf27079f5e9a",
       "role": "Native tenant-local panel foundation or offline authorization regression",
       "state": "implemented-unverified"
     },
@@ -1394,6 +1400,12 @@
       "state": "observed"
     },
     {
+      "path": "infrastructure/scripts/panel-lab.py",
+      "blob_sha": "bed4a577559e9599ae74cdc11eee19f91e090a01",
+      "role": "Isolated native panel lab and session acceptance checks",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "infrastructure/scripts/platform-dev.py",
       "blob_sha": "146791fecec1da634cb477e86d87825a89106e30",
       "role": "isolated platform launcher and host provisioning bridge",
@@ -1463,6 +1475,12 @@
       "path": "infrastructure/tests/test_panel_foundation.py",
       "blob_sha": "ad04c86a35fe3470043ccde6da4320ecce3ad0b8",
       "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/tests/test_panel_lab.py",
+      "blob_sha": "c328cdd19f833d8742823431644f2da867e273ef",
+      "role": "Isolated native panel lab and session acceptance checks",
       "state": "implemented-unverified"
     },
     {
@@ -1774,7 +1792,11 @@
       "infrastructure/apps/commerce_platform/commerce_platform/api.py",
       "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_tenant/test_shopono_tenant.py",
       "infrastructure/apps/commerce_platform/commerce_platform/platform_control/page/shopono_platform/shopono_platform.js",
-      "infrastructure/tests/test_panel_foundation.py"
+      "infrastructure/tests/test_panel_foundation.py",
+      ".gitignore",
+      "infrastructure/apps/commerce_merchant/Dockerfile",
+      "infrastructure/scripts/panel-lab.py",
+      "infrastructure/tests/test_panel_lab.py"
     ]
   },
   "context_pack": [
