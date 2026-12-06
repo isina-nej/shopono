@@ -1,24 +1,101 @@
-{% extends "templates/web.html" %}
-{% block page_content %}
-<section dir="rtl" lang="fa" class="container py-4">
-  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
-    <div><p class="text-muted mb-1">شاپونو / پنل فروشنده</p><h1>مدیریت فروشگاه</h1></div>
-    <a class="btn btn-outline-primary" href="/app">محیط مدیریت ERPNext</a>
-  </div>
-  <p>آخرین رکوردهای قابل مشاهده با سطح دسترسی فعلی شما. برای تغییر اطلاعات از فرم‌های بومی استفاده کنید.</p>
-  <div class="row">
-    {% for section in sections %}
-      <div class="col-md-6 mb-3">
-        <article class="card h-100"><div class="card-body">
-          <h2 class="h5">{{ section.title | e }}</h2>
-          <ul class="list-group list-group-flush mb-3">
-            {% for name in section.recent %}<li class="list-group-item" dir="auto">{{ name | e }}</li>
-            {% else %}<li class="list-group-item text-muted">رکورد قابل مشاهده‌ای وجود ندارد.</li>{% endfor %}
-          </ul>
-          <a class="btn btn-primary" href="{{ section.route | e }}">مشاهده و مدیریت</a>
-        </div></article>
+{% extends "templates/base.html" %}
+{% block banner %}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+{% macro glyph(route) %}
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+{% if route == '/app/item' %}<path d="m12 3 9 5-9 5-9-5 9-5ZM3 8v8l9 5 9-5V8M12 13v8"/>
+{% elif route == '/app/sales-order' %}<rect x="4" y="6" width="16" height="15" rx="3"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/>
+{% elif route == '/app/customer' %}<circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"/>
+{% elif route == '/app/warehouse' %}<path d="M3 21V9l9-6 9 6v12M7 21V11h10v10M7 15h10M7 18h10"/>
+{% else %}<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>{% endif %}
+</svg>
+{% endmacro %}
+<div class="sm-console" dir="rtl" lang="fa" data-merchant-console>
+  <a class="sm-skip" href="#merchant-main">پرش به محتوای اصلی</a>
+  <aside class="sm-sidebar">
+    <a class="sm-brand" href="/shopono-merchant"><span class="sm-logo">{{ glyph('/app/sales-order') }}</span><span><b>Shopono<span class="sm-dot">.</span></b><small>استودیوی مدیریت فروشگاه</small></span></a>
+    <div class="sm-workspace"><span class="sm-workspace-icon">{{ glyph('/app/warehouse') }}</span><div><strong>فروشگاه من</strong><small>فضای کاری اختصاصی</small></div></div>
+    <nav aria-label="ناوبری مدیریت فروشگاه" class="sm-nav">
+      <span class="sm-nav-label">فضای کاری</span>
+      <a class="sm-nav-active" aria-current="page" href="#merchant-main">{{ glyph('home') }} داشبورد</a>
+      {% for section in sections %}
+      <a href="#section-{{ loop.index }}">{{ glyph(section.route) }} {{ section.title | e }}</a>
+      {% endfor %}
+      <span class="sm-nav-label">ابزارهای فروشگاه</span>
+      <a href="/app">{{ glyph('home') }} مدیریت پیشرفته <span class="sm-nav-arrow" aria-hidden="true">↗</span></a>
+      <a href="/all-products">{{ glyph('/app/item') }} مشاهده فروشگاه <span class="sm-nav-arrow" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="sm-sidebar-bottom"><span class="sm-live-dot"></span><div><strong>محیط اختصاصی فروشنده</strong><small>داده‌های همین فروشگاه</small></div></div>
+  </aside>
+  <main class="sm-main" id="merchant-main" tabindex="-1">
+    <header class="sm-topbar">
+      <div class="sm-crumb">فروشگاه من <span aria-hidden="true">/</span> <b>داشبورد</b></div>
+      <div class="sm-top-actions">
+        <a class="sm-button sm-button-quiet" href="/all-products">مشاهده فروشگاه <span aria-hidden="true">↗</span></a>
+        <a class="sm-button sm-button-primary" href="/app">ابزارهای ERPNext <span aria-hidden="true">↗</span></a>
       </div>
-    {% else %}<p>هیچ بخش مجازی برای نقش فعلی شما وجود ندارد.</p>{% endfor %}
-  </div>
-</section>
+    </header>
+    <section class="sm-hero" aria-labelledby="merchant-heading">
+      <div class="sm-hero-text">
+        <div class="sm-eyebrow"><span class="sm-live-dot"></span> مرکز عملیات فروشگاه</div>
+        <h1 id="merchant-heading">مدیریت فروشگاه</h1>
+        <p>محصولات، سفارش‌ها، مشتریان و انبار را از یک فضای کاری منظم مدیریت کنید.</p>
+        <div class="sm-hero-note">نمایش اطلاعات بر اساس مجوزهای حساب فعلی</div>
+      </div>
+      <div class="sm-hero-art" aria-hidden="true"><div class="sm-orbit"></div><div class="sm-art-card sm-art-one">{{ glyph('/app/item') }}</div><div class="sm-art-card sm-art-two">{{ glyph('/app/sales-order') }}</div><div class="sm-art-card sm-art-three">{{ glyph('/app/customer') }}</div></div>
+    </section>
+    <div class="sm-heading-row"><div><p class="sm-kicker">نمای کلی</p><h2>فضاهای کاری شما</h2></div><p class="sm-muted">حداکثر ۵ رکورد اخیر قابل مشاهده در هر بخش</p></div>
+    {% if sections %}
+    <div class="sm-metrics">
+      {% for section in sections %}
+      <a class="sm-metric" href="#section-{{ loop.index }}">
+        <span class="sm-icon sm-tone-{{ loop.index }}">{{ glyph(section.route) }}</span>
+        <span class="sm-metric-title">{{ section.title | e }}</span>
+        <strong class="sm-metric-number">{{ section.recent | length }}</strong>
+        <small>رکورد اخیر نمایش‌داده‌شده</small>
+        <span class="sm-metric-arrow" aria-hidden="true">←</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="sm-work-grid">
+      <section class="sm-record-area" aria-labelledby="recent-heading">
+        <div class="sm-heading-row sm-record-heading"><div><p class="sm-kicker">عملیات روزانه</p><h2 id="recent-heading">آخرین فعالیت‌ها</h2></div>
+          <div class="sm-search" hidden data-sm-search-box><label for="sm-search">جستجو در رکوردهای اخیر</label><input id="sm-search" type="search" placeholder="نام رکورد..." autocomplete="off" data-sm-search><span aria-live="polite" class="sm-search-status" data-sm-status></span></div>
+        </div>
+        <div class="sm-sections">
+          {% for section in sections %}
+          <article class="sm-card" id="section-{{ loop.index }}">
+            <header class="sm-card-head"><span class="sm-icon sm-tone-{{ loop.index }}">{{ glyph(section.route) }}</span><div><h3>{{ section.title | e }}</h3><p>آخرین رکوردهای قابل مشاهده</p></div><a class="sm-text-link" href="{{ section.route | e }}">مشاهده همه <span aria-hidden="true">←</span></a></header>
+            <ul class="sm-records" data-sm-records>
+              {% for name in section.recent %}
+              <li class="sm-record" data-sm-record><span class="sm-record-mark" aria-hidden="true">{{ glyph(section.route) }}</span><span class="sm-record-name" dir="auto" data-sm-name>{{ name | e }}</span><span class="sm-record-tag">رکورد</span></li>
+              {% else %}
+              <li class="sm-empty"><span class="sm-empty-icon">{{ glyph(section.route) }}</span><strong>هنوز رکوردی برای نمایش نیست</strong><small>از بخش مدیریت برای مشاهده یا افزودن اطلاعات مجاز استفاده کنید.</small></li>
+              {% endfor %}
+              <li class="sm-empty" hidden data-sm-no-match>رکورد مطابق جستجو پیدا نشد.</li>
+            </ul>
+            <footer class="sm-card-foot"><a class="sm-button sm-button-outline" href="{{ section.route | e }}">مشاهده و مدیریت {{ section.title | e }} <span aria-hidden="true">↗</span></a></footer>
+          </article>
+          {% else %}
+          <div class="sm-card sm-no-access"><h3>هیچ بخش مجازی برای نقش فعلی شما وجود ندارد.</h3><p>در صورت نیاز به دسترسی بیشتر، با مدیر فروشگاه تماس بگیرید.</p><a class="sm-button sm-button-outline" href="/app">محیط مدیریت ERPNext</a></div>
+          {% endfor %}
+        </div>
+      </section>
+      <aside class="sm-quick" aria-label="ابزارهای سریع">
+        <div class="sm-card sm-quick-card">
+          <p class="sm-kicker">میانبرها</p><h2>دسترسی سریع</h2><p class="sm-muted">ابزارهای اصلی حساب شما</p>
+          {% for section in sections %}
+          <a class="sm-quick-link" href="{{ section.route | e }}"><span class="sm-icon sm-tone-{{ loop.index }}">{{ glyph(section.route) }}</span><span>مدیریت {{ section.title | e }}</span><span aria-hidden="true">←</span></a>
+          {% endfor %}
+          <a class="sm-quick-link" href="/app"><span class="sm-icon">{{ glyph('home') }}</span><span>همه ابزارهای ERPNext</span><span aria-hidden="true">←</span></a>
+        </div>
+        <div class="sm-card sm-info-card"><span class="sm-icon">{{ glyph('/app/warehouse') }}</span><h2>یک فروشگاه، یک فضای کاری</h2><p>این داشبورد فقط رکوردهای مجاز همین فروشگاه را نشان می‌دهد. ویرایش و عملیات تجاری از فرم‌های اصلی انجام می‌شود.</p><a href="/app" class="sm-text-link">ورود به ابزارهای کامل مدیریت <span aria-hidden="true">↗</span></a></div>
+      </aside>
+    </div>
+    <footer class="sm-footer"><span>Shopono · پنل مدیریت فروشگاه</span><span>مبتنی بر Frappe و ERPNext</span></footer>
+  </main>
+</div>
 {% endblock %}
