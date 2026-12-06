@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Shopono",
   "reviewed_on": "2026-12-06",
-  "reviewed_source_commit": "12251498b6c16635191c7ede3245d968274f7997",
-  "stage": "consolidated-main-candidate-runtime-pending",
+  "reviewed_source_commit": "9d9d983d2b9ae7147b5175b6b64bd1f14b726495",
+  "stage": "merchant-admin-ui-source-integration-runtime-pending",
   "runtime_verified": false,
   "entrypoint": "document/AI-CONTEXT.md",
   "source_files": [
@@ -11,6 +11,12 @@
       "path": ".github/workflows/a3-frontend.yml",
       "blob_sha": "351a8d7f78bfc1296ddfb251df9ba18c50d87736",
       "role": "frontend verification",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": ".github/workflows/merchant-ui.yml",
+      "blob_sha": "c4ef680fb2b211937d635b77f6408e4dfbeaedba",
+      "role": "Merchant dashboard presentation or isolated UI regression",
       "state": "implemented-unverified"
     },
     {
@@ -1064,27 +1070,39 @@
       "state": "implemented-unverified"
     },
     {
+      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono_account.py",
+      "blob_sha": "fcc498c68e04ae40c9549341b2f6bf0b565229b0",
+      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono_merchant.py",
+      "blob_sha": "50eb0fb87b91a2e5296e1f39807c60922c9bda49",
+      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-account.html",
       "blob_sha": "7aa9000eab340249b33fbae4ccdac5bf27224949",
       "role": "Native tenant-local panel foundation or offline authorization regression",
       "state": "implemented-unverified"
     },
     {
-      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-account.py",
-      "blob_sha": "fcc498c68e04ae40c9549341b2f6bf0b565229b0",
-      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-merchant.css",
+      "blob_sha": "55dfc057066d79397d98682f572af4c632a3e8d9",
+      "role": "Merchant dashboard presentation or isolated UI regression",
       "state": "implemented-unverified"
     },
     {
       "path": "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-merchant.html",
-      "blob_sha": "cd156d0b70e58089c0ccc04440e4d446ba8bc513",
+      "blob_sha": "47aa277c72db8ed34492367959108f08284c80d3",
       "role": "Native tenant-local panel foundation or offline authorization regression",
       "state": "implemented-unverified"
     },
     {
-      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-merchant.py",
-      "blob_sha": "50eb0fb87b91a2e5296e1f39807c60922c9bda49",
-      "role": "Native tenant-local panel foundation or offline authorization regression",
+      "path": "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-merchant.js",
+      "blob_sha": "2b07cd4f70abfe4892ba21737fcce35c1ef3542f",
+      "role": "Merchant dashboard presentation or isolated UI regression",
       "state": "implemented-unverified"
     },
     {
@@ -1401,7 +1419,7 @@
     },
     {
       "path": "infrastructure/scripts/panel-lab.py",
-      "blob_sha": "bed4a577559e9599ae74cdc11eee19f91e090a01",
+      "blob_sha": "b237246da90b7ae5b4dbb1ea9a2f36c4435e77b1",
       "role": "Isolated native panel lab and session acceptance checks",
       "state": "implemented-unverified"
     },
@@ -1442,6 +1460,18 @@
       "blob_sha": "a71a897526658ae2a749f2b1d567735c49d7b7ec"
     },
     {
+      "path": "infrastructure/tests/merchant_ui_browser.mjs",
+      "blob_sha": "569405dda423f2a05f0c818a176e6a3d618d6061",
+      "role": "Merchant dashboard presentation or isolated UI regression",
+      "state": "implemented-unverified"
+    },
+    {
+      "path": "infrastructure/tests/render_merchant_ui.py",
+      "blob_sha": "0f086df329d135a670ba9a27977e40578b377aad",
+      "role": "Merchant dashboard presentation or isolated UI regression",
+      "state": "implemented-unverified"
+    },
+    {
       "path": "infrastructure/tests/test_a1_acceptance.py",
       "blob_sha": "3bbbdd71252b9c265ded3cb7d2a22e801b660b0b",
       "role": "A1 acceptance offline tests",
@@ -1473,13 +1503,13 @@
     },
     {
       "path": "infrastructure/tests/test_panel_foundation.py",
-      "blob_sha": "ad04c86a35fe3470043ccde6da4320ecce3ad0b8",
+      "blob_sha": "a7bf8a963443378b68f384314e620f40a2418a80",
       "role": "Native tenant-local panel foundation or offline authorization regression",
       "state": "implemented-unverified"
     },
     {
       "path": "infrastructure/tests/test_panel_lab.py",
-      "blob_sha": "c328cdd19f833d8742823431644f2da867e273ef",
+      "blob_sha": "f110b82b0d3fb71250e923cdc844ff89c659dc84",
       "role": "Isolated native panel lab and session acceptance checks",
       "state": "implemented-unverified"
     },
@@ -1785,9 +1815,9 @@
       "infrastructure/apps/commerce_merchant/commerce_merchant/www/__init__.py",
       "infrastructure/apps/commerce_merchant/commerce_merchant/views.py",
       "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-account.html",
-      "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-account.py",
+      "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono_account.py",
       "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-merchant.html",
-      "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-merchant.py",
+      "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono_merchant.py",
       "infrastructure/apps/commerce_merchant/pyproject.toml",
       "infrastructure/apps/commerce_platform/commerce_platform/api.py",
       "infrastructure/apps/commerce_platform/commerce_platform/platform_control/doctype/shopono_tenant/test_shopono_tenant.py",
@@ -1796,7 +1826,13 @@
       ".gitignore",
       "infrastructure/apps/commerce_merchant/Dockerfile",
       "infrastructure/scripts/panel-lab.py",
-      "infrastructure/tests/test_panel_lab.py"
+      "infrastructure/tests/test_panel_lab.py",
+      ".github/workflows/merchant-ui.yml",
+      "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-merchant.css",
+      "infrastructure/apps/commerce_merchant/commerce_merchant/www/shopono-merchant.js",
+      "infrastructure/tests/merchant_ui_browser.mjs",
+      "infrastructure/tests/render_merchant_ui.py",
+      "document/merchant-admin-ui.md"
     ]
   },
   "context_pack": [
