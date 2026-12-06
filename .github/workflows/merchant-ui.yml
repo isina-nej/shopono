@@ -1,0 +1,30 @@
+name: Merchant admin UI acceptance
+on:
+  push:
+    branches: ['development/merchant-admin-ui']
+  pull_request:
+    branches: [main]
+    paths: ['infrastructure/apps/commerce_merchant/**', 'infrastructure/tests/merchant_ui_browser.mjs', 'infrastructure/tests/render_merchant_ui.py', '.github/workflows/merchant-ui.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Render real Jinja template with synthetic fixture data
+        run: |
+          python3 -m venv "$RUNNER_TEMP/merchant-ui-venv"
+          "$RUNNER_TEMP/merchant-ui-venv/bin/python" -m pip install Jinja2==3.1.6 MarkupSafe==3.0.3
+          "$RUNNER_TEMP/merchant-ui-venv/bin/python" infrastructure/tests/render_merchant_ui.py "$RUNNER_TEMP/merchant-ui"
+      - name: Install existing locked browser tools
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Merchant browser acceptance
+        run: node infrastructure/tests/merchant_ui_browser.mjs "$RUNNER_TEMP/merchant-ui"

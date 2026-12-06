@@ -87,3 +87,38 @@ class PanelViewTests(unittest.TestCase):
             self.views.merchant_context(SimpleNamespace())
         self.f.get_list.assert_not_called()
         self.f.get_all.assert_not_called()
+
+    def test_native_page_controllers_discoverable_and_enforce_roles(self):
+        # Frappe v16.61.0 TemplatePage replaces hyphens with underscores.
+        for route, audience in (("shopono-merchant", "merchant"), ("shopono-account", "customer")):
+            module_name = route.replace("-", "_")
+            www = ROOT / "apps" / "commerce_merchant" / "commerce_merchant" / "www"
+            self.assertTrue((www / (module_name + ".py")).is_file())
+            self.assertFalse((www / (route + ".py")).exists())
+            module = importlib.reload(importlib.import_module("commerce_merchant.www." + module_name))
+            self.assertEqual(module.no_cache, 1)
+            self.f.session.user = "Guest"
+            with self.assertRaises(PermissionDenied):
+                module.get_context(SimpleNamespace())
+            self.f.session.user = "staff@example.invalid"
+            self.f.get_roles.return_value = ["Sales User"]
+            self.f.db.get_value.return_value = SimpleNamespace(user_type="System User", enabled=1)
+            self.f.has_permission.return_value = True
+            self.f.get_list.return_value = [{"name": "SKU-1"}]
+            if audience == "merchant":
+                ctx = SimpleNamespace()
+                module.get_context(ctx)
+                self.assertEqual(len(ctx.sections), 4)
+                self.assertEqual(ctx.no_cache, 1)
+                self.assertEqual([x["route"] for x in ctx.sections], ["/app/item", "/app/sales-order", "/app/customer", "/app/warehouse"])
+            else:
+                with self.assertRaises(PermissionDenied):
+                    module.get_context(SimpleNamespace())
+                self.f.session.user = "buyer@example.invalid"
+                self.f.get_roles.return_value = ["Customer"]
+                self.f.db.get_value.return_value = SimpleNamespace(user_type="Website User", enabled=1)
+                ctx = SimpleNamespace()
+                module.get_context(ctx)
+                self.assertEqual(ctx.no_cache, 1)
+                self.assertEqual(len(ctx.links), 5)
+        self.f.get_all.assert_not_called()
